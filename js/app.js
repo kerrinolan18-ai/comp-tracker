@@ -275,7 +275,7 @@ function bidView(e,tab,comp,sec){
   const types=info.filter(b=>sel==='all'||(sel==='paid'?b.rank>=3:b.bid==='At-Large'));
   if(!info.length){e.append(el('div','cs-soon','No bids at this event.'));return}
   const scope=info[0].scope;const d=el('details','cs-info');d.append(el('summary',null,'Who competes for these bids'),mark(el('p',null,scope),'bidinfo','scope',info[0].key),
-    el('p',null,'A team that already holds a bid can only compete for a better one (Wild Card and At-Large can upgrade to Partial-Paid or Paid; Partial-Paid to Paid). Teams are listed by their highest single performance score this season (last season’s high, shown grey, when they have no 2026-27 score). Amber cards may pass on bids: either they outscored a bid winner in their level this season and have no bid, or they won a national title last season and did not go to The Summit or Youth Summit. They stay in the list.'));e.append(d);
+    el('p',null,'A team that already holds a bid can only compete for a better one (Wild Card and At-Large can upgrade to Partial-Paid or Paid; Partial-Paid to Paid). Teams are listed by their highest single performance score this season (last season’s high, shown grey, when they have no 2026-27 score). Amber cards may pass on bids: either they outscored a bid winner in their level this season and have no bid, or they won a national title last season and did not go to The Summit or Youth Summit, or Kerri knows the program usually passes (Cheer Athletics - Denver on Youth Summit bids). They stay in the list and are left out of the bid chances.'));e.append(d);
   const minRank=Math.min(...types.map(t=>t.rank));
   const elig=F.filter(f=>(BRANK[f.holds]||0)<minRank);const held=F.filter(f=>f.holds&&(BRANK[f.holds]||0)>=minRank);
   const sum=el('div','cs-bidsum');
@@ -380,6 +380,7 @@ dash.draw('profile',e=>{
   const seasons=JA(p.seasons);if(!seasons.length){e.append(el('p','cs-sub','No scores are loaded for this team yet.'));return}
   const first=seasons[0];e.append(el('h2','cs-modal-h',first.program+' · '+first.team));
   if(p.partial)e.append(el('p','cs-pnote','This team is outside our four divisions, so its card shows 2026-27 Varsity scores (all levels), bids held this season, and its 2025-26 high and bids at our competitions.'));
+  if(p.passing){const c=el('div','cs-chips');c.append(chip('May pass: '+p.passing,'cs-passchip'));e.append(c)}
   const T=dash.data('teams'),LS=dash.data('last_season');
   const trow=(T.status==='ok'?T.data:[]).find(r=>entOf(r.key)===String(id));const lrow=(LS.status==='ok'?LS.data:[]).find(r=>String(r.ent)===String(id));
   const ig=link((trow&&trow.instagram)||(lrow&&lrow.instagram),'Instagram');if(ig){const L=el('div','cs-links');L.append(ig);e.append(L)}
@@ -399,16 +400,17 @@ dash.draw('profile',e=>{
     if(sn==='2026-27'){const sv=seasonVid(id,s.program,s.team);const a=sv&&link(sv.url,'▶ '+sv.label);if(a){const L=el('div','cs-links');L.append(a);box.append(L)}}
     box.append(el('div','cs-h0','Nationals'));
     if(!s.nationals.length)box.append(el('p','cs-sub',sn==='2026-27'?'None yet.':'None.'));
-    for(const n of s.nationals){const p=el('p','cs-pline',n.event.replace(/^20\d\d /,'')+' ('+n.date+'): '+(n.place_text||(ord(n.place)+(n.brk?' in Break '+n.brk:'')))+' · '+f2(n.es));box.append(p);box.append(evLinks(n.video,sn==='2026-27'?seasonVid(id,s.program,s.team):lastVid(id)))}
+    for(const n of s.nationals){const pt=n.place_text||(n.place!=null?ord(n.place)+(n.brk?' in Break '+n.brk:''):'placement not loaded');const dv=n.division?String(n.division).replace(/\s*-\s*[A-C]$/,'')+' · ':'';const p=el('p','cs-pline',n.event.replace(/^20\d\d /,'')+' ('+n.date+'): '+dv+pt+' · '+f2(n.es));box.append(p);box.append(evLinks(n.video,sn==='2026-27'?seasonVid(id,s.program,s.team):lastVid(id)))}
     box.append(el('div','cs-h0',sn==='2026-27'?'Bids held':'Bids awarded'));
     if(!s.bids.length)box.append(el('p','cs-sub',sn==='2026-27'?'None yet.':'None listed.'));
     for(const b of s.bids)box.append(el('p','cs-pline',b.bid+' · '+b.where+' · '+b.date));
-    if(sn==='2026-27'){e.append(box);continue}
+    if(sn==='2026-27'){if(s.note)box.append(el('p','cs-pnote',s.note));e.append(box);continue}
     box.append(el('div','cs-h0','Year-end event'));
     if(!s.yearend.length)box.append(el('p','cs-sub','Did not compete at The Summit or Youth Summit.'));
     for(const y of s.yearend){const used=y.start==='Wild Card'?'a Wild Card bid':(((s.bids.find(b=>b.bid!=='Wild Card')||{}).bid)||y.start)+' bid';
       const yp=el('p','cs-pline',y.event+' ('+y.date+') · entered on '+used+(y.place_text?' · '+y.place_text:''));box.append(yp);box.append(evLinks(y.video,sn==='2026-27'?seasonVid(id,s.program,s.team):lastVid(id)));
-      for(const r of JA(y.rounds))box.append(el('p','cs-pline cs-indent',r.round+': '+ord(r.rank)+' · '+f2(r.ps)+(r.ded?' (−'+f2(r.ded)+')':'')))}
+      for(const r of JA(y.rounds))box.append(el('p','cs-pline cs-indent',r.round+': '+(r.rank?ord(r.rank)+' · ':'')+f2(r.ps)+(r.ded?' (−'+f2(r.ded)+')':'')))}
+    if(s.note)box.append(el('p','cs-pnote',s.note));
     e.append(box);
   }
   e.append(el('p','cs-sub','Season average uses Varsity event scores; season high is the best single performance score. Bids from CheerTheory’s awarded-bid lists.'));
