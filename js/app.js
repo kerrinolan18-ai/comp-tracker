@@ -166,7 +166,7 @@ function compChips(r){const ch=[];
   for(const comp of (r.faces_us_at||'').split(',').filter(Boolean)){const s=el('span','cs-chip');const d=el('i','cs-dot');d.style.background=COMPC[comp]||'#999';s.append(d,document.createTextNode((comp==='CHAMPS'?'Champs · Dec 19-20, 2026':'NCA · Mar 19-21, 2027')));ch.push(s)}
   if(r.bid)ch.push(mark(chip('Bid: '+r.bid),'teams','bid',r.key));
   if(r.track_note)ch.push(mark(chip(r.track_note),'teams','track_note',r.key));
-  if(r.passing)ch.push(mark(chip('May pass: '+r.passing,'cs-passchip'),'teams','passing',r.key));return ch}
+  if(r.passing)ch.push(mark(chip('Likely to pass','cs-passchip'),'teams','passing',r.key));return ch}
 function links(m,r,src){const L=el('div','cs-links');
   let v=null;if(src!=='last_season'){const sv=seasonVid(r.ent!=null?r.ent:entOf(r.key),r.program,r.team);if(sv)v=link(sv.url,'▶ '+sv.label)}
   if(!v)v=link(r.video,'▶ '+(r.video_label||'Video'),src,'video',r.key);if(v)L.append(v);
@@ -252,7 +252,7 @@ function compCard(x,rank,main){
   const sub=el('div','cs-sub');sub.append(val('span',null,(r.size==='Unknown'?'size unknown':r.size),'competitions','size',r.key),document.createTextNode(' · '+r.athletes+' athletes listed'));m.append(sub);
   const ch=[];if(x.man)ch.push(chip('includes non-Varsity'));
   if(r.holds)ch.push(mark(chip('Holds: '+r.bid),'competitions','bid',r.key));
-  if(r.passing)ch.push(mark(chip('May pass: '+r.passing,'cs-passchip'),'competitions','passing',r.key));
+  if(r.passing)ch.push(mark(chip('Likely to pass','cs-passchip'),'competitions','passing',r.key));
   chips(m,ch);
   const ot=ourTab(r.program,r.team);const ce=compDone(r.ent,r.comp,ot);
   if(ce){const L=evLinks(ce.video,seasonVid(r.ent,r.program,r.team));const ig=link(r.instagram,'Instagram','competitions','instagram',r.key);if(ig)L.append(ig);m.append(L)}
@@ -275,7 +275,7 @@ function bidView(e,tab,comp,sec){
   const types=info.filter(b=>sel==='all'||(sel==='paid'?b.rank>=3:b.bid==='At-Large'));
   if(!info.length){e.append(el('div','cs-soon','No bids at this event.'));return}
   const scope=info[0].scope;const d=el('details','cs-info');d.append(el('summary',null,'Who competes for these bids'),mark(el('p',null,scope),'bidinfo','scope',info[0].key),
-    el('p',null,'A team that already holds a bid can only compete for a better one (Wild Card and At-Large can upgrade to Partial-Paid or Paid; Partial-Paid to Paid). Teams are listed by their highest single performance score this season (last season’s high, shown grey, when they have no 2026-27 score). Amber cards may pass on bids: either they outscored a bid winner in their level this season and have no bid, or they won a national title last season and did not go to The Summit or Youth Summit, or Kerri knows the program usually passes (Cheer Athletics - Denver on Youth Summit bids). They stay in the list and are left out of the bid chances.'));e.append(d);
+    el('p',null,'A team that already holds a bid can only compete for a better one (Wild Card and At-Large can upgrade to Partial-Paid or Paid; Partial-Paid to Paid). Teams are listed by their highest single performance score this season (last season’s high, shown grey, when they have no 2026-27 score). Amber cards may pass on bids: either they outscored a bid winner in their level this season and have no bid, or they won a national title last season and skipped The Summit and Youth Summit, or they or their program passed on bids before. They stay in the list and are left out of the bid chances.'));e.append(d);
   const minRank=Math.min(...types.map(t=>t.rank));
   const elig=F.filter(f=>(BRANK[f.holds]||0)<minRank);const held=F.filter(f=>f.holds&&(BRANK[f.holds]||0)>=minRank);
   const sum=el('div','cs-bidsum');
@@ -317,7 +317,7 @@ function bidCard(f,tab,isHeld,rank){
   m.append(nameEl(f.program+(f.team?' · '+f.team:''),f.ent));
   m.append(val('div','cs-sub cs-small',f.division||f.group,'bidfield','division',f.key));
   const ch=[];if(f.holds)ch.push(mark(chip('Holds '+f.holds_detail),'bidfield','holds_detail',f.key));
-  if(f.passing)ch.push(mark(chip('May pass: '+f.passing,'cs-passchip'),'bidfield','passing',f.key));chips(m,ch);
+  if(f.passing)ch.push(mark(chip('Likely to pass','cs-passchip'),'bidfield','passing',f.key));chips(m,ch);
   const evs=evScores(f.ent);
   if(evs.length){const d=el('div','cs-sub cs-small cs-compsc');evs.forEach((p,i)=>{if(i)d.append(document.createTextNode(' · '));d.append(document.createTextNode(p.event.replace(/^20\d\d /,'')+' ('+p.date+') '),val('span',null,f2(p.es),'results_2627','es',p.key))});m.append(d)}
   const ot=ourTab(f.program,f.team);const ce=compDone(f.ent,f.comp,ot);
@@ -372,6 +372,7 @@ function lastCompView(e,tab,comp,mode,sec){
   }
 }
 // team pop-up
+function passReason(id){for(const ds of ['bidfield','teams','competitions','last_season']){const d=dash.data(ds);if(d.status!=='ok')continue;const r=d.data.find(x=>x.passing&&String(x.ent!=null?x.ent:entOf(x.key))===String(id));if(r)return r.passing}return ''}
 dash.draw('profile',e=>{
   const id=(pid&&pid.value)||'';e.replaceChildren();if(!id)return;
   const PR=dash.data('profiles');if(PR.status!=='ok'){e.append(el('p','cs-sub','—'));return}
@@ -380,7 +381,7 @@ dash.draw('profile',e=>{
   const seasons=JA(p.seasons);if(!seasons.length){e.append(el('p','cs-sub','No scores are loaded for this team yet.'));return}
   const first=seasons[0];e.append(el('h2','cs-modal-h',first.program+' · '+first.team));
   if(p.partial)e.append(el('p','cs-pnote','This team is outside our four divisions, so its card shows 2026-27 Varsity scores (all levels), bids held this season, and its 2025-26 high and bids at our competitions.'));
-  if(p.passing){const c=el('div','cs-chips');c.append(chip('May pass: '+p.passing,'cs-passchip'));e.append(c)}
+  {const pr=p.passing||passReason(id);if(pr){const c=el('div','cs-chips');c.append(chip('Likely to pass','cs-passchip'));e.append(c,el('p','cs-pnote',pr))}}
   const T=dash.data('teams'),LS=dash.data('last_season');
   const trow=(T.status==='ok'?T.data:[]).find(r=>entOf(r.key)===String(id));const lrow=(LS.status==='ok'?LS.data:[]).find(r=>String(r.ent)===String(id));
   const ig=link((trow&&trow.instagram)||(lrow&&lrow.instagram),'Instagram');if(ig){const L=el('div','cs-links');L.append(ig);e.append(L)}
@@ -485,7 +486,7 @@ dash.draw('last',e=>{
     const sub=el('div','cs-sub');sub.append(val('span',null,r.division_2526,'last_season','division_2526',r.key),document.createTextNode(r.location?' · '+r.location:''));m.append(sub);
     if(f==='ALL'){const hi=el('div','cs-sub');hi.append(document.createTextNode('Highest: '),val('span',null,r.high_comp,'last_season','high_comp',r.key),document.createTextNode(' · '),val('span',null,r.high_date,'last_season','high_date',r.key));m.append(hi)}
     const ch=[];{const st=stOf(r);if(st==='out')ch.push(chip('Not competing this season','cs-gonechip'));else if(st==='other')ch.push(mark(chip(r.status_note||'Competing in another division this season','cs-otherchip'),'last_season','status_note',r.key));else if(st==='unseen')ch.push(chip('Not seen yet this season','cs-unseenchip'))}if(r.note)ch.push(mark(chip(r.note),'last_season','note',r.key));
-    if(r.passing)ch.push(mark(chip('May pass: '+r.passing,'cs-passchip'),'last_season','passing',r.key));
+    if(r.passing)ch.push(mark(chip('Likely to pass','cs-passchip'),'last_season','passing',r.key));
     if(r.yearend_bid&&(f==='ALL'||f==='YE'))ch.push(mark(chip(r.yearend_bid),'last_season','yearend_bid',r.key));chips(m,ch);
     const kv=el('dl','cs-kv');const ye=yeInfo(tab);
     const items=f==='ALL'?[LCOMP.JAM,LCOMP.CS,LCOMP.NCA,ye]:(f==='NAT'?[LCOMP.JAM,LCOMP.CS,LCOMP.NCA]:[C]);
