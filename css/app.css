@@ -258,7 +258,7 @@ body{margin:0;background:var(--color-bg);font-family:var(--font-anthropic-sans);
 .cs-hdr-j3 .cs-hdr-size{display:inline-block;border:2px solid #111;padding:0 8px;border-radius:999px;background:#fff}
 .cs-hdr-jslay .cs-hdr-div{color:#050505;text-shadow:2px 2px 0 #fff,-1px -1px 0 rgba(255,255,255,.6);letter-spacing:.01em;text-transform:uppercase}
 .cs-hdr-jslay .cs-hdr-team{letter-spacing:.14em}
-.cs-hdr-c3{color:#fff;background-color:#2ba5c7;background-image:radial-gradient(130% 150% at 30% 0%,rgba(255,255,255,.18) 0%,transparent 45%,rgba(2,28,38,.5) 100%),url(../img/leopard-c3.svg);background-size:auto,240px 240px;border:1px solid #0f7f9e}
+.cs-hdr-c3{color:#fff;background-color:#2ba5c7;background-image:radial-gradient(130% 150% at 30% 0%,rgba(255,255,255,.18) 0%,transparent 45%,rgba(2,28,38,.5) 100%),url(../img/leopard-c3.jpg);background-size:auto,cover;background-position:center,center;border:1px solid #0f7f9e}
 .cs-hdr-c3 .cs-hdr-in{background:rgba(3,22,30,.62);backdrop-filter:blur(2px);border:1px solid rgba(120,220,245,.45);border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.3)}
 .cs-hdr-c3 .cs-hdr-div{color:#fff;text-shadow:0 0 10px rgba(87,215,245,.9),0 0 2px #7fe3fa,0 2px 0 #052a36}
 .cs-hdr-c3 .cs-hdr-team{color:#9fe6f7}
