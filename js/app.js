@@ -139,7 +139,7 @@ dash.draw('division',e=>{
   if(toks.length){const n=D.now.length+D.last.length+D.none.length;e.append(el('p','cs-sub',n?n+' team'+(n>1?'s':'')+' match “'+toks.join(' ')+'”.':'No teams in this division match “'+toks.join(' ')+'”.'))}
   infoRow(e,
     el('p',null,'This season and last season are kept separate. “This season” ranks every D1 Elite team in '+DIVNAME[tab]+' that has a 2026-27 score by a weighted score: its average event score this season, pulled toward the division average by the equivalent of '+WK+' events, so a team with one high score does not outrank a team that scored almost as high across many events. The plain average is shown in large type. Varsity events count for every team; for '+tab+', non-Varsity scores entered in Our Season count until it has a Varsity score. Green is how far the average is above the team’s lowest 2026-27 score, red how far below its highest. Tap a section heading to collapse it, and any team name for its overview.'),
-    el('p',null,'“Last season” lists teams on a team list or the Division Teams sheet that have not competed yet this season, with their 2025-26 average in this division. Dashed cards were in a different division last season. Amber cards are likely to pass on bids. Teams of the other size are left out; teams with no known size are tagged.'));
+    el('p',null,'“Last season” lists teams on a team list or the Division Teams sheet that have not competed yet this season, with their 2025-26 average in this division. Dashed cards were in a different division last season. Amber cards may decline bids. Teams of the other size are left out; teams with no known size are tagged.'));
   const wantN=true,wantL=true;
   const secN=el('details','cs-sec cs-now');secN.open=true;secN.append(el('summary','cs-h','This season · 2026-27 · '+D.now.length+' teams'));
   if(!D.now.length)secN.append(el('p','cs-sub','No 2026-27 scores yet.'));
@@ -179,7 +179,7 @@ function compChips(r){const ch=[];
   for(const comp of (r.faces_us_at||'').split(',').filter(Boolean)){const s=el('span','cs-chip');const d=el('i','cs-dot');d.style.background=COMPC[comp]||'#999';s.append(d,document.createTextNode(COMPN[comp]||comp));ch.push(s)}
   if(r.bid)ch.push(mark(chip(bidTag(r.bid)),'teams','bid',r.key));
   for(const g of changeTags(r.track_note))ch.push(mark(chip(g),'teams','track_note',r.key));
-  if(r.passing)ch.push(mark(chip('Likely to pass','cs-passchip'),'teams','passing',r.key));return ch}
+  if(r.passing)ch.push(mark(chip('May decline bid','cs-passchip'),'teams','passing',r.key));return ch}
 function links(m,r,src){const L=el('div','cs-links');
   let v=null;if(src!=='last_season'){const sv=seasonVid(r.ent!=null?r.ent:entOf(r.key),r.program,r.team);if(sv)v=link(sv.url,'▶ '+sv.label)}
   if(!v)v=link(r.video,'▶ '+(vl(r.video_label)||'Video'),src,'video',r.key);if(v)L.append(v);
@@ -238,7 +238,7 @@ dash.draw('comp',e=>{
   const L=compList(tab,comp);
   if(!L.length){e.append(el('div','cs-soon','Team list coming soon.'));return}
   if(mode==='division'){
-    infoRow(e,el('p',null,'Teams on the shared team list, in order of their 2026-27 average event score (for '+tab+', non-Varsity scores count until it has a Varsity score). Teams with no 2026-27 score yet follow, in order of their 2025-26 average. Amber cards are likely to pass on bids.'));
+    infoRow(e,el('p',null,'Teams on the shared team list, in order of their 2026-27 average event score (for '+tab+', non-Varsity scores count until it has a Varsity score). Teams with no 2026-27 score yet follow, in order of their 2025-26 average. Amber cards may decline bids.'));
     // ASCS Champs runs these divisions without size splits, so the whole division is ranked together
     const groups=comp==='CHAMPS'?[['',x=>true]]:[['',x=>x.r.in_division],['Size unknown',x=>!x.r.in_division&&x.r.size==='Unknown'],['Other size (not our division)',x=>!x.r.in_division&&x.r.size!=='Unknown']];
     for(const [h,f] of groups){const G=L.filter(f);if(!G.length)continue;if(h)e.append(el('div','cs-h',h+' · '+G.length));
@@ -264,7 +264,7 @@ function compCard(x,rank,main){
   const sub=el('div','cs-sub');sub.append(val('span',null,(r.size==='Unknown'?'size unknown':r.size),'competitions','size',r.key),document.createTextNode(' · '+r.athletes+' athletes listed'));m.append(sub);
   const ch=[];if(x.man)ch.push(chip('includes non-Varsity'));
   if(r.holds)ch.push(mark(chip(bidTag(r.bid||r.holds)),'competitions','bid',r.key));
-  if(r.passing)ch.push(mark(chip('Likely to pass','cs-passchip'),'competitions','passing',r.key));
+  if(r.passing)ch.push(mark(chip('May decline bid','cs-passchip'),'competitions','passing',r.key));
   chips(m,ch);
   const ot=ourTab(r.program,r.team);const ce=compDone(r.ent,r.comp,ot);
   if(ce){const L=evLinks(ce.video,seasonVid(r.ent,r.program,r.team));const ig=link(r.instagram,'Instagram','competitions','instagram',r.key);if(ig)L.append(ig);m.append(L)}
@@ -303,7 +303,7 @@ function bidView(e,tab,comp,sec){
   const hrow=el('div','cs-ov-hrow');hrow.append(el('div','cs-h','Competing · '+elig.length+' teams'));
   const d=el('details','cs-info cs-ov-info');const sm=el('summary');sm.setAttribute('aria-label','How this works');
   d.append(sm,mark(el('p',null,info[0].scope),'bidinfo','scope',info[0].key),el('p',null,'Bid line: the lowest score that would win that bid today if every team here scored its 2026-27 Varsity average (teams with no 2026-27 score left out). '+tab+': how far '+tab+'’s average is above (+) or below (−) the line'+((BL[0]&&/non-Varsity/.test(BL[0].our_src||''))?' (from TSN, a non-Varsity event, until '+tab+' has a Varsity score)':'')+'. Chance: how often '+tab+' won that bid in 10,000 simulated competitions built from 2026-27 scores only'+(P[0]&&P[0].confidence?' ('+P[0].confidence.toLowerCase()+' confidence)':'')+'.'),
-    el('p',null,'Teams are listed by weighted season average: the average event score pulled toward this field’s average by the equivalent of '+WK+' events, so one high score does not outrank a steadier record. Grey numbers are last season’s, for teams with no 2026-27 score yet. A team that already holds a bid can only compete for a better one. Amber cards are likely to pass on bids; they stay in the list and are left out of the chances.'));
+    el('p',null,'Teams are listed by weighted season average: the average event score pulled toward this field’s average by the equivalent of '+WK+' events, so one high score does not outrank a steadier record. Grey numbers are last season’s, for teams with no 2026-27 score yet. A team that already holds a bid can only compete for a better one. Amber cards may decline bids; they stay in the list and are left out of the chances.'));
   hrow.append(d);const bx=el('div','cs-bidbox');bx.append(tb);e.append(hrow,bx);
   const sortF=(a,b)=>((b.__w.cur)-(a.__w.cur))||((b.__w.v!=null)-(a.__w.v!=null))||((b.__w.v||0)-(a.__w.v||0));
   const ES=elig.sort(sortF);ES.forEach((f,k)=>e.append(bidCard(f,tab,false,k+1)));
@@ -338,7 +338,7 @@ function bidCard(f,tab,isHeld,rank){
   m.append(nameEl(f.program+(f.team?' · '+f.team:''),f.ent));
   m.append(val('div','cs-sub cs-small',f.division||f.group,'bidfield','division',f.key));
   const ch=[];if(f.holds)ch.push(mark(chip(bidTag(f.holds)),'bidfield','holds_detail',f.key));
-  if(f.passing)ch.push(mark(chip('Likely to pass','cs-passchip'),'bidfield','passing',f.key));chips(m,ch);
+  if(f.passing)ch.push(mark(chip('May decline bid','cs-passchip'),'bidfield','passing',f.key));chips(m,ch);
   const evs=evScores(f.ent);
   if(evs.length){const d=el('div','cs-sub cs-small cs-compsc');evs.forEach((p,i)=>{if(i)d.append(document.createTextNode(' · '));d.append(document.createTextNode(shortName(p.event)+' ('+shortDate(p.date)+') '),val('span',null,f2(p.es),'results_2627','es',p.key))});m.append(d)}
   const ot=ourTab(f.program,f.team);const ce=compDone(f.ent,f.comp,ot);
@@ -402,7 +402,7 @@ dash.draw('profile',e=>{
   const seasons=JA(p.seasons);if(!seasons.length){e.append(el('p','cs-sub','No scores are loaded for this team yet.'));return}
   const first=seasons[0];e.append(el('h2','cs-modal-h',first.program+' · '+first.team));
   if(p.partial)e.append(el('p','cs-pnote','This team is outside our four divisions, so its card shows 2026-27 Varsity scores (all levels), bids held this season, and its 2025-26 high and bids at our competitions.'));
-  {const pr=p.passing||passReason(id);if(pr){const c=el('div','cs-chips');c.append(chip('Likely to pass','cs-passchip'));e.append(c,el('p','cs-pnote',pr))}}
+  {const pr=p.passing||passReason(id);if(pr){const c=el('div','cs-chips');c.append(chip('May decline bid','cs-passchip'));e.append(c,el('p','cs-pnote',pr))}}
   const T=dash.data('teams'),LS=dash.data('last_season');
   const trow=(T.status==='ok'?T.data:[]).find(r=>entOf(r.key)===String(id));const lrow=(LS.status==='ok'?LS.data:[]).find(r=>String(r.ent)===String(id));
   const ig=link((trow&&trow.instagram)||(lrow&&lrow.instagram),'Instagram');if(ig){const L=el('div','cs-links');L.append(ig);e.append(L)}
@@ -488,7 +488,7 @@ dash.draw('last',e=>{
   const sec=e.closest('.cs-team');const f=(sec.querySelector('.cs-lastsel')||{}).value||'ALL';
   const L=dash.data('last_season').data.filter(r=>r.tab===tab);
   e.replaceChildren();
-  infoRow(e,el('p',null,'Last season’s D1 Elite teams in '+DIVNAME[tab]+'. “All comps” ranks by a weighted 2025-26 score: the season average of event scores (The Summit or Youth Summit included), pulled toward the division average by the equivalent of '+WK+' events, so one high score from a single event does not outrank a slightly lower average across many events. The plain average is shown in large type with the highest single performance score below it. Placements note A/B/C breaks (with the overall place across the whole division) and ties; a single competition ranks by event score across the whole division (A/B breaks combined, the break placement is shown too); “All Nationals” ranks by the best event score at Jamfest, CHEERSPORT or NCA. A team keeps one card even if it was listed under two names or has been renamed since. Tags show what we know about each team this season: “Competing in …” when it has a 2026-27 score or is on a team list in another division; grey “Not seen yet this season” when it has no 2026-27 Varsity score at any level, is not on the Champs or NCA team list and is not on the Division Teams sheet (most teams have not competed yet this early); rose “Not competing this season” only once confirmed. Dashed cards were in a different division last season. Amber cards are likely to pass on bids.'));
+  infoRow(e,el('p',null,'Last season’s D1 Elite teams in '+DIVNAME[tab]+'. “All comps” ranks by a weighted 2025-26 score: the season average of event scores (The Summit or Youth Summit included), pulled toward the division average by the equivalent of '+WK+' events, so one high score from a single event does not outrank a slightly lower average across many events. The plain average is shown in large type with the highest single performance score below it. Placements note A/B/C breaks (with the overall place across the whole division) and ties; a single competition ranks by event score across the whole division (A/B breaks combined, the break placement is shown too); “All Nationals” ranks by the best event score at Jamfest, CHEERSPORT or NCA. A team keeps one card even if it was listed under two names or has been renamed since. Tags show what we know about each team this season: “Competing in …” when it has a 2026-27 score or is on a team list in another division; grey “Not seen yet this season” when it has no 2026-27 Varsity score at any level, is not on the Champs or NCA team list and is not on the Division Teams sheet (most teams have not competed yet this early); rose “Not competing this season” only once confirmed. Dashed cards were in a different division last season. Amber cards may decline bids.'));
   const C=f==='ALL'||f==='NAT'?null:(f==='YE'?yeInfo(tab):LCOMP[f]);
   let rows;
   if(f==='ALL'){const pool=L.filter(r=>r.same_division&&r.avg_2526!=null);const m=pool.length?pool.reduce((a,r)=>a+r.avg_2526,0)/pool.length:0;
@@ -508,7 +508,7 @@ dash.draw('last',e=>{
     const sub=el('div','cs-sub');sub.append(val('span',null,r.division_2526,'last_season','division_2526',r.key),document.createTextNode(r.location?' · '+r.location:''));m.append(sub);
     if(f==='ALL'){const hi=el('div','cs-sub');hi.append(document.createTextNode('Highest: '),val('span',null,shortName(r.high_comp),'last_season','high_comp',r.key),document.createTextNode(' · '),val('span',null,r.high_date,'last_season','high_date',r.key));m.append(hi)}
     const ch=[];{const st=stOf(r);if(st==='out')ch.push(chip('Not competing this season','cs-gonechip'));else if(st==='other')ch.push(mark(chip(r.status_note||'Competing in another division this season','cs-otherchip'),'last_season','status_note',r.key));else if(st==='unseen')ch.push(chip('Not seen yet this season','cs-unseenchip'))}for(const g of changeTags(r.note))ch.push(mark(chip(g),'last_season','note',r.key));
-    if(r.passing)ch.push(mark(chip('Likely to pass','cs-passchip'),'last_season','passing',r.key));
+    if(r.passing)ch.push(mark(chip('May decline bid','cs-passchip'),'last_season','passing',r.key));
     if(r.yearend_bid&&(f==='ALL'||f==='YE'))ch.push(mark(chip(String(r.yearend_bid).split(' · ')[0].replace(/^At-Large or paid.*$/,'At-Large or Paid')),'last_season','yearend_bid',r.key));chips(m,ch);
     const kv=el('dl','cs-kv');const ye=yeInfo(tab);
     const items=f==='ALL'?[LCOMP.JAM,LCOMP.CS,LCOMP.NCA,ye]:(f==='NAT'?[LCOMP.JAM,LCOMP.CS,LCOMP.NCA]:[C]);

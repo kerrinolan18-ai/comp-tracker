@@ -272,3 +272,20 @@ body{margin:0;background:var(--color-bg);font-family:var(--font-anthropic-sans);
 .cs-hdr-all .cs-hdr-div{background:linear-gradient(180deg,#fff 0%,#eef2f8 30%,#aab4c6 50%,#e9eef6 66%,#c5cedb 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;filter:drop-shadow(0 1px 0 rgba(0,0,0,.6))}
 .cs-hdr-all .cs-hdr-team,.cs-hdr-all .cs-hdr-size{color:#b9c4d8!important}
 .cs-pin{flex-wrap:wrap;row-gap:0}.cs-pin-r,.cs-pin-s{white-space:nowrap}.cs-pin>.cs-small{flex-basis:100%}
+/* Dec 1 design pass 2 */
+.cs-hdr-j3 .cs-hdr-div{text-shadow:1px 1px 0 rgba(255,255,255,.75)}
+.cs-hdr-y2k{background:radial-gradient(1.2px 1.2px at 62% 22%,#fff 99%,transparent),radial-gradient(1px 1px at 71% 68%,#cfe2ff 99%,transparent),radial-gradient(1.4px 1.4px at 55% 80%,#fff 99%,transparent),radial-gradient(1px 1px at 80% 40%,#fff 99%,transparent),radial-gradient(1.2px 1.2px at 90% 85%,#bcd6ff 99%,transparent),radial-gradient(1px 1px at 48% 12%,#dbe8ff 99%,transparent),radial-gradient(1.3px 1.3px at 96% 18%,#fff 99%,transparent),radial-gradient(1px 1px at 66% 52%,#fff 99%,transparent),radial-gradient(90% 130% at 85% 0%,#2a56c9 0%,#0d1c4f 42%,#03050d 100%)}
+.cs-hdr-y2k::after{content:"✦      ✧\A  ✧    ✦\A       ✦   ·";font-size:15px;line-height:1.55;right:14px;top:8px;letter-spacing:1px}
+.cs-bidbox{background:linear-gradient(165deg,#16213a 0%,#0e1526 100%);border:1px solid #2a3756;box-shadow:0 8px 20px -10px rgba(10,20,40,.6);color:#e5ecf7;padding:6px 12px 4px}
+.cs-bidbox::before{content:"";position:absolute;left:12px;right:12px;top:0;height:3px;border-radius:0 0 3px 3px;background:var(--cs-accent)}
+.cs-bidbox th{color:#93a3bd;border-bottom-color:rgba(255,255,255,.1)}
+.cs-bidbox td{border-bottom-color:rgba(255,255,255,.07)}
+.cs-bidbox .cs-sub{color:#8b9ab3}
+.cs-bidbox .cs-odds{color:#fff;font-weight:700}
+.cs-bidbox .cs-good{color:#5ee08f}.cs-bidbox .cs-bad{color:#ff8a8a}
+.cs-bidbox .cs-thinfo>summary::before{color:#93a3bd}
+.cs-bidbox .cs-thinfo>p{color:var(--color-fg)}
+.cs-hdr-all{background:linear-gradient(180deg,#ffffff 0%,#f3f5f9 100%)!important;border:1px solid var(--color-border-line)!important;padding-bottom:22px}
+.cs-hdr-all::before{inset:auto 0 0 0!important;height:8px;-webkit-mask-image:none!important;mask-image:none!important;background:linear-gradient(90deg,#6f8fd8 0 25%,#E8FF1A 25% 50%,#0fb8d6 50% 75%,#1b9cc0 75% 100%)!important;background-size:auto!important}
+.cs-hdr-all .cs-hdr-div{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#0f172a!important;filter:none!important}
+.cs-hdr-all .cs-hdr-team,.cs-hdr-all .cs-hdr-size{color:#5b6577!important}
