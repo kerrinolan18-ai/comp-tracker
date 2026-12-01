@@ -222,3 +222,18 @@ body{margin:0;background:var(--color-bg);font-family:var(--font-anthropic-sans);
 .cs-tabbar button.cs-tab-all{font-size:13px}
 .cs-tabbar button[aria-pressed="true"]{background:#fff}
 .cs-tabbar button{color:#3c4350}
+.cs-irow{display:flex;justify-content:flex-end;position:relative;margin:-2px 0 4px}
+.cs-irow .cs-ov-info{margin:0}
+.cs-pin{position:sticky;top:0;z-index:4;display:flex;align-items:baseline;gap:10px;background:var(--cs-accent);color:var(--cs-on-accent);border-radius:10px;padding:6px 12px;margin:0 0 8px;font-variant-numeric:tabular-nums;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.cs-pin .cs-sub{color:inherit;opacity:.85;margin:0}
+.cs-pin-t{font-family:var(--cs-hf);font-weight:800}.cs-pin-s{font-family:var(--cs-hf);font-weight:800;margin-left:auto}
+.cs-bidtab{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums;margin:0 0 12px}
+.cs-bidtab th{text-align:left;color:var(--color-fg-muted);font-weight:600;padding:4px 6px;border-bottom:1px solid var(--color-border-line)}
+.cs-bidtab td{padding:7px 6px;border-bottom:1px solid var(--color-border-line)}
+.cs-anytr td{font-weight:700}
+.cs-ctlrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 10px}
+.cs-ctlrow .cs-seg{margin:0;flex:1 1 200px}
+.cs-ctlrow .cs-season-rb{margin:0}
+.cs-dd-btn{padding-right:48px}
+.cs-dd-btn::after{font-size:26px;right:12px;color:var(--color-fg)}
+.cs-heldsec>summary.cs-h{background:var(--color-panel);color:var(--color-fg);border:1px solid var(--color-border-line);box-shadow:none}
