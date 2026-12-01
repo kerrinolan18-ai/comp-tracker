@@ -238,7 +238,7 @@ body{margin:0;background:var(--color-bg);font-family:var(--font-anthropic-sans);
 .cs-dd-btn::after{font-size:26px;right:12px;color:var(--color-fg)}
 .cs-heldsec>summary.cs-h{background:var(--color-panel);color:var(--color-fg);border:1px solid var(--color-border-line);box-shadow:none}
 /* Dec 1 design pass */
-.cs-pin{background:linear-gradient(115deg,color-mix(in srgb,var(--cs-accent) 100%,#000 18%) 0%,var(--cs-accent) 45%,color-mix(in srgb,var(--cs-accent) 72%,#fff) 100%);border:1px solid color-mix(in srgb,var(--cs-accent) 65%,#000);border-radius:14px;padding:9px 14px;box-shadow:0 6px 16px -6px color-mix(in srgb,var(--cs-accent) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.4)}
+.cs-pin{background:linear-gradient(115deg,color-mix(in srgb,var(--cs-accent) 82%,#000) 0%,var(--cs-accent) 45%,color-mix(in srgb,var(--cs-accent) 72%,#fff) 100%);border:1px solid color-mix(in srgb,var(--cs-accent) 65%,#000);border-radius:14px;padding:9px 14px;box-shadow:0 6px 16px -6px color-mix(in srgb,var(--cs-accent) 70%,transparent),inset 0 1px 0 rgba(255,255,255,.4)}
 .cs-pin-r{font-weight:600}
 .cs-top3,.cs-bidbox{border:2px solid var(--cs-accent);border-radius:var(--cds-radius);background:linear-gradient(160deg,color-mix(in srgb,var(--cs-accent) 18%,var(--color-panel)) 0%,var(--color-panel) 62%);box-shadow:0 4px 14px -6px color-mix(in srgb,var(--cs-accent) 55%,transparent)}
 .cs-bidbox{position:relative;padding:4px 10px 2px;margin:0 0 12px}
