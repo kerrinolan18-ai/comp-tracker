@@ -289,3 +289,7 @@ body{margin:0;background:var(--color-bg);font-family:var(--font-anthropic-sans);
 .cs-hdr-all::before{inset:auto 0 0 0!important;height:8px;-webkit-mask-image:none!important;mask-image:none!important;background:linear-gradient(90deg,#6f8fd8 0 25%,#E8FF1A 25% 50%,#0fb8d6 50% 75%,#1b9cc0 75% 100%)!important;background-size:auto!important}
 .cs-hdr-all .cs-hdr-div{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#0f172a!important;filter:none!important}
 .cs-hdr-all .cs-hdr-team,.cs-hdr-all .cs-hdr-size{color:#5b6577!important}
+/* At a Glance banner image */
+.cs-hdr-all{background:#000 url(../img/ataglance.jpg) center/100% 100% no-repeat!important;border:0!important;padding:0!important;aspect-ratio:2576/501}
+.cs-hdr-all::before{display:none!important}
+.cs-hdr-all .cs-hdr-in{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
