@@ -16,7 +16,7 @@ fn:(teams,results,manual)=>{
 
 (function(){
 const TABS=['Y2K','J3','JSlay','C3'];
-const ACC={Y2K:'#6f8fd8',J3:'#b8cc00',JSlay:'#0fb8d6',C3:'#3f68ad'};
+const ACC={Y2K:'#6f8fd8',J3:'#b8cc00',JSlay:'#0fb8d6',C3:'#1b9cc0'};
 const enc=v=>String(v).replace(/%/g,'%25').replace(/&/g,'%26').replace(/=/g,'%3D');
 const ord=n=>{const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])};
 const f2=x=>Number(x).toFixed(2);

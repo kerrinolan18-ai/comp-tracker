@@ -34,7 +34,7 @@ def team(tab, cls, div, size, comps, legend, ye, first):
           f'<div data-draw="division" data-tab="{tab}"></div></div>\n')
     opts = "".join(f'<option value="{v}"{" selected" if i == 0 else ""}>{html.escape(l)}{" (coming soon)" if s else ""}</option>' for i, (v, l, s) in enumerate(comps))
     h += (f'<div class="cs-view" data-view="comp" id="{tab}-competitions" hidden><select class="dash-select cs-select cs-comp cs-hidesel" data-tab="{tab}" aria-label="Competition">{opts}</select><div data-draw="compdd"></div>'
-          f'<div class="cs-ctlrow"><nav class="cs-seg cs-seg2 cs-mode" data-tab="{tab}"><button data-mode="division" aria-pressed="true">Division</button><button data-mode="bid" aria-pressed="false">Bid competition</button></nav>'
+          f'<div class="cs-ctlrow"><nav class="cs-seg cs-seg2 cs-mode" data-tab="{tab}"><button data-mode="division" aria-pressed="true">Division</button><button data-mode="bid" aria-pressed="false">Bid race</button></nav>'
           f'<div class="cs-season-rb" role="radiogroup" aria-label="Season"><label><input type="radio" name="{tab}-yr" value="2627" checked> This season</label><label><input type="radio" name="{tab}-yr" value="2526"> Last season</label></div></div>'
           f'<nav class="cs-seg cs-seg2 cs-btype" data-tab="{tab}" aria-label="Bid type" hidden><button data-bt="all" aria-pressed="true">All bids</button><button data-bt="paid" aria-pressed="false">Paid</button><button data-bt="al" aria-pressed="false">At-Large</button></nav>'
           f'<div data-draw="comp" data-tab="{tab}"></div></div>\n')
