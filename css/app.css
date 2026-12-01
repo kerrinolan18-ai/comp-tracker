@@ -271,3 +271,4 @@ body{margin:0;background:var(--color-bg);font-family:var(--font-anthropic-sans);
 .cs-hdr-all .cs-hdr-in>div{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#dfe6f2}
 .cs-hdr-all .cs-hdr-div{background:linear-gradient(180deg,#fff 0%,#eef2f8 30%,#aab4c6 50%,#e9eef6 66%,#c5cedb 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;filter:drop-shadow(0 1px 0 rgba(0,0,0,.6))}
 .cs-hdr-all .cs-hdr-team,.cs-hdr-all .cs-hdr-size{color:#b9c4d8!important}
+.cs-pin{flex-wrap:wrap;row-gap:0}.cs-pin-r,.cs-pin-s{white-space:nowrap}.cs-pin>.cs-small{flex-basis:100%}
