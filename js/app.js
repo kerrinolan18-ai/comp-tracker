@@ -1,6 +1,6 @@
 (function(){
 const COMPN={TSN:'TSN',CHAMPS:'Champs',SUPER6:'TSN Super Six',SPIRIT:'Spirit Sports',ALOHA:'Aloha PHX',USA:'USA Nationals',UCA:'UCA Nationals',NCA:'NCA Nationals',GLOBAL:'Global Spirit'};
-const SHORTN=[[/^20\d\d /,''],[/NCA All-Star National Championship|NCA All-Star Nationals/,'NCA Nationals'],[/ASCS Champs Grand Nationals|CHAMPS Grand Nationals|ASCS Champs/,'Champs'],[/Spirit Sports Grand Nationals/,'Spirit Sports'],[/Aloha Grand Nationals \(Phoenix\)|Aloha Grand Nationals/,'Aloha PHX'],[/USA All Star Super Nationals|USA \(Anaheim\)/,'USA Nationals'],[/UCA & UDA All Star Nationals|UCA Allstar Nationals/,'UCA Nationals'],[/JAMfest Cheer Super Nationals|Jamfest Cheer Super Nationals/i,'JAMfest Nationals'],[/CHEERSPORT National All Star Cheerleading Championship/,'CHEERSPORT Nationals'],[/^The Youth Summit/,'Youth Summit'],[/^The Summit/,'Summit'],[/TSN \(San Diego(, CA)?\)/,'TSN']];
+const SHORTN=[[/^20\d\d /,''],[/NCA All-Star National Championship|NCA All-Star Nationals/,'NCA Nationals'],[/ASCS Champs Grand Nationals|CHAMPS Grand Nationals|ASCS Champs/,'Champs'],[/Spirit Sports Grand Nationals/,'Spirit Sports'],[/Aloha Grand Nationals \(Phoenix\)|Aloha Grand Nationals/,'Aloha PHX'],[/USA All Star Super Nationals|USA \(Anaheim\)/,'USA Nationals'],[/UCA & UDA All Star Nationals|UCA Allstar Nationals/,'UCA Nationals'],[/JAMfest Cheer Super Nationals|Jamfest Cheer Super Nationals/i,'JAMfest Nationals'],[/CHEERSPORT National All Star Cheerleading Championship/,'CHEERSPORT Nationals'],[/^The Youth Summit/,'Youth Summit'],[/^The (\w+) Regional Summit/,'$1 Regional Summit'],[/^The Summit/,'Summit'],[/TSN \(San Diego(, CA)?\)/,'TSN']];
 function shortName(n){n=String(n||'');for(const [a,b] of SHORTN)n=n.replace(a,b);return n}
 function shortDate(d){return String(d||'').replace(/,? 20\d\d$/,'')}
 // video label: short competition name and short date
@@ -174,7 +174,7 @@ function teamHead(r,m){
 }
 function changeTags(t){const out=[];for(const x of String(t||'').split(/;\s*/)){if(!x)continue;const g=/different division/i.test(x)?'Division Change':(/^was (XSmall|Small|Medium|Large)\b/i.test(x)?'Size Change':(/^was |now named|also listed as/i.test(x)?'Name Change':null));if(g&&!out.includes(g))out.push(g)}return out}
 function bidTag(b){return 'Holds '+String(b||'').split(' · ')[0]}
-function highWhere(n){return String(n||'').replace(/^2025-26 high at /,'').replace(/^2026-27 high at /,'')}
+function highWhere(n){return String(n||'').replace(/^20\d\d-\d\d high at /,'').replace(/ \((.*)\)$/,' · $1')}
 function compChips(r){const ch=[];
   for(const comp of (r.faces_us_at||'').split(',').filter(Boolean)){const s=el('span','cs-chip');const d=el('i','cs-dot');d.style.background=COMPC[comp]||'#999';s.append(d,document.createTextNode(COMPN[comp]||comp));ch.push(s)}
   if(r.bid)ch.push(mark(chip(bidTag(r.bid)),'teams','bid',r.key));
@@ -500,14 +500,14 @@ dash.draw('last',e=>{
   e.append(el('div','cs-h',(C?C[2]+' · '+C[3]:(f==='NAT'?'All Nationals · Jamfest, CHEERSPORT, NCA':'All competitions · 2025-26'))+' · '+rows.length+' teams'));
   if(f==='ALL'&&gone)e.append(el('p','cs-sub',gone+' of these teams have not been seen yet this season (grey tag). That means no 2026-27 Varsity score at any level through Nov 22, 2026 and not on the Champs or NCA team list or the Division Teams sheet. Most teams have not competed yet this early, so this does not mean they are not competing.'));
   if(!rows.length)e.append(el('p','cs-sub','No teams from this division at this competition.'));
-  {const k=rows.findIndex(x=>x.r.ours);if(k>=0&&rows[k].sc!=null)pinUs(e,tab,(C?ord(k+1)+' of '+rows.length:'2025-26'),Number(rows[k].sc).toFixed(2),rows[k].lab);}
+  {const k=rows.findIndex(x=>x.r.ours);if(k>=0&&rows[k].sc!=null)pinUs(e,tab,ord(k+1)+' of '+rows.length,Number(rows[k].sc).toFixed(2),rows[k].lab);}
   rows.forEach((x,k)=>{const r=x.r;
     const c=el('div','cs-card'+(r.ours?' cs-ours':'')+(r.same_division?'':' cs-other')+(stOf(r)==='out'?' cs-gone':'')+(r.passing?' cs-pass':''));c.id=cardId('last',r.key);const row=el('div','cs-row');
     if(C)row.append(el('div','cs-rank',String(k+1)));
     const m=el('div','cs-main');
     m.append(nameEl(r.program+' · '+r.team,r.ent));
     const sub=el('div','cs-sub');sub.append(val('span',null,r.division_2526,'last_season','division_2526',r.key),document.createTextNode(r.location?' · '+r.location:''));m.append(sub);
-    if(f==='ALL'){const hi=el('div','cs-sub');hi.append(document.createTextNode('Highest: '),val('span',null,r.high_comp,'last_season','high_comp',r.key),document.createTextNode(' · '),val('span',null,r.high_date,'last_season','high_date',r.key));m.append(hi)}
+    if(f==='ALL'){const hi=el('div','cs-sub');hi.append(document.createTextNode('Highest: '),val('span',null,shortName(r.high_comp),'last_season','high_comp',r.key),document.createTextNode(' · '),val('span',null,r.high_date,'last_season','high_date',r.key));m.append(hi)}
     const ch=[];{const st=stOf(r);if(st==='out')ch.push(chip('Not competing this season','cs-gonechip'));else if(st==='other')ch.push(mark(chip(r.status_note||'Competing in another division this season','cs-otherchip'),'last_season','status_note',r.key));else if(st==='unseen')ch.push(chip('Not seen yet this season','cs-unseenchip'))}for(const g of changeTags(r.note))ch.push(mark(chip(g),'last_season','note',r.key));
     if(r.passing)ch.push(mark(chip('Likely to pass','cs-passchip'),'last_season','passing',r.key));
     if(r.yearend_bid&&(f==='ALL'||f==='YE'))ch.push(mark(chip(String(r.yearend_bid).split(' · ')[0].replace(/^At-Large or paid.*$/,'At-Large or Paid')),'last_season','yearend_bid',r.key));chips(m,ch);
