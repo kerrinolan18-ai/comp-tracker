@@ -15,6 +15,9 @@
   function run(name){
     const d=draws[name];if(!d)return;
     document.querySelectorAll('[data-draw="'+name+'"]').forEach(el=>{
+      // charts measure text and width, so they wait until their tab is visible
+      if(typeof d!=='function'&&el.getClientRects().length===0){el.dataset.pending='1';return}
+      delete el.dataset.pending;
       try{if(typeof d==='function')d(el);else{let m=made.get(el);if(!m&&d.mount){m=d.mount(el)||{};made.set(el,m)}d.update(el,m)}}
       catch(e){console.error('draw '+name,e)}
     });
@@ -34,5 +37,8 @@
   const v=(document.querySelector('meta[name="data-version"]')||{}).content||'';
   Promise.all(SOURCES.map(id=>fetch('data/'+id+'.json'+(v?'?v='+v:'')).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(x=>{store[id]=rowsOf(x)}).catch(e=>{store[id]=e})))
     .then(()=>{for(const k in calcCache)delete calcCache[k];runAll()});
+  // after a tab or view switch, draw any chart that was waiting for its tab to show
+  document.addEventListener('click',ev=>{if(ev.target.closest&&ev.target.closest('.cs-tabbar button,.cs-seg button')){requestAnimationFrame(()=>{
+    const names=new Set([...document.querySelectorAll('[data-pending="1"]')].map(e=>e.dataset.draw));names.forEach(run)})}});
   let w=window.innerWidth;window.addEventListener('resize',()=>{if(Math.abs(window.innerWidth-w)>20){w=window.innerWidth;runAll()}});
 })();
