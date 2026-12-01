@@ -403,8 +403,9 @@ dash.draw('profile',e=>{
     box.append(el('div','cs-h0',sn==='2026-27'?'Bids held':'Bids awarded'));
     if(!s.bids.length)box.append(el('p','cs-sub',sn==='2026-27'?'None yet.':'None listed.'));
     for(const b of s.bids)box.append(el('p','cs-pline',b.bid+' · '+b.where+' · '+b.date));
+    if(sn==='2026-27'){e.append(box);continue}
     box.append(el('div','cs-h0','Year-end event'));
-    if(!s.yearend.length)box.append(el('p','cs-sub',sn==='2026-27'?'The Summit (Apr 29-May 2, 2027) and Youth Summit (Apr 22-24, 2027) are still to come.':'Did not compete at The Summit or Youth Summit.'));
+    if(!s.yearend.length)box.append(el('p','cs-sub','Did not compete at The Summit or Youth Summit.'));
     for(const y of s.yearend){const used=y.start==='Wild Card'?'a Wild Card bid':(((s.bids.find(b=>b.bid!=='Wild Card')||{}).bid)||y.start)+' bid';
       const yp=el('p','cs-pline',y.event+' ('+y.date+') · entered on '+used+(y.place_text?' · '+y.place_text:''));box.append(yp);box.append(evLinks(y.video,sn==='2026-27'?seasonVid(id,s.program,s.team):lastVid(id)));
       for(const r of JA(y.rounds))box.append(el('p','cs-pline cs-indent',r.round+': '+ord(r.rank)+' · '+f2(r.ps)+(r.ded?' (−'+f2(r.ded)+')':'')))}

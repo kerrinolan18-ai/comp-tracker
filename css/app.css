@@ -211,3 +211,8 @@ body{margin:0;background:var(--color-bg);font-family:var(--font-anthropic-sans);
 .va-fail{color:var(--color-bad);font-size:var(--cds-font-size-caption)}
 @media (max-width:420px){.cs-hdr-div{font-size:1.45rem}.cs-score{max-width:30%}}
 @media print{.cs-tabbar,.cs-seg,.cs-search{display:none}.cs-team{break-before:page}}
+
+/* Main view tabs (Our Season, Competitions, Full Division, 2025-26): tinted in the team color so they stand out */
+.cs-seg:not(.cs-seg2){background:color-mix(in srgb,var(--cs-accent) 22%,#fff);border-color:color-mix(in srgb,var(--cs-accent) 55%,#fff)}
+.cs-seg:not(.cs-seg2) button{color:#2b2f36;font-weight:600}
+.cs-seg:not(.cs-seg2) button[aria-pressed="true"]{background:#fff;color:#111;font-weight:800;box-shadow:0 1px 3px rgba(0,0,0,.2)}
