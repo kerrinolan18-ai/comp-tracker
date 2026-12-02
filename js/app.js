@@ -404,14 +404,22 @@ dash.draw('profile',e=>{
   const p=PR.data.find(x=>String(x.key)===String(id));
   if(!p){e.append(el('p','cs-sub','No scores are loaded for this team yet.'));return}
   const seasons=JA(p.seasons);if(!seasons.length){e.append(el('p','cs-sub','No scores are loaded for this team yet.'));return}
-  const first=seasons[0];e.append(el('h2','cs-modal-h',first.program+' · '+first.team));
-  if(p.partial)e.append(el('p','cs-pnote','This team is outside our four divisions, so its card shows 2026-27 Varsity scores (all levels), bids held this season, and its 2025-26 high and bids at our competitions.'));
-  {const pr=p.passing||passReason(id);if(pr){const c=el('div','cs-chips');c.append(chip('May decline bid','cs-passchip'));e.append(c,el('p','cs-pnote',pr))}}
+  const first=seasons[0];
   const T=dash.data('teams'),LS=dash.data('last_season');
   const trow=(T.status==='ok'?T.data:[]).find(r=>entOf(r.key)===String(id));const lrow=(LS.status==='ok'?LS.data:[]).find(r=>String(r.ent)===String(id));
+  // current name, and the names it went by last season (a renamed team, or one listed under two names)
+  const s26=seasons.find(x=>x.season==='2026-27'),s25=seasons.find(x=>x.season==='2025-26');
+  const curName=(s26&&s26.team)||(trow&&trow.team)||first.team;
+  const nk=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+  const oldNames=[];for(const x of [lrow&&lrow.team,s25&&s25.team,...(((lrow&&lrow.note)||'').match(/also listed as ([^;]+)/i)||[,''])[1].split(/\s*,\s*/)])if(x&&!oldNames.some(y=>nk(y)===nk(x)))oldNames.push(String(x).trim());
+  const renamed=oldNames.length&&!oldNames.some(x=>nk(x)===nk(curName));
+  e.append(el('h2','cs-modal-h',first.program+' · '+curName));
+  if(p.partial)e.append(el('p','cs-pnote','This team is outside our four divisions, so its card shows 2026-27 Varsity scores (all levels), bids held this season, and its 2025-26 high and bids at our competitions.'));
+  {const pr=p.passing||passReason(id);if(pr){const c=el('div','cs-chips');c.append(chip('May decline bid','cs-passchip'));e.append(c,el('p','cs-pnote',pr))}}
   const ig=link((trow&&trow.instagram)||(lrow&&lrow.instagram),'Instagram');if(ig){const L=el('div','cs-links');L.append(ig);e.append(L)}
   for(const sn of ['2026-27','2025-26']){
     const s0=seasons.find(x=>x.season===sn);const box=el('section','cs-pseason'+(sn==='2025-26'?' cs-plast':''));box.append(el('div','cs-h',sn==='2026-27'?'This season · 2026-27':'Last season · 2025-26'));
+    if(sn==='2026-27'&&renamed){const c=el('div','cs-chips');c.append(chip('Name Change'));box.append(c,el('p','cs-pnote','Now '+curName+'; last season '+oldNames.join(' / ')+'.'))}
     const s=s0?Object.assign({},s0,{nationals:JA(s0.nationals),bids:JA(s0.bids),yearend:JA(s0.yearend)}):null;
     if(!s&&sn==='2025-26'&&p.partial){box.append(el('p','cs-pnote','No 2025-26 score loaded for this team at the nationals and bid events checked.'));e.append(box);continue}
     if(!s&&sn==='2025-26'){const tab=trow?trow.tab:(lrow?lrow.tab:null);const prog=(trow||lrow||first).program;const pn=String(prog||'').toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -419,7 +427,7 @@ dash.draw('profile',e=>{
       box.append(el('p','cs-pnote',sib.length?'This team has no 2025-26 scores loaded. The program’s team in this division last season: '+sib.map(r=>r.team).join(', ')+'.':(prog+' did not have a team in this division last season.')));e.append(box);continue}
     if(!s){box.append(el('p','cs-sub','No Varsity scores loaded for this season.'));const ot=ourTab(first.program,first.team);const mv=ot&&manVid(ot);const a=mv&&link(mv.url,'▶ '+mv.label+' (non-Varsity)');if(a){const L=el('div','cs-links');L.append(a);box.append(L)}e.append(box);continue}
     const kv=el('dl','cs-kv');const add=(k,v)=>kv.append(el('dt',null,k),el('dd',null,v));
-    add('Program',s.program);add('Team',s.team);add('Division',s.division||'—');
+    add('Program',s.program);add('Team',sn==='2025-26'&&oldNames.length?oldNames.join(' / '):s.team);add('Division',s.division||'—');
     add('Season average',s.avg!=null?f2(s.avg)+' ('+s.n+' event'+(s.n===1?'':'s')+')':'—');
     add('Season high',s.high!=null?f2(s.high)+' · '+shortName(s.high_event)+', '+s.high_date:'—');
     box.append(kv);
@@ -433,9 +441,10 @@ dash.draw('profile',e=>{
     if(sn==='2026-27'){if(s.note)box.append(el('p','cs-pnote',s.note));e.append(box);continue}
     box.append(el('div','cs-h0','Year-end event'));
     if(!s.yearend.length)box.append(el('p','cs-sub','Did not compete at The Summit or Youth Summit.'));
-    for(const y of s.yearend){const used=y.start==='Wild Card'?'a Wild Card bid':(((s.bids.find(b=>b.bid!=='Wild Card')||{}).bid)||y.start)+' bid';
-      const yp=el('p','cs-pline',shortName(y.event)+' ('+y.date+')'+(y.regional?'':' · entered on '+used)+(y.place_text?' · '+y.place_text:''));box.append(yp);box.append(evLinks(y.video,sn==='2026-27'?seasonVid(id,s.program,s.team):lastVid(id)));
-      for(const r of JA(y.rounds))box.append(el('p','cs-pline cs-indent',r.round+': '+(r.rank?ord(r.rank)+' · ':'')+f2(r.ps)+(r.ded?' (−'+f2(r.ded)+')':'')))}
+    for(const y of s.yearend){
+      box.append(el('p','cs-pline',shortName(y.event)+' ('+y.date+')'+(y.place_text?' · '+y.place_text:'')));
+      for(const r of JA(y.rounds))box.append(el('p','cs-pline cs-indent',r.round+': '+(r.rank?ord(r.rank)+' · ':'')+f2(r.ps)+(r.ded?' (−'+f2(r.ded)+')':'')));
+      const yv=link(y.video,'▶ Watch Video');if(yv){const L=el('div','cs-links cs-indent');L.append(yv);box.append(L)}}
     if(s.note)box.append(el('p','cs-pnote',s.note));
     e.append(box);
   }
