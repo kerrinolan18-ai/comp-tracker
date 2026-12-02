@@ -292,22 +292,24 @@ function bidView(e,tab,comp,sec){
   const minRank=Math.min(...types.map(t=>t.rank));
   const elig=F.filter(f=>(BRANK[f.holds]||0)<minRank);const held=F.filter(f=>f.holds&&(BRANK[f.holds]||0)>=minRank);
   bidWeights(F);
-  // one compact row per bid type: available, bid line, our gap, chance
-  const tb=el('table','cs-bidtab');const hr=el('tr');for(const h of ['Bid','Avail.','Bid line',tab,'Chance']){const thc=el('th',null,h);if(h==='Bid line'){const di=el('details','cs-info cs-ov-info cs-thinfo');const sm0=el('summary');sm0.setAttribute('aria-label','What is the bid line?');di.append(sm0,el('p',null,'The bid line is the lowest score that would win this bid today if every team competing for it scored its 2026-27 average. If '+tab+' scores above the line, '+tab+' would likely get the bid; below it, '+tab+' would need to outscore teams above it. The '+tab+' column shows how far '+tab+'’s average is above (+) or below (−) the line. A dash means too few teams have a 2026-27 score to set a line yet.'));thc.append(di)}hr.append(thc)}const th=el('thead');th.append(hr);tb.append(th);const tbd=el('tbody');
-  for(const t of types){const pr=P.find(p=>p.bid===t.bid);const bl=BL.find(x=>x.bid===t.bid);const tr=el('tr');
-    tr.append(val('td','cs-bidtype',t.bid,'bidinfo','bid',t.key),val('td',null,String(t.available),'bidinfo','available',t.key));
-    tr.append(bl&&bl.line!=null?val('td',null,f2(bl.line),'bidlines','line',bl.key):el('td','cs-sub','—'));
-    if(bl&&bl.gap!=null){const g=val('td',bl.gap>=0?'cs-good':'cs-bad',(bl.gap>=0?'+':'−')+f2(Math.abs(bl.gap)),'bidlines','gap',bl.key);tr.append(g)}else tr.append(el('td','cs-sub','—'));
-    tr.append(pr?(pr.status==='ok'?mark(el('td','cs-odds',words0(pr.prob)),'bids','prob',pr.key):mark(el('td','cs-sub',pr.status==='not split out'?'in At-Large':'—'),'bids','status',pr.key)):el('td','cs-sub','—'));
-    tbd.append(tr)}
+  // one small box per bid type: how many, the bid line with our gap, our chance
+  const sum=el('div','cs-bidsum');
+  for(const t of types){const pr=P.find(p=>p.bid===t.bid);const bl=BL.find(x=>x.bid===t.bid);
+    const c=el('div','cs-card cs-bidtile');const top=el('div','cs-bt-top');top.append(val('span','cs-big',String(t.available),'bidinfo','available',t.key),val('span','cs-h0',t.bid,'bidinfo','bid',t.key));c.append(top);
+    const ln=el('div','cs-sub cs-bt-line');
+    if(bl&&bl.line!=null){ln.append(document.createTextNode('Line '),val('b',null,f2(bl.line),'bidlines','line',bl.key));if(bl.gap!=null){ln.append(document.createTextNode(' · '+tab+' '));ln.append(val('b',bl.gap>=0?'cs-good':'cs-bad',(bl.gap>=0?'+':'−')+f2(Math.abs(bl.gap)),'bidlines','gap',bl.key))}}
+    else ln.append(document.createTextNode('No line yet'));
+    c.append(ln);
+    c.append(pr?(pr.status==='ok'?mark(el('div','cs-bt-odds',words0(pr.prob)),'bids','prob',pr.key):mark(el('div','cs-sub',pr.status==='not split out'?'Counted in At-Large':'—'),'bids','status',pr.key)):el('div','cs-sub','—'));
+    sum.append(c)}
+  e.append(sum);
   const anyb=P.find(p=>p.bid==='Any bid');
-  if(anyb&&types.length>1){const tot=info.reduce((s,b)=>s+(parseInt(b.available,10)||0),0);const tr=el('tr','cs-anytr');tr.append(el('td','cs-bidtype','Any bid'),el('td',null,tot?String(tot):''),el('td'),el('td'),anyb.status==='ok'?mark(el('td','cs-odds',words0(anyb.prob)),'bids','prob',anyb.key):el('td','cs-sub','—'));tbd.append(tr)}
-  tb.append(tbd);
+  if(anyb&&types.length>1){const tot=info.reduce((s,b)=>s+(parseInt(b.available,10)||0),0);const r=el('div','cs-bt-any');r.append(el('span','cs-h0','Any bid'+(tot?' · '+tot:'')));r.append(anyb.status==='ok'?mark(el('span','cs-bt-odds',words0(anyb.prob)),'bids','prob',anyb.key):el('span','cs-sub','—'));e.append(r)}
   const hrow=el('div','cs-ov-hrow');hrow.append(el('div','cs-h','Competing · '+elig.length+' teams'));
   const d=el('details','cs-info cs-ov-info');const sm=el('summary');sm.setAttribute('aria-label','How this works');
-  d.append(sm,mark(el('p',null,info[0].scope),'bidinfo','scope',info[0].key),el('p',null,'Bid line: the lowest score that would win that bid today if every team here scored its 2026-27 Varsity average (teams with no 2026-27 score left out). '+tab+': how far '+tab+'’s average is above (+) or below (−) the line'+((BL[0]&&/non-Varsity/.test(BL[0].our_src||''))?' (from TSN, a non-Varsity event, until '+tab+' has a Varsity score)':'')+'. Chance: how often '+tab+' won that bid in 10,000 simulated competitions built from 2026-27 scores only'+(P[0]&&P[0].confidence?' ('+P[0].confidence.toLowerCase()+' confidence)':'')+'.'),
+  d.append(sm,mark(el('p',null,info[0].scope),'bidinfo','scope',info[0].key),el('p',null,'Each box: the number of bids available; the bid line, the lowest score that would win that bid today if every team here scored its 2026-27 Varsity average (teams with no 2026-27 score left out); how far '+tab+'’s average is above (+) or below (−) that line'+((BL[0]&&/non-Varsity/.test(BL[0].our_src||''))?' (from TSN, a non-Varsity event, until '+tab+' has a Varsity score)':'')+'; and how often '+tab+' won that bid in 10,000 simulated competitions built from 2026-27 scores only'+(P[0]&&P[0].confidence?' ('+P[0].confidence.toLowerCase()+' confidence)':'')+'.'),
     el('p',null,'Teams are listed by weighted season average: the average event score pulled toward this field’s average by the equivalent of '+WK+' events, so one high score does not outrank a steadier record. Grey numbers are last season’s, for teams with no 2026-27 score yet. A team that already holds a bid can only compete for a better one. Amber cards may decline bids; they stay in the list and are left out of the chances.'));
-  hrow.append(d);const bx=el('div','cs-bidbox');bx.append(tb);e.append(hrow,bx);
+  hrow.append(d);e.append(hrow);
   const sortF=(a,b)=>((b.__w.cur)-(a.__w.cur))||((b.__w.v!=null)-(a.__w.v!=null))||((b.__w.v||0)-(a.__w.v||0));
   const ES=elig.sort(sortF);ES.forEach((f,k)=>e.append(bidCard(f,tab,false,k+1)));
   {const k=ES.findIndex(f=>f.ours);if(k>=0)pinUs(e,tab,ord(k+1)+' of '+ES.length,f2(ES[k].__w.v),ES[k].__w.lab)}
