@@ -23,7 +23,9 @@ function link(href,text,src,field,key){const u=safeUrl(href);if(!u)return null;c
 function status(el_,ids){for(const id of ids){const d=dash.data(id);if(d.status!=='ok'){el_.replaceChildren(el('p',d.status==='error'?'cs-err':'cs-sub',d.status==='error'?'This part didn’t load.':'—'));return false}}return true}
 function chips(box,list){const c=el('div','cs-chips');for(const x of list){if(x)c.append(x)}if(c.childNodes.length)box.append(c)}
 function infoRow(e,...ps){const row=el('div','cs-irow');const d=el('details','cs-info cs-ov-info');const s=el('summary');s.setAttribute('aria-label','How this works');d.append(s,...ps);row.append(d);e.append(row);return row}
-function pinUs(e,tab,rank,score,lab){const b=el('div','cs-pin');b.append(el('span','cs-pin-t',tab),el('span','cs-pin-r',rank),el('span','cs-pin-s',score),el('span','cs-sub cs-small',lab||''));e.prepend(b)}
+// our team's rank and score: hidden until the list scrolls past its top, then pinned to the top of the screen
+const PIO=('IntersectionObserver' in window)?new IntersectionObserver(es=>{for(const x of es){const p=x.target.__pin;if(!p||!x.target.isConnected){PIO.unobserve(x.target);continue}p.classList.toggle('cs-pin-on',!x.isIntersecting&&x.boundingClientRect.top<0&&x.rootBounds!=null&&x.target.offsetParent!==null)}}):null;
+function pinUs(e,tab,rank,score,lab){const b=el('div','cs-pin');b.append(el('span','cs-pin-t',tab),el('span','cs-pin-r',rank),el('span','cs-pin-s',score),el('span','cs-sub cs-small',lab||''));const sn=el('div','cs-pin-sent');sn.__pin=b;e.prepend(sn,b);if(PIO)PIO.observe(sn)}
 function chip(text,cls){return el('span','cs-chip'+(cls?' '+cls:''),text)}
 function nameEl(text,ent){const d=el('div','cs-name',text);if(ent!=null&&ent!==''){d.classList.add('cs-tlink');d.dataset.ent=String(ent);d.setAttribute('role','button');d.tabIndex=0}return d}
 function entOf(key){return String(key).split('|')[1]}
@@ -110,6 +112,7 @@ function closeProfile(){if(modal)modal.hidden=true}
 document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('.cs-tlink');if(t&&t.dataset.ent){ev.preventDefault();openProfile(t.dataset.ent);return}
   if(modal&&!modal.hidden&&(ev.target===modal||(ev.target.closest&&ev.target.closest('.cs-modal-x'))))closeProfile()});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeProfile();const t=ev.target.closest&&ev.target.closest('.cs-tlink');if(t&&(ev.key==='Enter'||ev.key===' ')&&t.dataset.ent){ev.preventDefault();openProfile(t.dataset.ent)}});
+document.querySelectorAll('.cs-ovseg').forEach(nav=>nav.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{nav.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const sec=nav.closest('.cs-team');sec.querySelectorAll('.cs-ovgrp').forEach(g=>{g.hidden=g.dataset.g!==b.dataset.g});try{dash.draw(b.dataset.g==='bids'?'ovbids':'ovbars')}catch(err){}})));
 document.querySelectorAll('.cs-btype').forEach(nav=>{nav.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
   nav.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));dash.draw('comp')}))});
 const h=(location.hash||'').replace('#','');
@@ -360,8 +363,7 @@ const LASTN={CHAMPS:['ASCS Champs Grand Nationals','Dec 20-21, 2025'],NCA:['NCA 
 const BIDREV={CHAMPS:'Dec 22, 2025',NCA:'Mar 2, 2026',SPIRIT:'Feb 2, 2026',ALOHA:'Mar 9, 2026',USA:'Mar 16, 2026',UCA:'Mar 16, 2026'};
 function lastCompView(e,tab,comp,mode,sec){
   const R=dash.data('lastcomp').data.filter(r=>r.tab===tab&&r.comp===comp);const B=dash.data('lastbids').data.filter(r=>r.tab===tab&&r.comp===comp);
-  if(!LASTN[comp]){e.append(el('div','cs-h',COMPN[comp]+' · last season'));e.append(el('div','cs-soon','This is a non-Varsity competition, so last season’s results aren’t on Varsity TV.'));return}
-  e.append(el('div','cs-h',LASTN[comp][0]+' · '+LASTN[comp][1]+' · last season'));
+  if(!LASTN[comp]){e.append(el('div','cs-soon','This is a non-Varsity competition, so last season’s results aren’t on Varsity TV.'));return}
   if(mode==='division'){
     infoRow(e,el('p',null,'How '+DIVNAME[tab].replace(/ (Small|Medium)$/,'')+' finished at this competition last season, ranked by event score across the whole division as the event ran it (break placements shown). If the event did not split the division by size, every team in it is ranked together whatever its size; if it did, only our size’s division is ranked and the other divisions are listed below it. Teams are listed under the names they used then; tap a name for the team’s full history.'));
     const BASED={Y2K:'L2 Youth - Flex',J3:'L3 Junior',JSlay:'L4 Junior - Flex',C3:'L3 Senior Coed'}[tab];const OURSZ={Y2K:'Small',J3:'Small',JSlay:'Medium',C3:'Small'}[tab];

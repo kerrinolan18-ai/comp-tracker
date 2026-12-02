@@ -293,3 +293,17 @@ body{margin:0;background:var(--color-bg);font-family:var(--font-anthropic-sans);
 .cs-hdr-all{background:#000 url(../img/ataglance.jpg) center/100% 100% no-repeat!important;border:0!important;padding:0!important;aspect-ratio:2576/501}
 .cs-hdr-all::before{display:none!important}
 .cs-hdr-all .cs-hdr-in{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Dec 1 evening */
+.cs-hdr-all{aspect-ratio:auto!important;height:122px;background-size:cover!important;background-position:left center!important}
+.cs-ovseg{display:flex;flex-direction:column;gap:6px;margin:4px 0 12px}
+.cs-ovseg button{font:inherit;font-family:var(--cs-hf);font-weight:700;font-size:var(--cds-font-size-caption);text-transform:uppercase;letter-spacing:.05em;text-align:left;padding:11px 14px;border-radius:12px;border:1px solid var(--color-border-line);background:var(--color-panel);color:var(--color-fg-muted);cursor:pointer}
+.cs-ovseg button[aria-pressed="true"]{background:linear-gradient(115deg,#0b1430,#1d3a8a);color:#fff;border-color:#1d3a8a;box-shadow:0 4px 12px -6px rgba(29,58,138,.7)}
+.cs-ovgrp>.cs-ov-hrow>.cs-h{display:none}
+.cs-ovgrp>.cs-ov-hrow{justify-content:flex-end;margin-top:-4px}
+.cs-tabbar button.cs-tab-all{color:#3c4350;font-weight:600;background:rgba(15,23,42,.1);border-right:1px solid rgba(15,23,42,.15)}
+.cs-tabbar button.cs-tab-all[aria-pressed="true"]{color:var(--color-fg);font-weight:800;background:#fff;border-top-color:#1d3a8a}
+.cs-bidbox{background:linear-gradient(165deg,#3a4d74 0%,#2d3d5e 100%)!important;border-color:#4a5d85!important}
+.cs-bidbox th{color:#c3cee2}.cs-bidbox .cs-sub{color:#b4c0d6}
+.cs-pin{display:none!important}
+.cs-pin.cs-pin-on{display:flex!important;position:fixed;top:8px;left:50%;transform:translateX(-50%);width:min(744px,calc(100% - 20px));z-index:30;margin:0}
+.cs-pin-sent{height:1px;margin-bottom:-1px}
