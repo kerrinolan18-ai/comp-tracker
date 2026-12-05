@@ -42,3 +42,7 @@
 .cs-tabbar button[data-tab="JOV"][aria-pressed="true"]{border-top-color:#0a0a0a}
 .cs-ovt{margin:8px 0}
 .cs-ovt.cs-seg2{max-width:none}
+
+.cs-used{display:flex;gap:6px;align-items:center;position:relative;font-size:13px;color:#4b5563;margin:2px 0 10px;line-height:1.35}
+.cs-used .cs-ov-info{margin:0;flex:none}
+.cs-sw-move{background:#fff;border:2px dashed #6b7280 !important}

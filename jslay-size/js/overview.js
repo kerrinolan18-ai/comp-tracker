@@ -11,7 +11,17 @@ fn:(teams,results,manual,competitions,bids,bidlines,lastcomp,last_season,nat2526
   const short=n=>String(n||'').replace(/^(\w[\w ]*?):.*$/,'$1');
   const out=[];const st={};const put=(part,key,label)=>{const r={key:part+'|'+key,part,kind:'stat',label,small:'—',med:'—'};out.push(r);st[part+'|'+key]=r;return r};
   const set=(part,key,sz,v)=>{st[part+'|'+key][sz==='Small'?'small':'med']=v};
-  const bar=(part,sz,label,ent,val,rank,us)=>out.push({key:'bar|'+part+'|'+sz+'|'+label,part,kind:'bar',div:us?'JSlay':sz,label,ent:ent==null?'':String(ent),val:Math.round(val*10000)/10000,rank});
+  // Size each team is in this season (team list) and last season (Varsity results), keyed on team id
+  const nowSz={},lastSz={};
+  for(const r of teams){if(r.ours)continue;const e=String(r.key).split('|')[1],s=r.tab==='JMed'?'Medium':'Small';nowSz[e]=nowSz[e]&&nowSz[e]!==s?'both':s}
+  const addLast=(e,s)=>{if(e==null||e===''||!s)return;e=String(e);lastSz[e]=lastSz[e]&&lastSz[e]!==s?'both':s};
+  for(const r of nat2526||[])addLast(r.ent,r.size);
+  for(const r of lastcomp||[])if(/^L4 Junior - Flex/.test(r.division||''))addLast(r.ent,dsize(r.division)||r.size);
+  for(const r of last_season||[])if(/L4 Junior\W+Flex/.test(r.division_2526||''))addLast(r.ent,dsize(r.division_2526));
+  const SH={Small:'Small',Medium:'Med'};
+  const bar=(part,sz,label,ent,val,rank,us)=>{const e=ent==null?'':String(ent);const isNow=part==='div'||part==='nca';
+    const o=isNow?lastSz[e]:nowSz[e];const moved=!us&&o&&o!=='both'&&o!==sz?(isNow?'was '+SH[o]:'now '+SH[o]):'';
+    out.push({key:'bar|'+part+'|'+sz+'|'+label,part,kind:'bar',div:us?'JSlay':sz,label,ent:e,val:Math.round(val*10000)/10000,rank,moved,other:moved?o:''})};
   for(const [k,l] of [['n','Teams with a 2026-27 score'],['top','Top average'],['third','3rd-place average'],['us','Where JSlay would rank'],['gap3','JSlay vs. 3rd place']])put('div',k,l);
   for(const [k,l] of [['list','Teams on the NCA list in this division'],['scored','Of those, with a 2026-27 score'],['us','JSlay among the scored teams'],['line','At-Large bid line'],['gap','JSlay vs. the line'],['al','Chance of At-Large'],['champs','Chance of any bid at ASCS Champs (Dec 19-20, 2026)']])put('nca',k,l);
   for(const [k,l] of [['n','Teams in the division'],['win','Winning score'],['third','3rd-place score'],['mid','Middle score']])put('nca25',k,l);
@@ -99,13 +109,14 @@ dash.draw('ovbar',{
     const lo=Math.min(...rows.map(r=>r.val))-1,hi=Math.max(...rows.map(r=>r.val));
     const x=d3.scaleLinear().domain([lo,hi]).range([4,W-labW-valW-6]);
     const g=svg.selectAll('g').data(rows).join('g').attr('transform',(r,i)=>`translate(0,${i*(bh+gap)})`);
-    g.append('title').text(r=>(r.div==='JSlay'?'JSlay':r.div+(r.rank?' #'+r.rank:''))+' · '+r.label+' · '+r.val.toFixed(2));
+    g.append('title').text(r=>(r.div==='JSlay'?'JSlay':r.div+(r.rank?' #'+r.rank:''))+' · '+r.label+(r.moved?' ('+r.moved+')':'')+' · '+r.val.toFixed(2));
     const lab=g.append('text').attr('x',0).attr('y',bh/2).attr('dy','0.35em').style('font-size','12px').style('font-weight',r=>r.div==='JSlay'?'800':null);
     lab.append('tspan').style('font-weight','800').style('fill',r=>r.div==='Small'?'#0b7f95':(r.div==='Medium'?'#111':'#b45309')).text(r=>r.div==='JSlay'?'★ ':(r.div==='Small'?'S':'M')+(r.rank||'')+'  ');
     lab.append('tspan').attr('class',r=>r.ent?'cs-tlink':null).attr('data-ent',r=>r.ent||null).text(r=>r.label);
-    lab.each(function(){let t=this.lastChild.textContent;while(this.getComputedTextLength()>labW-6&&t.length>4){t=t.slice(0,-2);this.lastChild.textContent=t+'…'}});
+    lab.filter(r=>r.moved).append('tspan').style('font-weight','700').style('fill','#6b7280').style('font-size','11px').text(r=>'  ↔ '+r.moved);
+    lab.each(function(){const n=this.childNodes[1];let t=n.textContent;while(this.getComputedTextLength()>labW-6&&t.length>4){t=t.slice(0,-2);n.textContent=t+'…'}});
     g.append('rect').attr('x',labW).attr('y',2).attr('height',bh-4).attr('rx',3).attr('width',r=>Math.max(2,x(r.val)))
-      .style('fill',r=>COL[r.div]).style('stroke',r=>r.div==='JSlay'?'#b45309':(r.div==='Small'?'#0b7f95':'none')).style('stroke-width',r=>r.div==='JSlay'?2:1)
+      .style('fill',r=>COL[r.div]).style('stroke',r=>r.moved?(r.other==='Small'?'#18d6f5':'#111111'):(r.div==='JSlay'?'#b45309':(r.div==='Small'?'#0b7f95':'none'))).style('stroke-width',r=>r.div==='JSlay'||r.moved?2:1).style('stroke-dasharray',r=>r.moved?'4 2':null)
       .attr('data-source','compare').attr('data-field','val').attr('data-where',r=>'key='+enc(r.key));
     g.append('text').attr('x',r=>labW+Math.max(2,x(r.val))+5).attr('y',bh/2).attr('dy','0.35em').style('font-size','12px').style('font-variant-numeric','tabular-nums').text(r=>r.val.toFixed(2));
   }
