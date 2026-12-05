@@ -276,6 +276,7 @@ function compCard(x,rank,main){
   if(x.a!=null)s.append(el('div','cs-big',f2(x.a)),el('div','cs-sub','2026-27 avg · '+x.n));
   else if(r.avg_2526!=null)s.append(val('div','cs-big cs-dim',f2(r.avg_2526),'competitions','avg_2526',r.key),el('div','cs-sub','2025-26 avg'));
   else s.append(el('div','cs-sub','no scores'));
+  if(Array.isArray(r.times)&&r.times.length){const t=el('div','cs-ctimes');for(const [d,h] of r.times)t.append(el('span',null,d),el('span',null,h));s.append(t)}
   row.append(s);c.append(row);return c;
 }
 const BRANK={'Wild Card':1,'At-Large':2,'Partial-Paid':3,'Partial Paid':3,'Full Paid':4,'Paid':4};

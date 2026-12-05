@@ -322,3 +322,6 @@ body{margin:0;background:var(--color-bg);font-family:var(--font-anthropic-sans);
 .cs-bt-line{margin-top:6px;font-variant-numeric:tabular-nums}
 .cs-bt-odds{font-weight:700;font-size:var(--cds-font-size-caption);margin-top:3px}
 .cs-bt-any{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:9px 12px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius,12px);background:var(--color-panel);margin-bottom:12px}
+/* Dec 4: compete times under the score */
+.cs-ctimes{display:grid;grid-template-columns:auto auto;column-gap:10px;row-gap:1px;justify-content:end;margin-top:6px;font-size:11px;line-height:1.35;color:var(--color-fg-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cs-ctimes span:nth-child(odd){text-align:left}.cs-ctimes span:nth-child(even){text-align:right}
