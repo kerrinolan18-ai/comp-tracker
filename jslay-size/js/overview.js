@@ -15,7 +15,9 @@ fn:(teams,results,manual,competitions,bids,bidlines,lastcomp,last_season)=>{
   for(const [k,l] of [['n','Teams with a 2026-27 score'],['top','Top average'],['third','3rd-place average'],['us','Where JSlay would rank'],['gap3','JSlay vs. 3rd place']])put('div',k,l);
   for(const [k,l] of [['list','Teams on the NCA list in this division'],['scored','Of those, with a 2026-27 score'],['us','JSlay among the scored teams'],['line','At-Large bid line'],['gap','JSlay vs. the line'],['al','Chance of At-Large'],['champs','Chance of any bid at ASCS Champs (Dec 19-20, 2026)']])put('nca',k,l);
   for(const [k,l] of [['n','Teams in the division'],['win','Winning score'],['third','3rd-place score'],['mid','Middle score']])put('nca25',k,l);
+  for(const [k,l] of [['n','Teams with a Nationals score'],['best','Best Nationals score'],['mid','Middle score']])put('nat25',k,l);
   for(const [k,l] of [['n','Teams that went'],['best','Best score'],['mid','Middle score']])put('sum25',k,l);
+  const NATS=[['jamfest_es','JAMfest'],['cheersport_es','CHEERSPORT'],['nca_es','NCA']];
   const manBy={};for(const m of manual||[]){if(m.es==null)continue;const k=m.tab+'|'+m.comp;if(!manBy[k]||(m.at||'')>(manBy[k].at||''))manBy[k]=m}
   const manFor=t=>Object.values(manBy).filter(m=>m.tab===t).map(m=>Number(m.es));
   for(const [t,sz] of TABS){
@@ -46,6 +48,10 @@ fn:(teams,results,manual,competitions,bids,bidlines,lastcomp,last_season)=>{
     set('nca25','n',sz,String(N.length));if(N[0])set('nca25','win',sz,f2(N[0].es)+' · '+N[0].team);if(N[2])set('nca25','third',sz,f2(N[2].es)+' · '+N[2].team);if(N.length)set('nca25','mid',sz,f2(med(N.map(r=>r.es))));
     N.forEach((r,i)=>bar('nca25',sz,r.program+' · '+r.team,r.ent,r.es,i+1,false));
     // Last season at The Summit (Apr 30-May 3, 2026): teams in this size last season that went
+    // Last season at the Nationals (JAMfest, CHEERSPORT, NCA): each team's best event score there
+    const NT=last_season.filter(r=>r.tab===t&&r.same_division&&new RegExp(sz+'$').test(String(r.division_2526||'').trim())).map(r=>{let b=null;for(const [f,n] of NATS)if(r[f]!=null&&(b==null||r[f]>b.v))b={v:Number(r[f]),n};return b?{r,b}:null}).filter(Boolean).sort((a,b)=>b.b.v-a.b.v);
+    set('nat25','n',sz,String(NT.length));if(NT[0])set('nat25','best',sz,f2(NT[0].b.v)+' · '+NT[0].r.team+' ('+NT[0].b.n+')');if(NT.length)set('nat25','mid',sz,f2(med(NT.map(x=>x.b.v))));
+    NT.forEach((x,i)=>bar('nat25',sz,x.r.program+' · '+x.r.team+' · '+x.b.n,x.r.ent,x.b.v,i+1,false));
     const S=last_season.filter(r=>r.tab===t&&r.same_division&&r.yearend_es!=null&&new RegExp(sz+'$').test(String(r.division_2526||'').trim())).sort((a,b)=>b.yearend_es-a.yearend_es);
     set('sum25','n',sz,String(S.length));if(S[0])set('sum25','best',sz,f2(S[0].yearend_es)+' · '+S[0].team+(S[0].yearend?' ('+short(S[0].yearend)+')':''));if(S.length)set('sum25','mid',sz,f2(med(S.map(r=>r.yearend_es))));
     S.forEach((r,i)=>bar('sum25',sz,r.program+' · '+r.team+(r.yearend?' · '+short(r.yearend):''),r.ent,r.yearend_es,i+1,false));
@@ -56,6 +62,15 @@ fn:(teams,results,manual,competitions,bids,bidlines,lastcomp,last_season)=>{
 const COL={Small:'#18d6f5',Medium:'#111111',JSlay:'#ffffff'};
 const enc=v=>String(v).replace(/%/g,'%25').replace(/&/g,'%26').replace(/=/g,'%3D');
 function mk(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+// Overview toggles: This Season / Last Season, then which comparison
+function ovShow(){const sec=document.getElementById('JOV');if(!sec)return;
+  const on=n=>{const b=n&&n.querySelector('button[aria-pressed="true"]');return b?b.dataset.v:null};
+  const season=on(sec.querySelector('.cs-ovt[data-ovl="season"]'))||'now';
+  sec.querySelectorAll('.cs-ovt[data-ovl="now"],.cs-ovt[data-ovl="last"]').forEach(n=>{n.hidden=n.dataset.ovl!==season});
+  const part=on(sec.querySelector('.cs-ovt[data-ovl="'+season+'"]'));
+  sec.querySelectorAll('.cs-ovw-sec').forEach(x=>{x.hidden=x.dataset.ov!==season+':'+part})}
+document.querySelectorAll('.cs-ovt button').forEach(b=>b.addEventListener('click',()=>{b.closest('.cs-ovt').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));ovShow()}));
+ovShow();
 dash.draw('ovtab',host=>{
   const part=host.dataset.part;const d=dash.data('compare');
   if(d.status!=='ok'||!Array.isArray(d.data)){host.replaceChildren(mk('p','cs-sub',d.status==='error'?'This part didn’t load.':'—'));return}

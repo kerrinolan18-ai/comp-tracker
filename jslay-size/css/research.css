@@ -40,3 +40,5 @@
 .cs-ovw-chart svg{display:block;overflow:visible}
 .cs-ovw-chart text{fill:var(--color-fg)}
 .cs-tabbar button[data-tab="JOV"][aria-pressed="true"]{border-top-color:#0a0a0a}
+.cs-ovt{margin:8px 0}
+.cs-ovt.cs-seg2{max-width:none}
