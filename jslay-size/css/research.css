@@ -1,0 +1,18 @@
+/* L4 Junior Flex size research: extras on top of the main site's styles */
+.cs-hdr-note{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 2px 10px;line-height:1.45}
+.cs-team[data-tab="JSlay"],.cs-team[data-tab="JMed"]{--cs-accent:#0fb8d6;--cs-accent-text:#0b7f95;--cs-on-accent:#050505}
+.cs-modal{--cs-accent:#0fb8d6;--cs-accent-text:#0b7f95;--cs-on-accent:#050505}
+/* J4 Flex Small: blue and black swapped (electric blue background, black label) */
+.cs-hdr-jslay{background-color:#18d6f5;background-image:radial-gradient(circle at 12% 70%,rgba(0,0,0,.07) 0 1.5px,transparent 2.5px),radial-gradient(circle at 63% 22%,rgba(0,0,0,.05) 0 1px,transparent 2px),repeating-linear-gradient(97deg,rgba(0,0,0,.04) 0 2px,transparent 2px 9px)}
+.cs-hdr-jslay .cs-hdr-in{background:#0a0a0a;color:#fff;filter:drop-shadow(0 2px 8px rgba(0,0,0,.45))}
+.cs-hdr-jslay .cs-hdr-div{color:#fff;text-shadow:0 0 8px rgba(24,214,245,.7),2px 2px 0 #000}
+.cs-hdr-jslay .cs-hdr-team{color:#18d6f5;opacity:1}
+.cs-hdr-jslay .cs-hdr-size{background:#18d6f5;color:#050505}
+/* J4 Flex Med: the main dashboard's JSlay look (black background, electric blue label) */
+.cs-hdr-jslay.cs-hdr-med{background-color:#0a0a0a;background-image:radial-gradient(circle at 12% 70%,rgba(255,255,255,.07) 0 1.5px,transparent 2.5px),radial-gradient(circle at 63% 22%,rgba(255,255,255,.05) 0 1px,transparent 2px),repeating-linear-gradient(97deg,rgba(255,255,255,.035) 0 2px,transparent 2px 9px)}
+.cs-hdr-med .cs-hdr-in{background:#18d6f5;color:#050505;filter:drop-shadow(0 0 10px rgba(24,214,245,.55))}
+.cs-hdr-med .cs-hdr-div{color:#050505;text-shadow:2px 2px 0 #fff,-1px -1px 0 rgba(255,255,255,.6)}
+.cs-hdr-med .cs-hdr-team{color:#050505;opacity:.9}
+.cs-hdr-med .cs-hdr-size{background:#0a0a0a;color:#18d6f5}
+/* two-tab bar */
+.cs-tabbar button[data-tab="JMed"][aria-pressed="true"]{border-top-color:#18d6f5}
