@@ -1,6 +1,6 @@
 dash.calc('compare',{title:'Small vs. Medium comparison',description:'JSlay in L4 Junior Flex Small vs. Medium: Full Division standing this season, the NCA field and bid chances, and last season at NCA and The Summit. JSlay uses its TSN score in both.',
-inputs:['teams','results_2627','manual','competitions','bids','bidlines','lastcomp','last_season'],
-fn:(teams,results,manual,competitions,bids,bidlines,lastcomp,last_season)=>{
+inputs:['teams','results_2627','manual','competitions','bids','bidlines','lastcomp','last_season','nat2526'],
+fn:(teams,results,manual,competitions,bids,bidlines,lastcomp,last_season,nat2526)=>{
   const TABS=[['JSlay','Small'],['JMed','Medium']];
   const f2=x=>x==null||isNaN(x)?'—':Number(x).toFixed(2);
   const ord=n=>{const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])};
@@ -48,13 +48,16 @@ fn:(teams,results,manual,competitions,bids,bidlines,lastcomp,last_season)=>{
     set('nca25','n',sz,String(N.length));if(N[0])set('nca25','win',sz,f2(N[0].es)+' · '+N[0].team);if(N[2])set('nca25','third',sz,f2(N[2].es)+' · '+N[2].team);if(N.length)set('nca25','mid',sz,f2(med(N.map(r=>r.es))));
     N.forEach((r,i)=>bar('nca25',sz,r.program+' · '+r.team,r.ent,r.es,i+1,false));
     // Last season at The Summit (Apr 30-May 3, 2026): teams in this size last season that went
-    // Last season at the Nationals (JAMfest, CHEERSPORT, NCA): each team's best event score there
-    const NT=last_season.filter(r=>r.tab===t&&r.same_division&&new RegExp(sz+'$').test(String(r.division_2526||'').trim())).map(r=>{let b=null;for(const [f,n] of NATS)if(r[f]!=null&&(b==null||r[f]>b.v))b={v:Number(r[f]),n};return b?{r,b}:null}).filter(Boolean).sort((a,b)=>b.b.v-a.b.v);
-    set('nat25','n',sz,String(NT.length));if(NT[0])set('nat25','best',sz,f2(NT[0].b.v)+' · '+NT[0].r.team+' ('+NT[0].b.n+')');if(NT.length)set('nat25','mid',sz,f2(med(NT.map(x=>x.b.v))));
-    NT.forEach((x,i)=>bar('nat25',sz,x.r.program+' · '+x.r.team+' · '+x.b.n,x.r.ent,x.b.v,i+1,false));
-    const S=last_season.filter(r=>r.tab===t&&r.same_division&&r.yearend_es!=null&&new RegExp(sz+'$').test(String(r.division_2526||'').trim())).sort((a,b)=>b.yearend_es-a.yearend_es);
-    set('sum25','n',sz,String(S.length));if(S[0])set('sum25','best',sz,f2(S[0].yearend_es)+' · '+S[0].team+(S[0].yearend?' ('+short(S[0].yearend)+')':''));if(S.length)set('sum25','mid',sz,f2(med(S.map(r=>r.yearend_es))));
-    S.forEach((r,i)=>bar('sum25',sz,r.program+' · '+r.team+(r.yearend?' · '+short(r.yearend):''),r.ent,r.yearend_es,i+1,false));
+    // Last season at the Nationals (JAMfest, CHEERSPORT, NCA): each team's best event score, in the size it competed in
+    const EVN={JAM:'JAMfest',CS:'CHEERSPORT',NCA:'NCA'};const best={};
+    for(const r of nat2526.filter(r=>r.size===sz&&EVN[r.event]&&r.es!=null)){const k=r.program+'|'+r.team;if(!best[k]||r.es>best[k].es)best[k]=r}
+    const NT=Object.values(best).sort((a,b)=>b.es-a.es);
+    set('nat25','n',sz,String(NT.length));if(NT[0])set('nat25','best',sz,f2(NT[0].es)+' · '+NT[0].team+' ('+EVN[NT[0].event]+')');if(NT.length)set('nat25','mid',sz,f2(med(NT.map(r=>r.es))));
+    NT.forEach((r,i)=>bar('nat25',sz,r.program+' · '+r.team+' · '+EVN[r.event],r.ent,r.es,i+1,false));
+    // Last season at The Summit: score in the last round each team competed in
+    const S=nat2526.filter(r=>r.size===sz&&r.event==='SUM').sort((a,b)=>({Finals:2,'Semi-Finals':1}[b.round]||0)-({Finals:2,'Semi-Finals':1}[a.round]||0)||b.score-a.score);
+    set('sum25','n',sz,String(S.length));if(S[0])set('sum25','best',sz,f2(S[0].score)+' · '+S[0].team+' ('+S[0].round+')');if(S.length)set('sum25','mid',sz,f2(med(S.map(r=>r.score))));
+    S.forEach((r,i)=>bar('sum25',sz,r.program+' · '+r.team+' · '+r.round,r.ent,r.score,i+1,false));
   }
   return out;
 }});
