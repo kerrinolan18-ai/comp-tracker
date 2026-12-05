@@ -16,3 +16,27 @@
 .cs-hdr-med .cs-hdr-size{background:#0a0a0a;color:#18d6f5}
 /* two-tab bar */
 .cs-tabbar button[data-tab="JMed"][aria-pressed="true"]{border-top-color:#18d6f5}
+/* Dec 4 evening: plain Small / Med headers with the size as the main call-out */
+.cs-hdr-plain{padding:18px 18px 16px;border-radius:var(--cds-radius);border:0}
+.cs-hdr-plain .cs-hdr-team{font-size:var(--cds-font-size-caption);font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.cs-hdr-plain .cs-hdr-big{font-family:var(--cs-hf);font-weight:800;font-size:2.8rem;line-height:1;text-transform:uppercase;letter-spacing:.02em;margin-top:6px}
+.cs-hdr-plain .cs-hdr-sub{font-family:var(--cs-hf);font-weight:600;font-size:1.05rem;margin-top:6px}
+.cs-hdr-sm{background:#18d6f5;color:#050505}
+.cs-hdr-md{background:#0a0a0a;color:#fff}
+/* Overview */
+.cs-team[data-tab="JOV"]{--cs-accent:#0fb8d6;--cs-accent-text:#0b7f95;--cs-on-accent:#050505}
+.cs-ovw-legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--color-fg-muted);margin:0 2px 6px}
+.cs-sw2{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:5px;vertical-align:middle;border:1.5px solid transparent}
+.cs-ovw-sec{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:4px 12px 10px;margin:10px 0}
+.cs-ovw-sec>.cs-h{margin:12px 0 8px}
+.cs-cmp{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums;margin-bottom:8px}
+.cs-cmp th,.cs-cmp td{padding:6px 6px;border-bottom:1px solid var(--color-border-line);text-align:left;vertical-align:top}
+.cs-cmp tbody th{font-weight:500;color:var(--color-fg-muted);width:38%}
+.cs-cmp thead th{font-family:var(--cs-hf);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.cs-cmp .cs-cmp-s{background:#18d6f5;color:#050505;border-radius:6px 6px 0 0}
+.cs-cmp .cs-cmp-m{background:#111;color:#fff;border-radius:6px 6px 0 0}
+.cs-cmp td{width:31%}
+.cs-ovw-chart{margin:4px 0 2px}
+.cs-ovw-chart svg{display:block;overflow:visible}
+.cs-ovw-chart text{fill:var(--color-fg)}
+.cs-tabbar button[data-tab="JOV"][aria-pressed="true"]{border-top-color:#0a0a0a}

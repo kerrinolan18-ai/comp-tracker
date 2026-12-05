@@ -87,7 +87,7 @@ function showTab(tab){
   try{dash.setLink(tab)}catch(e){}
 }
 document.querySelectorAll('.cs-tabbar button').forEach(b=>b.addEventListener('click',()=>{showTab(b.dataset.tab);window.scrollTo({top:0})}));
-{const h0=(location.hash||'').replace('#','');if(h0==='JMed'||h0==='JSlay')showTab(h0);}
+{const h0=(location.hash||'').replace('#','');if(h0==='JMed'||h0==='JSlay'||h0==='JOV')showTab(h0);}
 function showView(sec,view){
   sec.querySelectorAll('.cs-seg:not(.cs-mode):not(.cs-btype) button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.view===view)));
   sec.querySelectorAll('.cs-view').forEach(v=>{v.hidden=v.dataset.view!==view});
