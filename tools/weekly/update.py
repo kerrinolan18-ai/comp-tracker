@@ -114,6 +114,24 @@ for (tab,eid,p,t),recs in TE.items():
         check.append((row['program'],row['team'],row['event'],o and o['es'],row['es']))
         continue
     added.append(row)
+# ---- size rule: Full Division holds only our size (or size unknown) ----
+OURSZ={'Y2K':'Small','J3':'Small','JSlay':'Medium','C3':'Small'}
+def divsize(d):
+    m=re.search(r'-\s(XSmall|Small|Medium|Large|XLarge)$',d.strip()); return m and ('Small' if m.group(1)=='XSmall' else m.group(1))
+SZ=collections.defaultdict(set)
+for (tab,eid,p,t),recs in TE.items():
+    for r in recs:
+        z=divsize(r['div'])
+        if z: SZ[(tab,ent_for(tab,r['prog'],r['team']))].add(z)
+TSIZE={(x['tab'],int(x['key'].split('|')[1])):x['size'] for x in T['rows']}
+OTHER=set()
+for k,zs in SZ.items():
+    tab,ent=k; cur=TSIZE.get(k,'Unknown')
+    if OURSZ[tab] in zs: continue
+    if cur==OURSZ[tab]: print('NOTE: listed',cur,'but competed as',zs,k,NAMES.get(k)); continue
+    OTHER.add(k)
+for k in sorted(OTHER): print('OTHER SIZE (left out of Full Division):',k,NAMES.get(k) or [n[1:3] for n in newteams if (n[0],n[3])==k],sorted(SZ[k]))
+added=[a for a in added if (a['tab'],a['ent']) not in OTHER]
 newR=R['rows']+added
 
 # ---- this-season stats per (tab,ent) ----
@@ -121,17 +139,23 @@ S=collections.defaultdict(list)
 for x in newR: S[(x['tab'],x['ent'])].append(x['es'])
 
 # teams.json
-trows=T['rows']; have={(x['tab'],int(x['key'].split('|')[1])) for x in trows}
+trows=[x for x in T['rows'] if (x['tab'],int(x['key'].split('|')[1])) not in OTHER]
+for x in trows:
+    k=(x['tab'],int(x['key'].split('|')[1]))
+    if x['size']=='Unknown' and OURSZ[x['tab']] in SZ.get(k,()): x['size']=OURSZ[x['tab']]; x['size_source']='Varsity division (2026-27)'
+have={(x['tab'],int(x['key'].split('|')[1])) for x in trows}
 for x in trows:
     xs=S.get((x['tab'],int(x['key'].split('|')[1])))
     if xs:
         x['avg_2627']=round(sum(xs)/len(xs),4); x['events_2627']=len(xs); x['high']=round(max(xs),4); x['low']=round(min(xs),4)
 for tab,prog,team,ent in newteams:
+    if (tab,ent) in OTHER: continue
     if (tab,ent) in have or not S.get((tab,ent)): continue
     xs=S[(tab,ent)]
     szs={m.group(1) for (tb,e,p,t),rs in TE.items() if tb==tab and (p,t)==(nz(prog),nz(team)) for r in rs for m in [re.search(r'-\s(Small|Medium|Large|XSmall)$',r['div'])] if m}
     sz=szs.pop() if len(szs)==1 else 'Unknown'; src='Varsity division' if sz!='Unknown' else 'unknown'
     CONF={('J3','universitycheerforce','rain'):'Small'}
+    if szs=={OURSZ[tab]} or sz=='Unknown' and OURSZ[tab] in {divsize(r['div']) for (tb,e,p,t),rs in TE.items() if tb==tab and (p,t)==(nz(prog),nz(team)) for r in rs}: sz=OURSZ[tab]; src='Varsity division'
     if (tab,nz(prog),nz(team)) in CONF: sz=CONF[(tab,nz(prog),nz(team))]; src='confirmed size'
     if sz=='Unknown':
         for cr in C['rows']:
@@ -148,6 +172,11 @@ for x in C['rows']:
     xs=S.get((x['tab'],x.get('ent')))
     if xs: x['avg_2627']=round(sum(xs)/len(xs),4); x['n_2627']=len(xs); x['events_2627']=len(xs)
 
+# any team (not ours) whose known size differs from our team's size stays out of Full Division
+X={(x['tab'],int(x['key'].split('|')[1])) for x in trows if not x.get('ours') and x['size'] not in ('Unknown',OURSZ[x['tab']])}
+for k in sorted(X): print('OTHER SIZE (team list/sheet):',k,NAMES.get(k) or [x['program']+' '+x['team'] for x in trows if (x['tab'],int(x['key'].split('|')[1]))==k])
+trows=[x for x in trows if (x['tab'],int(x['key'].split('|')[1])) not in X]
+newR=[x for x in newR if (x['tab'],x['ent']) not in X or x in R['rows']]
 json.dump(dict(rows=newR,meta=R.get('meta')),open(O+'results_2627.json','w'))
 json.dump(dict(rows=trows,meta=T.get('meta')),open(O+'teams.json','w'))
 json.dump(dict(rows=C['rows'],meta=C.get('meta')),open(O+'competitions.json','w'))
