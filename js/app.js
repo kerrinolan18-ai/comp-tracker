@@ -175,6 +175,7 @@ function teamHead(r,m){
   m.append(nameEl(r.program+' · '+r.team,entOf(r.key)));
   const sub=el('div','cs-sub');sub.append(val('span',null,r.location||'','teams','location',r.key),document.createTextNode(r.location?' · ':''),val('span',null,r.size==='Unknown'?'size unknown':r.size,'teams','size',r.key));
   m.append(sub);
+  if(r.size_note)m.append(el('div','cs-sub cs-small',r.size_note));
 }
 function changeTags(t){const out=[];for(const x of String(t||'').split(/;\s*/)){if(!x)continue;const g=/different division/i.test(x)?'Division Change':(/^was (XSmall|Small|Medium|Large)\b/i.test(x)?'Size Change':(/^was |now named|also listed as/i.test(x)?'Name Change':null));if(g&&!out.includes(g))out.push(g)}return out}
 function bidTag(b){return 'Holds '+String(b||'').split(' · ')[0]}
@@ -187,6 +188,7 @@ function compChips(r){const ch=[];
 function links(m,r,src){const L=el('div','cs-links');
   let v=null;if(src!=='last_season'){const sv=seasonVid(r.ent!=null?r.ent:entOf(r.key),r.program,r.team);if(sv)v=link(sv.url,'▶ '+sv.label)}
   if(!v)v=link(r.video,'▶ '+(vl(r.video_label)||'Video'),src,'video',r.key);if(v)L.append(v);
+  for(const x of (Array.isArray(r.extra_links)?r.extra_links:[])){const a=link(x.url,x.label);if(a)L.append(a)}
   const ig=link(r.instagram,'Instagram',src,'instagram',r.key);if(ig)L.append(ig);
   if(L.childNodes.length)m.append(L)}
 function rdLine(x){return f2(x.ps)+(x.ded?' (−'+f2(x.ded)+' deductions)':' (no deductions)')+(x.rank?' · '+ord(x.rank):'')}
@@ -418,7 +420,7 @@ dash.draw('profile',e=>{
   e.append(el('h2','cs-modal-h',first.program+' · '+curName));
   if(p.partial)e.append(el('p','cs-pnote','This team is outside our four divisions, so its card shows 2026-27 Varsity scores (all levels), bids held this season, and its 2025-26 high and bids at our competitions.'));
   {const pr=p.passing||passReason(id);if(pr){const c=el('div','cs-chips');c.append(chip('May decline bid','cs-passchip'));e.append(c,el('p','cs-pnote',pr))}}
-  const ig=link((trow&&trow.instagram)||(lrow&&lrow.instagram),'Instagram');if(ig){const L=el('div','cs-links');L.append(ig);e.append(L)}
+  {const L=el('div','cs-links');const ig=link((trow&&trow.instagram)||(lrow&&lrow.instagram),'Instagram');if(ig)L.append(ig);for(const x of (trow&&Array.isArray(trow.extra_links)?trow.extra_links:[])){const a=link(x.url,x.label);if(a)L.append(a)}if(L.childNodes.length)e.append(L)}
   for(const sn of ['2026-27','2025-26']){
     const s0=seasons.find(x=>x.season===sn);const box=el('section','cs-pseason'+(sn==='2025-26'?' cs-plast':''));box.append(el('div','cs-h',sn==='2026-27'?'This season · 2026-27':'Last season · 2025-26'));
     if(sn==='2026-27'&&renamed){const c=el('div','cs-chips');c.append(chip('Name Change'));box.append(c,el('p','cs-pnote','Now '+curName+'; last season '+oldNames.join(' / ')+'.'))}

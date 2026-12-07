@@ -154,7 +154,7 @@ for tab,prog,team,ent in newteams:
     xs=S[(tab,ent)]
     szs={m.group(1) for (tb,e,p,t),rs in TE.items() if tb==tab and (p,t)==(nz(prog),nz(team)) for r in rs for m in [re.search(r'-\s(Small|Medium|Large|XSmall)$',r['div'])] if m}
     sz=szs.pop() if len(szs)==1 else 'Unknown'; src='Varsity division' if sz!='Unknown' else 'unknown'
-    CONF={('J3','allstarrevolution','liberty'):'Medium',('J3','topgunmava','couture'):'Medium',('J3','powerathleticsmaryland','fusion'):'Medium',('J3','cheerforcearizona','triage'):'Small',('J3','reignathletics','ice'):'Small',('J3','gravitycheer','meteors'):'Small',('J3','allstarathletics','royalty'):'Small',('J3','interactiveacademy','cosmic'):'Small',('J3','icewestfield','rain'):'Small',('J3','tntcheer','misshiss'):'Small',('J3','ocallstars','juniorblue'):'Small',('J3','twisterselite','cyclones'):'Small',('C3','cheerathleticsplano','firecats'):'Medium',('J3','universitycheerforce','rain'):'Small',('Y2K','gymtymeallstars','502s'):'Small'}
+    CONF={('J3','allstarrevolution','liberty'):'Medium',('JSlay','firehouseelite','codeblack'):'Small',('JSlay','washingtonextreme','blackdiamonds'):'Small',('JSlay','fierceidaho','jags'):'Small',('JSlay','scvallstars','juniorblue'):'Small',('JSlay','njpremierallstars','fierce4'):'Small',('JSlay','powerathleticsmaryland','j4orce'):'Small',('JSlay','twisters','boltz'):'Small',('JSlay','designerathletics','vers4ce'):'Small',('C3','topgunmava','exclusive'):'Small',('C3','firehouseelite','mayday'):'Small',('J3','topgunmava','couture'):'Medium',('J3','powerathleticsmaryland','fusion'):'Medium',('J3','cheerforcearizona','triage'):'Small',('J3','reignathletics','ice'):'Small',('J3','gravitycheer','meteors'):'Small',('J3','allstarathletics','royalty'):'Small',('J3','interactiveacademy','cosmic'):'Small',('J3','icewestfield','rain'):'Small',('J3','tntcheer','misshiss'):'Small',('J3','ocallstars','juniorblue'):'Small',('J3','twisterselite','cyclones'):'Small',('C3','cheerathleticsplano','firecats'):'Medium',('J3','universitycheerforce','rain'):'Small',('Y2K','gymtymeallstars','502s'):'Small'}
     if szs=={OURSZ[tab]} or sz=='Unknown' and OURSZ[tab] in {divsize(r['div']) for (tb,e,p,t),rs in TE.items() if tb==tab and (p,t)==(nz(prog),nz(team)) for r in rs}: sz=OURSZ[tab]; src='Varsity division'
     if (tab,nz(prog),nz(team)) in CONF: sz=CONF[(tab,nz(prog),nz(team))]; src='confirmed size'
     if sz=='Unknown':
@@ -188,7 +188,7 @@ newR=[x for x in newR if (x['tab'],nz(x['program']),nz(x['team'])) not in _drop]
 # ICE Allstars Barrington and Indy are one team (Kerri, Dec 7, 2026): keep the Indy listing
 trows=[x for x in trows if not (x['tab']=='J3' and nz(x['program'])=='iceallstarsbarrington' and nz(x['team'])=='rain')]
 # any team (not ours) whose known size differs from our team's size stays out of Full Division
-X={(x['tab'],int(x['key'].split('|')[1])) for x in trows if not x.get('ours') and x['size'] not in ('Unknown',OURSZ[x['tab']])}
+X={(x['tab'],int(x['key'].split('|')[1])) for x in trows if not x.get('ours') and x['size'] not in ('Unknown',OURSZ[x['tab']]) and not str(x['size']).endswith('*')}   # a starred size is expected, not confirmed: keep listed
 for k in sorted(X): print('OTHER SIZE (team list/sheet):',k,NAMES.get(k) or [x['program']+' '+x['team'] for x in trows if (x['tab'],int(x['key'].split('|')[1]))==k])
 trows=[x for x in trows if (x['tab'],int(x['key'].split('|')[1])) not in X]
 newR=[x for x in newR if (x['tab'],x['ent']) not in X or x in R['rows']]
