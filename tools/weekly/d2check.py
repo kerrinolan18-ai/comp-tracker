@@ -23,7 +23,7 @@ def team_hit(T,r,sources=None):
         h=[x for x in T.get(kk,[]) if not sources or x.split(':')[0] in sources]
         if h: return h
     return None
-D2_EXTRA={('rogueallstars','reckless')}   # Kerri: every Rogue Allstars location is D2
+D2_EXTRA={('rogueallstars','reckless'),('tntcheer','misshiss'),('jpacradiance','citrus')}   # Miss Hiss = TNT Rebels, Citrus = JPAC Scorch (both at the 2026 D2 Summit)   # Kerri: every Rogue Allstars location is D2
 if __name__=='__main__':
     T,P=load()
     for f,label in [('teams.json','Full Division'),('last_season.json','2025-26'),('competitions.json','comp'),('bidfield.json','bid')]:
