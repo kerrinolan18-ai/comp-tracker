@@ -328,7 +328,7 @@ function bidView(e,tab,comp,sec){
 }
 // weighted season average for each bid competitor: this season first; last season (grey) when no 2026-27 score
 function bidWeights(F){
-  const cur=F.map(f=>{const our=ourTab(f.program,f.team);let a=f.avg_2627,n=f.n_2627,man=false;if(our&&!n){const mm=manualFor(our);if(mm.length){a=mm.reduce((s,x)=>s+x.es,0)/mm.length;n=mm.length;man=true}}return {f,a,n,man}});
+  const cur=F.map(f=>{const our=ourTab(f.program,f.team);let a=f.avg_2627,n=f.n_2627,man=false;if(our&&!n){const mm=manualFor(our);if(mm.length){a=mm.reduce((s,x)=>s+x.es,0)/mm.length;n=mm.length;man=true}}if(a==null&&!n&&f.tsn_2627!=null){a=f.tsn_2627;n=1;man=true}return {f,a,n,man}});
   const ca=cur.filter(x=>x.a!=null);const m1=ca.length?ca.reduce((s,x)=>s+x.a,0)/ca.length:0;
   const la=F.filter(f=>f.avg_2526!=null);const m2=la.length?la.reduce((s,f)=>s+f.avg_2526,0)/la.length:0;
   for(const x of cur){const f=x.f;

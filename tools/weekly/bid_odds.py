@@ -64,7 +64,7 @@ def lvdist(lv,youth):
     if len(xs)<5: xs=[x for v in LV.values() for x in v]
     return float(np.mean(xs)), float(max(np.std(xs)-0.0,0.8))
 # Program teams' TSN (Nov 21, 2026) event scores from Kerri (non-Varsity, flagged)
-PROG_TSN={'reign':(99.34,'https://www.youtube.com/watch?v=MQqYohoSyzU'),'spice':(96.74,'https://www.youtube.com/watch?v=03VjM_7BrQ0'),
+PROG_TSN={'whitegold':(98.91,'https://www.youtube.com/watch?v=_FJ4oUVtLLE'),'sugar':(95.74,'https://www.youtube.com/watch?v=tj32fxDvWWs'),'reign':(99.34,'https://www.youtube.com/watch?v=MQqYohoSyzU'),'spice':(96.74,'https://www.youtube.com/watch?v=03VjM_7BrQ0'),
           'rapture':(96.26,'https://www.youtube.com/watch?v=hSeP4FwRSpQ'),'onyx':(95.94,'https://www.youtube.com/watch?v=Japq_S7nrME'),
           'shazam':(96.2,'https://www.youtube.com/watch?v=phduN1v-jTA')}
 def scores_for(r):
