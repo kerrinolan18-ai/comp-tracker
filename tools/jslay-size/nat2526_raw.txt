@@ -1,0 +1,75 @@
+# event|size|round|rank|program|team|ps|es   (Varsity TV, read Dec 4, 2026)
+JAM|Small|Finals|1|Top Gun All Stars|L4dy Bullets|97.1333|97.1833
+JAM|Small|Finals|2|Ultimate Athletics|QUEENS|97.15|96.9083
+JAM|Small|Finals|3|GymTyme Illinois|Snap|97|96.6208
+JAM|Small|Finals|4|The Stingray Allstars|Fury|96.2667|96.3667
+JAM|Small|Finals|5|Cheer Athletics St. Louis|Soul Sisters|94.9333|95.05
+JAM|Small|Finals|6|Rock Cheer Company|Show Girls|94.5333|94.3833
+JAM|Small|Finals|7|FAME All Stars - Midlo|STEEL|93.9833|94.3375
+JAM|Small|Finals|8|Cheer Athletics - Chicago|Pyro|94|93.7583
+JAM|Medium|Finals|1|Bullitt Athletics|Wr4th|96.75|96.8125
+JAM|Medium|Finals|2|Cheer Extreme Kernersville|Junior 4 Bombs|96.15|96.0625
+CS|Small|Finals|1|Cheer Athletics Emerald Coast|4CAsT|97.7333|97.4
+CS|Small|Finals|2|A-Towne Athletics Elite|Aces|96.75|97.125
+CS|Small|Finals|3|Florida Top Dog All Stars|Miss Mist|97.2667|97.1167
+CS|Small|Finals|4|Ultimate Athletics|QUEENS|96.8667|96.7667
+CS|Small|Finals|5|Top Gun All Stars|L4dy Bullets|94.9667|96.4542
+CS|Small|Finals|6|Top Gun All Stars Savannah|Impact|96.2667|96.1167
+CS|Small|Finals|7|iNFiNiTi Athletics|Phoenix|95.2833|95.6834
+CS|Small|Finals|8|NJ Premier All Stars|F4ME|95.7333|95.5292
+CS|Small|Finals|9|The California All Stars-Livermore|Covert|93.5667|95.4792
+CS|Small|Finals|10|Power Athletics - Maryland|J4orce|94|95.1
+CS|Small|Finals|11|ACE Cheer Company|Burnout|95.55|94.6167
+CS|Small|Finals|12|KC Cheer|FORECAST|91.8333|93.6209
+CS|Small|Finals|13|FAME NC|Golden Girls|93.25|93.1708
+CS|Medium|Finals|1|Louisiana Cheer Force|Fire|97.6|97.3042
+CS|Medium|Finals|2|Brandon All-Stars|Silver|97.35|97.1958
+CS|Medium|Finals|3|Cheer Athletics - Charlotte|DynastyCats|97.0667|97
+CS|Medium|Finals|4|East Celebrity Elite - Hingham|J-ROCK|97.2667|96.7959
+CS|Medium|Finals|5|Cheer Factor|ENCHANTED|96.4667|96.5667
+CS|Medium|Finals|6|Palm Beach Lightning|BLACK DIAMONDS|96.5333|96.45
+CS|Medium|Finals|7|Cheer Extreme Kernersville|Junior 4 Bombs|95.0667|94.9834
+SUM|Small|Finals|1|CheerForce Arizona|Stryker|98.7333|98.7333
+SUM|Small|Finals|2|Top Gun All Stars|L4dy Bullets|98.4|98.4
+SUM|Small|Finals|3|Fierce Idaho|Jags|97.6|97.6
+SUM|Small|Finals|4|A-Towne Athletics Elite|Aces|97.4667|97.4667
+SUM|Small|Finals|5|Florida Top Dog All Stars|Miss Mist|97.2667|97.2667
+SUM|Small|Finals|6|The Stingray Allstars|Fury|97.1333|97.1333
+SUM|Small|Finals|7|Cheer Athletics Emerald Coast|4CAsT|97.0667|97.0667
+SUM|Small|Finals|7|Cheer Athletics Rockwall|Jinx|97.0667|97.0667
+SUM|Small|Finals|7|Ultimate Athletics|QUEENS|97.0667|97.0667
+SUM|Small|Finals|10|Cheer Athletics Philadelphia|Bling Cats|96.8667|96.8667
+SUM|Small|Finals|11|Champion Cheer|Miss Nova|96.6667|96.6667
+SUM|Small|Finals|12|Power Athletics - Maryland|J4orce|96.3833|96.3833
+SUM|Small|Finals|13|FAME All Stars - Midlo|STEEL|95.75|95.75
+SUM|Small|Finals|14|Royal Revolution All Stars|Rev Queens|95.6667|95.6667
+SUM|Small|Finals|15|Top Gun All Stars Savannah|Impact|92.65|92.65
+SUM|Small|Semi-Finals|11|The California All Stars-Livermore|Covert|95.9833|
+SUM|Small|Semi-Finals|12|FAME NC|Golden Girls|95.8|
+SUM|Small|Semi-Finals|13|Cheer Athletics St. Louis|Soul Sisters|95.4|
+SUM|Small|Semi-Finals|14|GymTyme Illinois|Snap|95.3833|
+SUM|Small|Semi-Finals|15|Champion Cheer|Firestorm|95.2|
+SUM|Small|Semi-Finals|16|Steele Athletics - Denver|SL4TE|94.6|
+SUM|Small|Semi-Finals|17|Cheer Extreme Florida|Crush|94.3333|
+SUM|Small|Semi-Finals|18|Steele Athletics - Northern CO|Code Red|94.1833|
+SUM|Small|Semi-Finals|19|NJ Premier All Stars|F4ME|94.0667|
+SUM|Small|Semi-Finals|20|ACE Cheer Company|Burnout|93.5|
+SUM|Small|Semi-Finals|21|Cheer Extreme - Maryland|Clutch|93.25|
+SUM|Small|Semi-Finals|22|Cheer Athletics - Columbus|HeraCats|92.7333|
+SUM|Small|Semi-Finals|23|KC Cheer|FORECAST|92.7167|
+SUM|Small|Semi-Finals|24|Cheer Extreme Odenton|Great Whites|90.9167|
+SUM|Small|Semi-Finals|25|Cheer Athletics - Chicago|Pyro|90.7333|
+SUM|Small|Wild Card|6|Rock Cheer Company|Show Girls|94|
+SUM|Small|Wild Card|7|Twisters|Boltz|93.8667|
+SUM|Small|Wild Card|8|iNFiNiTi Athletics|Phoenix|87.8167|
+SUM|Medium|Finals|1|Brandon All-Stars|Silver|97.7333|97.7333
+SUM|Medium|Finals|2|Louisiana Cheer Force|Fire|97.1333|97.1333
+SUM|Medium|Finals|3|Cheer Factor|ENCHANTED|96|96
+SUM|Medium|Finals|4|Twist & Shout Edmond|Glory|95.9333|95.9333
+SUM|Medium|Finals|5|Palm Beach Lightning|BLACK DIAMONDS|95.4|95.4
+SUM|Medium|Finals|6|East Celebrity Elite - Hingham|J-ROCK|95.3333|95.3333
+SUM|Medium|Finals|7|Cheer Extreme Kernersville|Junior 4 Bombs|94.6833|94.6833
+SUM|Medium|Finals|8|Bullitt Athletics|Wr4th|94.55|94.55
+SUM|Medium|Finals|9|Cheer Athletics - Charlotte|DynastyCats|94.3167|94.3167
+SUM|Medium|Finals|10|Prodigy All Stars|Steel|94.25|94.25
+SUM|Medium|Semi-Finals|6|Cheer Athletics - Pittsburgh|Lithiumcats|93.6667|
