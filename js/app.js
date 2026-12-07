@@ -108,11 +108,16 @@ document.querySelectorAll('.cs-comp').forEach(s=>s.addEventListener('change',()=
 document.querySelectorAll('.cs-lastsel').forEach(s=>s.addEventListener('change',()=>dash.draw('last')));
 document.querySelectorAll('.cs-season-rb input').forEach(r=>r.addEventListener('change',()=>dash.draw('comp')));
 const modal=document.querySelector('.cs-modal');const pid=document.querySelector('.cs-pid');
-function openProfile(ent){if(!modal||!pid)return;pid.value=ent;modal.hidden=false;dash.draw('profile');const b=modal.querySelector('.cs-modal-x');if(b)b.focus()}
-function closeProfile(){if(modal)modal.hidden=true}
-document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('.cs-tlink');if(t&&t.dataset.ent){ev.preventDefault();openProfile(t.dataset.ent);return}
+// remember where the person was (every scrolling box, and the team they tapped) so closing a card puts them back there
+let PROF_BACK=null;
+function scrollSpots(){const s=[];const se=document.scrollingElement||document.documentElement;s.push([se,se.scrollTop]);for(let e=modal&&modal.parentElement;e&&e!==document.documentElement;e=e.parentElement){if(e.scrollHeight>e.clientHeight+1)s.push([e,e.scrollTop])}return s}
+function openProfile(ent,from){if(!modal||!pid)return;if(!PROF_BACK||modal.hidden)PROF_BACK={spots:scrollSpots(),from:from||document.activeElement};pid.value=ent;modal.hidden=false;dash.draw('profile');const b=modal.querySelector('.cs-modal-x');if(b)b.focus()}
+function closeProfile(){if(!modal||modal.hidden)return;modal.hidden=true;const back=PROF_BACK;PROF_BACK=null;if(!back)return;
+  for(const [e,t] of back.spots)e.scrollTop=t;
+  const f=back.from;if(f&&f.isConnected&&f!==document.body){try{f.focus({preventScroll:true})}catch(x){}try{f.scrollIntoView({block:'nearest'})}catch(x){}}}
+document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('.cs-tlink');if(t&&t.dataset.ent){ev.preventDefault();openProfile(t.dataset.ent,t);return}
   if(modal&&!modal.hidden&&(ev.target===modal||(ev.target.closest&&ev.target.closest('.cs-modal-x'))))closeProfile()});
-document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeProfile();const t=ev.target.closest&&ev.target.closest('.cs-tlink');if(t&&(ev.key==='Enter'||ev.key===' ')&&t.dataset.ent){ev.preventDefault();openProfile(t.dataset.ent)}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeProfile();const t=ev.target.closest&&ev.target.closest('.cs-tlink');if(t&&(ev.key==='Enter'||ev.key===' ')&&t.dataset.ent){ev.preventDefault();openProfile(t.dataset.ent,t)}});
 document.querySelectorAll('.cs-ovseg').forEach(nav=>nav.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{nav.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const sec=nav.closest('.cs-team');sec.querySelectorAll('.cs-ovgrp').forEach(g=>{g.hidden=g.dataset.g!==b.dataset.g});try{dash.draw(b.dataset.g==='bids'?'ovbids':'ovbars')}catch(err){}})));
 document.querySelectorAll('.cs-btype').forEach(nav=>{nav.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
   nav.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));dash.draw('comp')}))});
