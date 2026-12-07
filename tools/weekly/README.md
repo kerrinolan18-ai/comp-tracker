@@ -10,3 +10,9 @@ Needs the Claude desktop app's built-in browser (the cloud browser and web reade
    new teams to teams, updates competitions averages and the this-season status tags in last_season.
 4. `bid_odds.py` with bidfield.json, manual.json and all_2627.txt in its folder: bid lines, odds, and bid-field averages (out_scores -> bidfield).
 5. Copy the JSON into data/, update the as-of text and ?v= version in index.html, test at 390px, push. Dashboard: upload the same files, point each dataset's source.url at the new blob, update `updated.at`, and edit the as-of text in files/index.html and files/app.js.
+
+## D2 check (Kerri, Dec 7, 2026)
+A team is D2, and is left out of every list, if it competed at or got a bid to the D2 Summit, or appears in a Varsity division tagged D2 (2025-26 or 2026-27).
+Evidence lives in `data-raw/d2_teams.txt` (2026 D2 Summit results, CheerTheory 2026 D2 bids, 2026-27 D2 divisions) plus the D2 rows in `data-raw/varsity_2526_raw.txt`.
+`update.py` runs it through `d2check.py`; `python3 tools/weekly/d2check.py` lists anything still matching (PROG lines = another team of the same program is D2; review with Kerri, since some programs have D1 and D2 locations, e.g. Reign Athletics NJ is D1).
+Each week, add that week's D2-tagged division rows to d2_teams.txt (crawl.js drops D2 divisions, so crawl them separately) and the new D2 Summit bids.
