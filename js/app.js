@@ -1,4 +1,5 @@
 (function(){
+const COMPURL={CHAMPS:'https://www.varsity.com/ascs/all-star-championships-cheer-grand-nationals/',SUPER6:'https://www.thespiritnetwork.net/super-six-ca',SPIRIT:'https://www.varsity.com/ss/grand-nationals/',USA:'https://www.varsity.com/usa/all-star/competitions/super-nationals/',NCA:'https://www.varsity.com/nca/all-star/competitions/nationals/',GLOBAL:'https://globalspirit.com/san-diego/'};
 const COMPN={TSN:'TSN',CHAMPS:'Champs',SUPER6:'TSN Super Six',SPIRIT:'Spirit Sports',ALOHA:'Aloha PHX',USA:'USA Nationals',UCA:'UCA Nationals',NCA:'NCA Nationals',GLOBAL:'Global Spirit'};
 const SHORTN=[[/^20\d\d /,''],[/NCA All-Star National Championship|NCA All-Star Nationals/,'NCA Nationals'],[/ASCS Champs Grand Nationals|CHAMPS Grand Nationals|ASCS Champs/,'Champs'],[/Spirit Sports Grand Nationals/,'Spirit Sports'],[/Aloha Grand Nationals \(Phoenix\)|Aloha Grand Nationals/,'Aloha PHX'],[/USA All Star Super Nationals|USA \(Anaheim\)/,'USA Nationals'],[/UCA & UDA All Star Nationals|UCA Allstar Nationals/,'UCA Nationals'],[/JAMfest Cheer Super Nationals|Jamfest Cheer Super Nationals/i,'JAMfest Nationals'],[/CHEERSPORT National All Star Cheerleading Championship/,'CHEERSPORT Nationals'],[/^The Youth Summit/,'Youth Summit'],[/^The (\w+) Regional Summit/,'$1 Regional Summit'],[/^The Summit/,'Summit'],[/TSN \(San Diego(, CA)?\)/,'TSN']];
 function shortName(n){n=String(n||'');for(const [a,b] of SHORTN)n=n.replace(a,b);return n}
@@ -469,7 +470,7 @@ dash.draw('season',e=>{
   e.append(box);
   for(const s of S){
     const c=el('div','cs-card');c.id=cardId('season',s.key);const row=el('div','cs-row');const m=el('div','cs-main');
-    const nm=el('div','cs-name');const d=el('i','cs-dot');d.style.background=s.color;nm.append(d,document.createTextNode(s.name));m.append(nm);
+    const nm=el('div','cs-name');const d=el('i','cs-dot');d.style.background=s.color;const cu=safeUrl(COMPURL[s.comp]);if(cu){const L=document.createElement('a');L.href=cu;L.target='_blank';L.rel='noopener';L.className='cs-complink';L.textContent=s.name;L.addEventListener('click',ev=>ev.stopPropagation());nm.append(d,L)}else nm.append(d,document.createTextNode(s.name));m.append(nm);
     m.append(val('div','cs-sub',s.label+' · '+(s.varsity?'Varsity':'non-Varsity, manual entry')+' · '+s.bid_type,'season','label',s.key));
     const sc=el('div','cs-score');
     const mr=man.find(x=>x.comp===s.comp);

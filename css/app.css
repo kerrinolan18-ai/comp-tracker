@@ -325,3 +325,6 @@ body{margin:0;background:var(--color-bg);font-family:var(--font-anthropic-sans);
 /* Dec 4: compete times under the score */
 .cs-ctimes{display:grid;grid-template-columns:auto auto;column-gap:10px;row-gap:1px;justify-content:end;margin-top:6px;font-size:11px;line-height:1.35;color:var(--color-fg-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .cs-ctimes span:nth-child(odd){text-align:left}.cs-ctimes span:nth-child(even){text-align:right}
+/* Dec 7: competition names link to the event page */
+.cs-complink{color:inherit;text-decoration:underline;text-decoration-color:rgba(29,58,138,.35);text-underline-offset:3px}
+.cs-complink:hover{text-decoration-color:currentColor}

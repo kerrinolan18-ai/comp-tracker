@@ -27,7 +27,7 @@ def team(tab, cls, div, size, comps, legend, ye, first):
     h += f'<header class="cs-hdr cs-hdr-{cls}">{deco}<div class="cs-hdr-in"><div class="cs-hdr-team">{tab} · Elite D1</div><div class="cs-hdr-div">{div}</div><div class="cs-hdr-size">{size}</div></div></header>\n'
     h += f'<details class="cs-sumbox" id="{tab}-summary"><summary>{tab} Summary</summary><p class="cs-take" data-draw="takeaway" data-tab="{tab}">—</p></details>\n'
     h += f'<nav class="cs-seg" data-tab="{tab}"><button data-view="season" aria-pressed="true">Our Season</button><button data-view="comp" aria-pressed="false">Competitions</button><button data-view="div" aria-pressed="false">Full Division</button><button data-view="last" aria-pressed="false">2025-26</button></nav>\n'
-    legs = "".join(f'<span><i class="cs-dot" style="background:{LEG[c][0]}"></i>Faces {tab} at {LEG[c][1]}</span>' for c in legend)
+    legs = "".join(f'<span><i class="cs-dot" style="background:{LEG[c][0]}"></i>Competes at {LEG[c][1].split(' (')[0]}</span>' for c in legend)
     h += (f'<div class="cs-view" data-view="div" id="{tab}-division" hidden><div class="cs-legend">{legs}</div><div data-draw="top3" data-tab="{tab}"></div>'
           f'<div class="cs-dsearch-box"><input class="cs-dsearch" type="search" placeholder="Search programs and teams in this division" aria-label="Search programs and teams in this division" autocomplete="off"></div>'
           
