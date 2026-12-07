@@ -172,6 +172,12 @@ for x in C['rows']:
     xs=S.get((x['tab'],x.get('ent')))
     if xs: x['avg_2627']=round(sum(xs)/len(xs),4); x['n_2627']=len(xs); x['events_2627']=len(xs)
 
+# D2 teams Kerri confirmed (their Varsity divisions are untagged, so they look D1): never listed with D1 teams
+D2TEAMS={('J3','allstarathletics','royalty'):'L3 Junior D2',('J3','twisterselite','cyclones'):'L3 Junior D2'}
+trows=[x for x in trows if (x['tab'],nz(x['program']),nz(x['team'])) not in D2TEAMS]
+newR=[x for x in newR if (x['tab'],nz(x['program']),nz(x['team'])) not in D2TEAMS]
+# ICE Allstars Barrington and Indy are one team (Kerri, Dec 7, 2026): keep the Indy listing
+trows=[x for x in trows if not (x['tab']=='J3' and nz(x['program'])=='iceallstarsbarrington' and nz(x['team'])=='rain')]
 # any team (not ours) whose known size differs from our team's size stays out of Full Division
 X={(x['tab'],int(x['key'].split('|')[1])) for x in trows if not x.get('ours') and x['size'] not in ('Unknown',OURSZ[x['tab']])}
 for k in sorted(X): print('OTHER SIZE (team list/sheet):',k,NAMES.get(k) or [x['program']+' '+x['team'] for x in trows if (x['tab'],int(x['key'].split('|')[1]))==k])
@@ -201,7 +207,10 @@ def find_divs(prog,team):
         if p==nz(prog) or p[:6]==nz(prog)[:6] or (pw and pw & words(p)): out|=dvs
     return out
 chg=collections.Counter()
+D2NOW={('allstarathletics','royalty'),('twisterselite','weathergirls'),('twisterselite','cyclones')}
 for x in LS['rows']:
+    if (nz(x['program']),nz(x['team'])) in D2NOW:
+        x['status_2627']='other'; x['status_note']='Competing in L3 Junior D2 this season'; x['status_src']='confirmed'; continue
     if x.get('ours') or x.get('status_2627')=='out': continue
     dvs=find_divs(x['program'],x['team'])
     if not dvs: continue
