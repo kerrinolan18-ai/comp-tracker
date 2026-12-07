@@ -174,6 +174,7 @@ for x in C['rows']:
 
 # D2 teams Kerri confirmed (their Varsity divisions are untagged, so they look D1): never listed with D1 teams
 D2TEAMS={('J3','allstarathletics','royalty'):'L3 Junior D2',('J3','twisterselite','cyclones'):'L3 Junior D2'}
+D2TEAMS.update({x:'D2 program (NCA/Champs team list)' for x in {('Y2K', 'bluestormathletics', 'weathergirls'), ('J3', 'northdakotaelite', 'fame'), ('J3', 'rogueallstars', 'wildfire'), ('C3', 'northdakotaelite', 'prophecy'), ('Y2K', 'divineathleticscheer', 'majesty')}})
 trows=[x for x in trows if (x['tab'],nz(x['program']),nz(x['team'])) not in D2TEAMS]
 newR=[x for x in newR if (x['tab'],nz(x['program']),nz(x['team'])) not in D2TEAMS]
 # ICE Allstars Barrington and Indy are one team (Kerri, Dec 7, 2026): keep the Indy listing
@@ -208,9 +209,8 @@ def find_divs(prog,team):
     return out
 chg=collections.Counter()
 D2NOW={('allstarathletics','royalty'),('twisterselite','weathergirls'),('twisterselite','cyclones')}
+LS['rows']=[x for x in LS['rows'] if (nz(x['program']),nz(x['team'])) not in D2NOW]   # D2 programs (Kerri, Dec 7, 2026)
 for x in LS['rows']:
-    if (nz(x['program']),nz(x['team'])) in D2NOW:
-        x['status_2627']='other'; x['status_note']='Competing in L3 Junior D2 this season'; x['status_src']='confirmed'; continue
     if x.get('ours') or x.get('status_2627')=='out': continue
     dvs=find_divs(x['program'],x['team'])
     if not dvs: continue
