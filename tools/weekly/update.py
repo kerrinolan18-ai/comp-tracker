@@ -154,7 +154,7 @@ for tab,prog,team,ent in newteams:
     xs=S[(tab,ent)]
     szs={m.group(1) for (tb,e,p,t),rs in TE.items() if tb==tab and (p,t)==(nz(prog),nz(team)) for r in rs for m in [re.search(r'-\s(Small|Medium|Large|XSmall)$',r['div'])] if m}
     sz=szs.pop() if len(szs)==1 else 'Unknown'; src='Varsity division' if sz!='Unknown' else 'unknown'
-    CONF={('J3','universitycheerforce','rain'):'Small'}
+    CONF={('J3','universitycheerforce','rain'):'Small',('Y2K','gymtymeallstars','502s'):'Small'}
     if szs=={OURSZ[tab]} or sz=='Unknown' and OURSZ[tab] in {divsize(r['div']) for (tb,e,p,t),rs in TE.items() if tb==tab and (p,t)==(nz(prog),nz(team)) for r in rs}: sz=OURSZ[tab]; src='Varsity division'
     if (tab,nz(prog),nz(team)) in CONF: sz=CONF[(tab,nz(prog),nz(team))]; src='confirmed size'
     if sz=='Unknown':
