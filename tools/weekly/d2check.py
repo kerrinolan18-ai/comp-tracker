@@ -3,7 +3,8 @@
 Program matches (another team of the same program is D2) are reported for review, not removed: programs with several locations can be D1 at one and D2 at another."""
 import json,re,collections,sys
 def nz(s): return re.sub(r'[^a-z0-9]','',re.sub(r'\(.*?\)|\[.*?\]','',str(s or '').replace('&amp;','&')).lower())
-D1_OK={'reignathletics'}   # Kerri, Dec 7, 2026: Reign Athletics NJ teams (Ice, Freeze) are D1; the Mustang, OK gym is D2
+D1_OK={'reignathletics','cheerforcearizona','twisters'}   # CheerForce Arizona and Twisters confirmed D1 (Kerri, Dec 7, 2026)
+D2_PROGS={'rogueallstars','legendsathletics','cheertwincities','northcoastallstars','cheerhavenallstars','showmeathletics'}   # Kerri, Dec 7, 2026   # Kerri, Dec 7, 2026: Reign Athletics NJ teams (Ice, Freeze) are D1; the Mustang, OK gym is D2
 def load(root='.'):
     T=collections.defaultdict(list); P=collections.defaultdict(list)
     for l in open(root+'/data-raw/d2_teams.txt'):
@@ -17,6 +18,7 @@ def team_hit(T,r,sources=None):
     k=(nz(r['program']),nz(r['team']))
     keys=[k]+[(k[0],nz(re.sub(r'\s*last season$','',m.strip()))) for m in re.findall(r'(?:was|now named) ([^;,]+)',(r.get('track_note') or '')+' '+(r.get('note') or ''))]
     if k[0] in D1_OK: return None
+    if k[0] in D2_PROGS: return ['Kerri: D2 program']
     for kk in keys:
         h=[x for x in T.get(kk,[]) if not sources or x.split(':')[0] in sources]
         if h: return h
