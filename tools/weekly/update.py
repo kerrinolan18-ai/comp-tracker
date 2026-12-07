@@ -1,0 +1,187 @@
+"""Weekly update: merge a full Varsity 2026-27 crawl into the dashboard datasets.
+Inputs : work/all_2627.txt  (eid|division|round|rank|program|team|ded|ps|es|rs|video|section title)
+         work/events_2627.txt (eid|title|startUTC|endUTC|location)
+         comp-tracker/data/*.json (current published datasets)
+Outputs: work/out/*.json (updated results_2627, teams, competitions, bidfield)
+Rows already published for Oct 31 - Nov 22 are kept; the crawl is used to (a) check them and (b) add new events.
+"""
+import json, re, collections, datetime as dt, os, sys
+W='/home/claude/work/'; D='/home/claude/base/'; O=W+'out/'; os.makedirs(O,exist_ok=True)
+def nz(s): return re.sub(r'[^a-z0-9]','',str(s or '').lower())
+def jl(f): return json.load(open(D+f))
+R=jl('results_2627.json'); T=jl('teams.json'); C=jl('competitions.json'); B=jl('bidfield.json')
+
+# ---- events ----
+EV={}
+for ln in open(W+'events_2627.txt'):
+    eid,title,s,e,loc=(ln.rstrip('\n').split('|')+['']*5)[:5]
+    def ld(x):  # UTC -> local event date (subtract 8h, end times are 07:59Z next day)
+        return (dt.datetime.fromisoformat(x.replace('+0000','+00:00'))-dt.timedelta(hours=8)).date()
+    try: a,b=ld(s),ld(e)
+    except Exception: a=b=None
+    if a and b:
+        lab=a.strftime('%b ')+str(a.day)+('' if a==b else '-'+(str(b.day) if a.month==b.month else b.strftime('%b ')+str(b.day)))+', '+str(b.year)
+    else: lab=''
+    title=re.sub(r'\s+DI/DII$','',title)
+    EV[eid]=dict(title=title,label=lab,start=a,end=b)
+
+# ---- crawl ----
+BAD=re.compile(r'Rec |Novice|PREP|Prep|D2|U12|U16|U18|International|Tiny|Mini|Exhibition|Evaluation|CheerABILITIES|Limited|\bL\d\.\d\b')
+rows=[]
+for ln in open(W+'all_2627.txt'):
+    p=ln.rstrip('\n').split('|')
+    if len(p)<12 or BAD.search(p[1]): continue
+    eid,div,rnd,rk,prog,team,ded,ps,es,rs,vid,title=p[:12]
+    try: ps=float(ps); es=float(es); ded=float(ded or 0)
+    except ValueError: continue
+    rows.append(dict(eid=eid,div=div,rnd=rnd,rank=int(rk) if rk.isdigit() else None,prog=prog,team=team,ded=ded,ps=ps,es=es,vid=vid,title=title))
+
+def tab_of(div):
+    d=div.strip()
+    if re.match(r'L2 Youth - Flex(\s-\s(Small|Medium|Large))?$',d): return 'Y2K'
+    if re.match(r'L3 Junior(\s-\s(Small|Medium|Large|XSmall))?$',d): return 'J3'
+    if re.match(r'L4 Junior - Flex(\s-\s(Small|Medium|Large))?$',d): return 'JSlay'
+    if re.match(r'L3 Senior Coed(\s-\s(XSmall|Small|Medium|Large))?$',d): return 'C3'
+    return None
+
+# team-event records for our divisions
+TE=collections.OrderedDict()
+for r in rows:
+    tab=tab_of(r['div'])
+    if not tab: continue
+    k=(tab,r['eid'],nz(r['prog']),nz(r['team']))
+    TE.setdefault(k,[]).append(r)
+
+# ---- ent mapping ----
+ENT={}
+for x in R['rows']: ENT[(x['tab'],nz(x['program']),nz(x['team']))]=x['ent']
+for x in T['rows']:
+    ENT.setdefault((x['tab'],nz(x['program']),nz(x['team'])),int(x['key'].split('|')[1]))
+NAMES={}
+for x in T['rows']: NAMES[(x['tab'],int(x['key'].split('|')[1]))]=(x['program'],x['team'])
+for x in R['rows']: NAMES.setdefault((x['tab'],x['ent']),(x['program'],x['team']))
+ANY={}
+for (tab,p,t),e in ENT.items(): ANY.setdefault((p,t),e)
+next_ent=max([int(x['key'].split('|')[1]) for x in T['rows']]+[0])+1000
+newteams=[]; FUZZ=[]
+STOP={'allstars','allstar','all','stars','cheer','athletics','elite','academy','the','company','and','spirit','sports','cheerleading','team','of'}
+def words(p): return {w for w in re.findall(r'[a-z0-9]+',re.sub(r'all[- ]?stars?','allstars',str(p).lower())) if len(w)>=3 and w not in STOP}
+def tcore(t): return nz(re.split(r'~|\s-\s|\(',str(t))[0])
+def fuzzy(tab,prog,team):
+    tc=tcore(team); pw=words(prog); hits=set()
+    for (tb,p,t),e in list(ENT.items()):
+        if tb!=tab: continue
+        oname=NAMES.get((tb,e))
+        if not oname: continue
+        op,ot=oname; oc=tcore(ot)
+        if not tc or not oc: continue
+        if not (tc==oc or (len(min(tc,oc,key=len))>=4 and (tc.startswith(oc) or oc.startswith(tc)))): continue
+        if pw & words(op) or nz(op)[:6]==nz(prog)[:6]: hits.add(e)
+    return hits.pop() if len(hits)==1 else None
+def ent_for(tab,prog,team):
+    global next_ent
+    k=(tab,nz(prog),nz(team))
+    if k in ENT: return ENT[k]
+    if (k[1],k[2]) in ANY: ENT[k]=ANY[(k[1],k[2])]; return ENT[k]
+    c=fuzzy(tab,prog,team)
+    if c is not None: ENT[k]=c; FUZZ.append((tab,prog,team,c)); return c
+    ENT[k]=next_ent; next_ent+=1; newteams.append((tab,prog,team,ENT[k])); return ENT[k]
+
+PRI={'Finals':5,'Day 2':4,'Semi-Finals':3,'Day 1':2,'Prelims':1,'Wild Card':0}
+def fmt(x): return ('%.4f'%x).rstrip('0').rstrip('.')
+def make_row(tab,eid,recs):
+    recs=sorted(recs,key=lambda r:PRI.get(r['rnd'],0))
+    last=recs[-1]; best=max(recs,key=lambda r:r['ps'])
+    ent=ent_for(tab,last['prog'],last['team']); ev=EV.get(eid,{})
+    rd=[dict(round=r['rnd'],rank=r['rank'],ps=r['ps'],ded=r['ded']) for r in recs]
+    rstr='; '.join(f"{r['rnd']}: {fmt(r['ps'])}"+(f" (−{fmt(r['ded'])})" if r['ded'] else '') for r in sorted(recs,key=lambda r:-PRI.get(r['rnd'],0)))
+    brk=''
+    m=re.search(r'\b([ABC])\s+(Finals|Prelims|Semi-Finals|Day 1|Day 2)$',last['title'] or '')
+    if m: brk=m.group(1)
+    vid=f"https://tv.varsity.com/events/{eid}/videos?playing={best['vid']}" if best['vid'] else ''
+    return dict(key=f"{tab}|{ent}|{ev.get('title','')}",tab=tab,ent=ent,event=ev.get('title',''),date=ev.get('label',''),
+                program=last['prog'],team=last['team'],rank=last['rank'],es=last['es'],best_ps=best['ps'],rounds=rstr,video=vid,rd=rd,brk=brk)
+
+old={(x['tab'],x['date'],nz(x['program']),nz(x['team'])):x for x in R['rows']}
+CUT=dt.date(2026,11,23)   # events through Nov 22 are already published
+added=[];check=[]
+for (tab,eid,p,t),recs in TE.items():
+    row=make_row(tab,eid,recs)
+    if row['es']<50: print('SKIP incomplete',row['event'],row['program'],row['team']); continue
+    k=(tab,row['date'],p,t)
+    if EV[eid]['end'] and EV[eid]['end']<CUT:
+        o=old.get(k)
+        check.append((row['program'],row['team'],row['event'],o and o['es'],row['es']))
+        continue
+    added.append(row)
+newR=R['rows']+added
+
+# ---- this-season stats per (tab,ent) ----
+S=collections.defaultdict(list)
+for x in newR: S[(x['tab'],x['ent'])].append(x['es'])
+
+# teams.json
+trows=T['rows']; have={(x['tab'],int(x['key'].split('|')[1])) for x in trows}
+for x in trows:
+    xs=S.get((x['tab'],int(x['key'].split('|')[1])))
+    if xs:
+        x['avg_2627']=round(sum(xs)/len(xs),4); x['events_2627']=len(xs); x['high']=round(max(xs),4); x['low']=round(min(xs),4)
+for tab,prog,team,ent in newteams:
+    if (tab,ent) in have or not S.get((tab,ent)): continue
+    xs=S[(tab,ent)]
+    szs={m.group(1) for (tb,e,p,t),rs in TE.items() if tb==tab and (p,t)==(nz(prog),nz(team)) for r in rs for m in [re.search(r'-\s(Small|Medium|Large|XSmall)$',r['div'])] if m}
+    sz=szs.pop() if len(szs)==1 else 'Unknown'; src='Varsity division' if sz!='Unknown' else 'unknown'
+    CONF={('J3','universitycheerforce','rain'):'Small'}
+    if (tab,nz(prog),nz(team)) in CONF: sz=CONF[(tab,nz(prog),nz(team))]; src='confirmed size'
+    if sz=='Unknown':
+        for cr in C['rows']:
+            if cr['tab']==tab and cr.get('athletes') and tcore(cr['team'])==tcore(team) and (words(cr['program'])&words(prog) or nz(cr['program'])[:6]==nz(prog)[:6]):
+                sz='Small' if cr['athletes']<=22 else 'Medium'; src=f"{cr['comp'].title() if cr['comp']!='NCA' else 'NCA'} team list ({cr['athletes']} athletes)"; break
+    trows.append(dict(key=f'{tab}|{ent}',tab=tab,rank=None,program=prog,team=team,location='',size=sz,size_source=src,
+        score=None,sd=None,events_2627=len(xs),events_2526=0,confidence='Low',prior='new this season',high=round(max(xs),4),low=round(min(xs),4),
+        from_high=None,from_low=None,video='',video_label='',instagram='',tracked='tracked',track_note='',faces_us_at='',bid='',vs_us='',
+        ours=False,on_sheet=False,passing='',avg_2627=round(sum(xs)/len(xs),4),avg_2526=None,high_2526=None,low_2526=None,n_2526=0,div_2526='',same_div_2526=False))
+    have.add((tab,ent))
+
+# competitions.json (our divisions' competition lists)
+for x in C['rows']:
+    xs=S.get((x['tab'],x.get('ent')))
+    if xs: x['avg_2627']=round(sum(xs)/len(xs),4); x['n_2627']=len(xs); x['events_2627']=len(xs)
+
+json.dump(dict(rows=newR,meta=R.get('meta')),open(O+'results_2627.json','w'))
+json.dump(dict(rows=trows,meta=T.get('meta')),open(O+'teams.json','w'))
+json.dump(dict(rows=C['rows'],meta=C.get('meta')),open(O+'competitions.json','w'))
+# report
+mism=[c for c in check if c[3] is None or abs(c[3]-c[4])>0.001]
+print('crawl rows',len(rows),'our team-events',len(TE),'added',len(added),'new teams',len(newteams))
+print('checked existing',len(check),'mismatches',len(mism)); [print('  ',m) for m in mism[:25]]
+crawled={(t,EV[e]['label'],p,q) for (t,e,p,q) in TE}
+miss=[k for k in old if k not in crawled]; print('published but not in crawl:',len(miss)); [print('  ',m) for m in miss]
+for a in added: print('ADD',a['tab'],a['date'],a['event'][:40],'|',a['program'],a['team'],a['es'])
+for n in newteams: print('NEW',n)
+for f in FUZZ: print('MATCHED',f,NAMES.get((f[0],f[3])))
+
+# ---- this-season status tags for last season's teams (all levels, every name variation) ----
+LS=jl('last_season.json')
+SEEN=collections.defaultdict(set)   # (prog nz, team core) -> divisions
+for r in rows: SEEN[(nz(r['prog']),tcore(r['team']))].add(r['div'])
+def find_divs(prog,team):
+    tc=tcore(team); pw=words(prog); out=set()
+    for (p,t),dvs in SEEN.items():
+        if not (t==tc or (len(min(t,tc,key=len))>=4 and (t.startswith(tc) or tc.startswith(t)))): continue
+        if p==nz(prog) or p[:6]==nz(prog)[:6] or (pw and pw & words(p)): out|=dvs
+    return out
+chg=collections.Counter()
+for x in LS['rows']:
+    if x.get('ours') or x.get('status_2627')=='out': continue
+    dvs=find_divs(x['program'],x['team'])
+    if not dvs: continue
+    same=[d for d in dvs if tab_of(d)==x['tab']]
+    old_st=x.get('status_2627')
+    if same:
+        if old_st!='competing': chg[(old_st,'competing')]+=1
+        x['status_2627']='competing'; x['this_season']=True; x.pop('status_note',None); x['status_src']='2026-27 Varsity results'
+    elif old_st=='unseen':
+        x['status_2627']='other'; x['status_note']='Competing in '+sorted(dvs)[0]+' this season'; x['status_src']='2026-27 Varsity results'; chg[('unseen','other')]+=1
+json.dump(LS,open(O+'last_season.json','w'))
+print('status changes',dict(chg), collections.Counter(x.get('status_2627') for x in LS['rows']))
