@@ -177,6 +177,14 @@ D2TEAMS={('J3','allstarathletics','royalty'):'L3 Junior D2',('J3','twisterselite
 D2TEAMS.update({x:'D2 program (NCA/Champs team list)' for x in {('Y2K', 'bluestormathletics', 'weathergirls'), ('J3', 'northdakotaelite', 'fame'), ('J3', 'rogueallstars', 'wildfire'), ('C3', 'northdakotaelite', 'prophecy'), ('Y2K', 'divineathleticscheer', 'majesty')}})
 trows=[x for x in trows if (x['tab'],nz(x['program']),nz(x['team'])) not in D2TEAMS]
 newR=[x for x in newR if (x['tab'],nz(x['program']),nz(x['team'])) not in D2TEAMS]
+# D2 check (Kerri, Dec 7, 2026): a team that competed at or got a bid to the D2 Summit, or is in a D2-tagged Varsity division, is D2
+import sys as _s,os as _o; _s.path.insert(0,_o.path.dirname(_o.path.abspath(__file__))); import d2check as _d2
+_D2T,_D2P=_d2.load(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),'..','..'))
+for _k in _d2.D2_EXTRA: _D2T[_k].append('Kerri: D2 program')
+_drop={(x['tab'],nz(x['program']),nz(x['team'])) for x in trows if not x.get('ours') and _d2.team_hit(_D2T,x)}
+for _x in sorted(_drop): print('D2 (left out):',_x)
+trows=[x for x in trows if (x['tab'],nz(x['program']),nz(x['team'])) not in _drop]
+newR=[x for x in newR if (x['tab'],nz(x['program']),nz(x['team'])) not in _drop]
 # ICE Allstars Barrington and Indy are one team (Kerri, Dec 7, 2026): keep the Indy listing
 trows=[x for x in trows if not (x['tab']=='J3' and nz(x['program'])=='iceallstarsbarrington' and nz(x['team'])=='rain')]
 # any team (not ours) whose known size differs from our team's size stays out of Full Division
@@ -210,6 +218,7 @@ def find_divs(prog,team):
 chg=collections.Counter()
 D2NOW={('allstarathletics','royalty'),('twisterselite','weathergirls'),('twisterselite','cyclones')}
 LS['rows']=[x for x in LS['rows'] if (nz(x['program']),nz(x['team'])) not in D2NOW]   # D2 programs (Kerri, Dec 7, 2026)
+LS['rows']=[x for x in LS['rows'] if x.get('ours') or not _d2.team_hit(_D2T,x,{'D2SUMMIT2026','D2BID2026','D2DIV2526','Kerri'})]   # D2 last season
 for x in LS['rows']:
     if x.get('ours') or x.get('status_2627')=='out': continue
     dvs=find_divs(x['program'],x['team'])
