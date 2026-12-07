@@ -182,7 +182,7 @@ function teamHead(r,m){
   m.append(sub);
   if(r.size_note)m.append(el('div','cs-sub cs-small',r.size_note));
 }
-function changeTags(t){const out=[];for(const x of String(t||'').split(/;\s*/)){if(!x)continue;const g=/different division/i.test(x)?'Division Change':(/^was (XSmall|Small|Medium|Large)\b/i.test(x)?'Size Change':(/^was |now named|also listed as/i.test(x)?'Name Change':null));if(g&&!out.includes(g))out.push(g)}return out}
+function changeTags(t){const out=[];for(const x of String(t||'').split(/;\s*/)){if(!x)continue;const g=/different division/i.test(x)?'Division Change':(/^was (XSmall|Small|Medium|Large)\b/i.test(x)?'Size Change':(/^was |now named|also listed as/i.test(x)?'Name Change':(/moved from D2 to D1/i.test(x)?'Moved D2 to D1':null)));if(g&&!out.includes(g))out.push(g)}return out}
 function bidTag(b){return 'Holds '+String(b||'').split(' · ')[0]}
 function highWhere(n){return String(n||'').replace(/^20\d\d-\d\d high at /,'').replace(/ \((.*)\)$/,' · $1')}
 function compChips(r){const ch=[];
@@ -429,6 +429,7 @@ dash.draw('profile',e=>{
   for(const sn of ['2026-27','2025-26']){
     const s0=seasons.find(x=>x.season===sn);const box=el('section','cs-pseason'+(sn==='2025-26'?' cs-plast':''));box.append(el('div','cs-h',sn==='2026-27'?'This season · 2026-27':'Last season · 2025-26'));
     if(sn==='2026-27'&&renamed){const c=el('div','cs-chips');c.append(chip('Name Change'));box.append(c,el('p','cs-pnote','Now '+curName+'; last season '+oldNames.join(' / ')+'.'))}
+    if(sn==='2026-27'&&trow&&/moved from D2 to D1/i.test(trow.track_note||'')){const c=el('div','cs-chips');c.append(chip('Moved D2 to D1'));box.append(c,el('p','cs-pnote','D2 last season; D1 this season.'))}
     const s=s0?Object.assign({},s0,{nationals:JA(s0.nationals),bids:JA(s0.bids),yearend:JA(s0.yearend)}):null;
     if(!s&&sn==='2025-26'&&p.partial){box.append(el('p','cs-pnote','No 2025-26 score loaded for this team at the nationals and bid events checked.'));e.append(box);continue}
     if(!s&&sn==='2025-26'){const tab=trow?trow.tab:(lrow?lrow.tab:null);const prog=(trow||lrow||first).program;const pn=String(prog||'').toLowerCase().replace(/[^a-z0-9]/g,'');
