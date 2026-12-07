@@ -511,7 +511,7 @@ dash.draw('last',e=>{
   else rows=L.filter(r=>r[C[1]]!=null||r[C[0]]).map(r=>({r,sc:r[C[1]],lab:'event score'})).sort((a,b)=>(b.sc||0)-(a.sc||0));
   const gone=L.filter(r=>stOf(r)==='unseen').length;
   e.append(el('div','cs-h',(C?C[2]+' · '+C[3]:(f==='NAT'?'All Nationals · Jamfest, CHEERSPORT, NCA':'All competitions · 2025-26'))+' · '+rows.length+' teams'));
-  if(f==='ALL'&&gone)e.append(el('p','cs-sub',gone+' of these teams have not been seen yet this season (grey tag). That means no 2026-27 Varsity score at any level through Nov 22, 2026 and not on the Champs or NCA team list or the Division Teams sheet. Most teams have not competed yet this early, so this does not mean they are not competing.'));
+  if(f==='ALL'&&gone)e.append(el('p','cs-sub',gone+' of these teams have not been seen yet this season (grey tag). That means no 2026-27 Varsity score at any level through Dec 6, 2026 and not on the Champs or NCA team list or the Division Teams sheet. Most teams have not competed yet this early, so this does not mean they are not competing.'));
   if(!rows.length)e.append(el('p','cs-sub','No teams from this division at this competition.'));
   {const k=rows.findIndex(x=>x.r.ours);if(k>=0&&rows[k].sc!=null)pinUs(e,tab,ord(k+1)+' of '+rows.length,Number(rows[k].sc).toFixed(2),rows[k].lab);}
   rows.forEach((x,k)=>{const r=x.r;
