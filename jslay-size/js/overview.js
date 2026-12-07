@@ -22,7 +22,7 @@ fn:(teams,results,manual,competitions,bids,bidlines,lastcomp,last_season,nat2526
   const bar=(part,sz,label,ent,val,rank,us)=>{const e=ent==null?'':String(ent);const isNow=part==='div'||part==='nca';
     const o=isNow?lastSz[e]:nowSz[e];const moved=!us&&o&&o!=='both'&&o!==sz?(isNow?'was '+SH[o]:'now '+SH[o]):'';
     out.push({key:'bar|'+part+'|'+sz+'|'+label,part,kind:'bar',div:us?'JSlay':sz,label,ent:e,val:Math.round(val*10000)/10000,rank,moved,other:moved?o:''})};
-  for(const [k,l] of [['n','Teams with a 2026-27 score'],['top','Top average'],['third','3rd-place average'],['us','Where JSlay would rank'],['gap3','JSlay vs. 3rd place']])put('div',k,l);
+  for(const [k,l] of [['n','Teams with a 2026-27 score'],['top','1st in the ranking'],['third','3rd in the ranking'],['us','Where JSlay would rank'],['gap3','JSlay vs. 3rd place']])put('div',k,l);
   for(const [k,l] of [['list','Teams on the NCA list in this division'],['scored','Of those, with a 2026-27 score'],['us','JSlay among the scored teams'],['line','At-Large bid line'],['gap','JSlay vs. the line'],['al','Chance of At-Large'],['champs','Chance of any bid at ASCS Champs (Dec 19-20, 2026)']])put('nca',k,l);
   for(const [k,l] of [['n','Teams in the division'],['win','Winning score'],['third','3rd-place score'],['mid','Middle score']])put('nca25',k,l);
   for(const [k,l] of [['n','Teams with a Nationals score'],['best','Best Nationals score'],['mid','Middle score']])put('nat25',k,l);

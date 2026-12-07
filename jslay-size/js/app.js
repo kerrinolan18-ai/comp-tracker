@@ -1,4 +1,5 @@
 (function(){
+const COMPURL={CHAMPS:'https://www.varsity.com/ascs/all-star-championships-cheer-grand-nationals/',SUPER6:'https://www.thespiritnetwork.net/super-six-ca',SPIRIT:'https://www.varsity.com/ss/grand-nationals/',USA:'https://www.varsity.com/usa/all-star/competitions/super-nationals/',NCA:'https://www.varsity.com/nca/all-star/competitions/nationals/',GLOBAL:'https://globalspirit.com/san-diego/'};
 const COMPN={TSN:'TSN',CHAMPS:'Champs',SUPER6:'TSN Super Six',SPIRIT:'Spirit Sports',ALOHA:'Aloha PHX',USA:'USA Nationals',UCA:'UCA Nationals',NCA:'NCA Nationals',GLOBAL:'Global Spirit'};
 const SHORTN=[[/^20\d\d /,''],[/NCA All-Star National Championship|NCA All-Star Nationals/,'NCA Nationals'],[/ASCS Champs Grand Nationals|CHAMPS Grand Nationals|ASCS Champs/,'Champs'],[/Spirit Sports Grand Nationals/,'Spirit Sports'],[/Aloha Grand Nationals \(Phoenix\)|Aloha Grand Nationals/,'Aloha PHX'],[/USA All Star Super Nationals|USA \(Anaheim\)/,'USA Nationals'],[/UCA & UDA All Star Nationals|UCA Allstar Nationals/,'UCA Nationals'],[/JAMfest Cheer Super Nationals|Jamfest Cheer Super Nationals/i,'JAMfest Nationals'],[/CHEERSPORT National All Star Cheerleading Championship/,'CHEERSPORT Nationals'],[/^The Youth Summit/,'Youth Summit'],[/^The (\w+) Regional Summit/,'$1 Regional Summit'],[/^The Summit/,'Summit'],[/TSN \(San Diego(, CA)?\)/,'TSN']];
 function shortName(n){n=String(n||'');for(const [a,b] of SHORTN)n=n.replace(a,b);return n}
@@ -105,11 +106,16 @@ document.querySelectorAll('.cs-comp').forEach(s=>s.addEventListener('change',()=
 document.querySelectorAll('.cs-lastsel').forEach(s=>s.addEventListener('change',()=>dash.draw('last')));
 document.querySelectorAll('.cs-season-rb input').forEach(r=>r.addEventListener('change',()=>dash.draw('comp')));
 const modal=document.querySelector('.cs-modal');const pid=document.querySelector('.cs-pid');
-function openProfile(ent){if(!modal||!pid)return;pid.value=ent;modal.hidden=false;dash.draw('profile');const b=modal.querySelector('.cs-modal-x');if(b)b.focus()}
-function closeProfile(){if(modal)modal.hidden=true}
-document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('.cs-tlink');if(t&&t.dataset.ent){ev.preventDefault();openProfile(t.dataset.ent);return}
+// remember where the person was (every scrolling box, and the team they tapped) so closing a card puts them back there
+let PROF_BACK=null;
+function scrollSpots(){const s=[];const se=document.scrollingElement||document.documentElement;s.push([se,se.scrollTop]);for(let e=modal&&modal.parentElement;e&&e!==document.documentElement;e=e.parentElement){if(e.scrollHeight>e.clientHeight+1)s.push([e,e.scrollTop])}return s}
+function openProfile(ent,from){if(!modal||!pid)return;if(!PROF_BACK||modal.hidden)PROF_BACK={spots:scrollSpots(),from:from||document.activeElement};pid.value=ent;modal.hidden=false;dash.draw('profile');const b=modal.querySelector('.cs-modal-x');if(b)b.focus()}
+function closeProfile(){if(!modal||modal.hidden)return;modal.hidden=true;const back=PROF_BACK;PROF_BACK=null;if(!back)return;
+  for(const [e,t] of back.spots)e.scrollTop=t;
+  const f=back.from;if(f&&f.isConnected&&f!==document.body){try{f.focus({preventScroll:true})}catch(x){}try{f.scrollIntoView({block:'nearest'})}catch(x){}}}
+document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('.cs-tlink');if(t&&t.dataset.ent){ev.preventDefault();openProfile(t.dataset.ent,t);return}
   if(modal&&!modal.hidden&&(ev.target===modal||(ev.target.closest&&ev.target.closest('.cs-modal-x'))))closeProfile()});
-document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeProfile();const t=ev.target.closest&&ev.target.closest('.cs-tlink');if(t&&(ev.key==='Enter'||ev.key===' ')&&t.dataset.ent){ev.preventDefault();openProfile(t.dataset.ent)}});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeProfile();const t=ev.target.closest&&ev.target.closest('.cs-tlink');if(t&&(ev.key==='Enter'||ev.key===' ')&&t.dataset.ent){ev.preventDefault();openProfile(t.dataset.ent,t)}});
 document.querySelectorAll('.cs-btype').forEach(nav=>{nav.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
   nav.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));dash.draw('comp')}))});
 window.addEventListener('beforeprint',()=>{document.querySelectorAll('.cs-team,.cs-view').forEach(x=>{x.dataset.wasHidden=x.hidden?'1':'';x.hidden=false})});
@@ -165,6 +171,7 @@ function teamHead(r,m){
   m.append(nameEl(r.program+' · '+r.team,entOf(r.key)));
   const sub=el('div','cs-sub');sub.append(val('span',null,r.location||'','teams','location',r.key),document.createTextNode(r.location?' · ':''),val('span',null,r.size==='Unknown'?'size unknown':r.size,'teams','size',r.key));
   m.append(sub);
+  if(r.size_note)m.append(el('div','cs-sub cs-small',r.size_note));
 }
 function changeTags(t){const out=[];for(const x of String(t||'').split(/;\s*/)){if(!x)continue;const g=/different division/i.test(x)?'Division Change':(/^was (XSmall|Small|Medium|Large)\b/i.test(x)?'Size Change':(/^was |now named|also listed as/i.test(x)?'Name Change':null));if(g&&!out.includes(g))out.push(g)}return out}
 function bidTag(b){return 'Holds '+String(b||'').split(' · ')[0]}
@@ -177,6 +184,7 @@ function compChips(r){const ch=[];
 function links(m,r,src){const L=el('div','cs-links');
   let v=null;if(src!=='last_season'){const sv=seasonVid(r.ent!=null?r.ent:entOf(r.key),r.program,r.team);if(sv)v=link(sv.url,'▶ '+sv.label)}
   if(!v)v=link(r.video,'▶ '+(vl(r.video_label)||'Video'),src,'video',r.key);if(v)L.append(v);
+  for(const x of (Array.isArray(r.extra_links)?r.extra_links:[])){const a=link(x.url,x.label);if(a)L.append(a)}
   const ig=link(r.instagram,'Instagram',src,'instagram',r.key);if(ig)L.append(ig);
   if(L.childNodes.length)m.append(L)}
 function rdLine(x){return f2(x.ps)+(x.ded?' (−'+f2(x.ded)+' deductions)':' (no deductions)')+(x.rank?' · '+ord(x.rank):'')}
@@ -390,12 +398,12 @@ dash.draw('profile',e=>{
   e.append(el('h2','cs-modal-h',first.program+' · '+curName));
   if(p.partial)e.append(el('p','cs-pnote','This team is outside our divisions, so its card shows 2026-27 Varsity scores (all levels), bids held this season, and its 2025-26 high and bids at our competitions.'));
   {const pr=p.passing||passReason(id);if(pr){const c=el('div','cs-chips');c.append(chip('May decline bid','cs-passchip'));e.append(c,el('p','cs-pnote',pr))}}
-  const ig=link((trow&&trow.instagram)||(lrow&&lrow.instagram),'Instagram');if(ig){const L=el('div','cs-links');L.append(ig);e.append(L)}
+  {const L=el('div','cs-links');const ig=link((trow&&trow.instagram)||(lrow&&lrow.instagram),'Instagram');if(ig)L.append(ig);for(const x of (trow&&Array.isArray(trow.extra_links)?trow.extra_links:[])){const a=link(x.url,x.label);if(a)L.append(a)}if(L.childNodes.length)e.append(L)}
   for(const sn of ['2026-27','2025-26']){
     const s0=seasons.find(x=>x.season===sn);const box=el('section','cs-pseason'+(sn==='2025-26'?' cs-plast':''));box.append(el('div','cs-h',sn==='2026-27'?'This season · 2026-27':'Last season · 2025-26'));
     if(sn==='2026-27'&&renamed){const c=el('div','cs-chips');c.append(chip('Name Change'));box.append(c,el('p','cs-pnote','Now '+curName+'; last season '+oldNames.join(' / ')+'.'))}
     const s=s0?Object.assign({},s0,{nationals:JA(s0.nationals),bids:JA(s0.bids),yearend:JA(s0.yearend)}):null;
-    if(!s&&sn==='2025-26'){box.append(el('p','cs-pnote','No 2025-26 scores are loaded in this research view for this team.'));e.append(box);continue}
+    if(!s&&sn==='2025-26'){box.append(el('p','cs-pnote','No 2025-26 Varsity record for this team (new team or new name).'));e.append(box);continue}
     if(!s){box.append(el('p','cs-sub','No Varsity scores loaded for this season.'));const ot=ourTab(first.program,first.team);const mv=ot&&manVid(ot);const a=mv&&link(mv.url,'▶ '+mv.label+' (non-Varsity)');if(a){const L=el('div','cs-links');L.append(a);box.append(L)}e.append(box);continue}
     const kv=el('dl','cs-kv');const add=(k,v)=>kv.append(el('dt',null,k),el('dd',null,v));
     add('Program',s.program);add('Team',sn==='2025-26'&&oldNames.length?oldNames.join(' / '):s.team);add('Division',s.division||'—');
@@ -438,7 +446,7 @@ dash.draw('season',e=>{
   e.append(box);
   for(const s of S){
     const c=el('div','cs-card');c.id=cardId('season',s.key);const row=el('div','cs-row');const m=el('div','cs-main');
-    const nm=el('div','cs-name');const d=el('i','cs-dot');d.style.background=s.color;nm.append(d,document.createTextNode(s.name));m.append(nm);
+    const nm=el('div','cs-name');const d=el('i','cs-dot');d.style.background=s.color;const cu=safeUrl(COMPURL[s.comp]);if(cu){const L=document.createElement('a');L.href=cu;L.target='_blank';L.rel='noopener';L.className='cs-complink';L.textContent=s.name;L.addEventListener('click',ev=>ev.stopPropagation());nm.append(d,L)}else nm.append(d,document.createTextNode(s.name));m.append(nm);
     m.append(val('div','cs-sub',s.label+' · '+(s.varsity?'Varsity':'non-Varsity')+' · '+s.bid_type,'season','label',s.key));
     const sc=el('div','cs-score');
     const mr=man.find(x=>x.comp===s.comp);
