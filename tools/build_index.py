@@ -108,6 +108,7 @@ tail = f'''
 <script src="js/app.js?v={VER}"></script>
 <script src="js/overview.js?v={VER}"></script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{{}}));</script>
+<script src="js/track.js?v=20261208a" defer></script>
 <script data-goatcounter="https://comptracker.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
