@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Varsity check</title>
+<style>body{font:17px/1.45 system-ui,-apple-system,sans-serif;margin:24px;max-width:520px}b{font-size:22px}.ok{color:#15803d}.no{color:#b91c1c}</style></head>
+<body><h1>Can this phone read Varsity scores?</h1><p id="r">Checking…</p>
+<script>
+fetch('https://tv-admin.varsity.com/api/experiences/web/event-hub/16156002/results?isEventHubBracketsEnabled=false&version=1.33.2')
+ .then(r=>r.json()).then(j=>{document.getElementById('r').innerHTML=j&&j.data?'<b class="ok">Yes</b><br>This browser can read Varsity results directly.':'<b class="no">No</b><br>Varsity answered, but without results.'})
+ .catch(e=>{document.getElementById('r').innerHTML='<b class="no">No</b><br>'+String(e).replace(/</g,'&lt;')});
+</script></body></html>
