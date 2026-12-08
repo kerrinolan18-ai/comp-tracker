@@ -1,3 +1,4 @@
+import re
 """Build the L4 Junior Flex SMALL research data from the main dashboard's data files.
 Snapshot Dec 4, 2026. JSlay shown with its current size (Medium) but ranked inside the Small division.
 """
@@ -146,7 +147,8 @@ for k, s in SHEET.items():
     u = add(pe, re.sub(r'\s*\[(.*?)\]', r' - \1', s['program']), s['team'], size=s['size']); u['sheet'] = s; matched.add(id(s))
 
 # keep Small + unknown (+ JSlay); drop Medium
-KEEP = {e: u for e, u in U.items() if e not in D2 and not (not u.get('ours') and is_d2(u['program'], u['team'])) and (u.get('ours') or u.get('size') in ('Small', 'Unknown')) and not (nk(u['team'])=='vendetia')}
+NOT_JF = {('usawildcats', 'juco')}   # Kerri, Dec 7, 2026: L4 U16 Coed, not Junior Flex (on the Division Teams sheet by mistake)
+KEEP = {e: u for e, u in U.items() if e not in D2 and (re.sub(r'[^a-z0-9]', '', u['program'].lower()), re.sub(r'[^a-z0-9]', '', u['team'].lower())) not in NOT_JF and not (not u.get('ours') and is_d2(u['program'], u['team'])) and (u.get('ours') or u.get('size') in ('Small', 'Unknown')) and not (nk(u['team'])=='vendetia')}
 for e, u in KEEP.items():
     if 'sheet' not in u:
         s = sheet_for(u['program'], u['team'])

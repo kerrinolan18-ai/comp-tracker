@@ -71,7 +71,9 @@ TABDIV={'Y2K':'L2 Youth','J3':'L3 Junior','JSlay':'L4 Junior','C3':'L3 Senior Co
 def lvl(d):
     m=re.search(r'L(\d(?:\.\d)?)',str(d or '').upper()); a=re.search(r'YOUTH|JUNIOR|SENIOR',str(d or '').upper())
     return (m.group(1) if m else None, a.group(0) if a else None)
+NOTSUMMIT=re.compile(r'U1[268]|INTERNATIONAL|\bOPEN\b',re.I)   # IASF divisions (e.g. L4 - U16 Coed) are never our divisions
 def divok(x,d):
+    if d and NOTSUMMIT.search(x['div']) and not NOTSUMMIT.search(d): return False
     if not d: return True
     a,b=lvl(x['div']),lvl(d)
     return a[0]==b[0] and (not a[1] or not b[1] or a[1]==b[1])
