@@ -85,14 +85,14 @@ head = f'''<!DOCTYPE html>
 <meta property="og:title" content="Comp Tracker · 2026-27 Comp Season">
 <meta property="og:description" content="Scores, division rankings and Summit bid chances for Y2K, J3, JSlay and C3.">
 <meta property="og:url" content="{SITE}">
-<meta property="og:image" content="{SITE}og-image3.jpg">
+<meta property="og:image" content="{SITE}og-image4.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Comp Tracker logo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Comp Tracker · 2026-27 Comp Season">
 <meta name="twitter:description" content="Scores, division rankings and Summit bid chances for Y2K, J3, JSlay and C3.">
-<meta name="twitter:image" content="{SITE}og-image3.jpg">
+<meta name="twitter:image" content="{SITE}og-image4.jpg">
 <link rel="stylesheet" href="css/app.css?v={VER}">
 </head>
 <body>
