@@ -16,3 +16,6 @@ A team is D2, and is left out of every list, if it competed at or got a bid to t
 Evidence lives in `data-raw/d2_teams.txt` (2026 D2 Summit results, CheerTheory 2026 D2 bids, 2026-27 D2 divisions) plus the D2 rows in `data-raw/varsity_2526_raw.txt`.
 `update.py` runs it through `d2check.py`; `python3 tools/weekly/d2check.py` lists anything still matching (PROG lines = another team of the same program is D2; review with Kerri, since some programs have D1 and D2 locations, e.g. Reign Athletics NJ is D1).
 Each week, add that week's D2-tagged division rows to d2_teams.txt (crawl.js drops D2 divisions, so crawl them separately) and the new D2 Summit bids.
+
+## Two teams with one name
+- Top Gun - Queen Creek, AZ Young Gunz (Y2K's division, ent 470): Varsity lists two Top Gun All Stars "Young Gunz" in 2025-26 (an L2 Youth team in AZ and an L3 Youth team). Its 2025-26 card uses the L2 Youth rows only (Kerri, Dec 7, 2026): One Up AZ, ATC Phoenix Challenge, ATC Grand Nationals, Aloha GN, USA Super Nationals, Youth Summit (Wild Card 2nd, Finals 12th). Its L3 namesake's At-Large (American Championships, 01/19/2026) is not this team's. Keep this when cards are rebuilt.
