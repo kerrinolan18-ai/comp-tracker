@@ -219,6 +219,7 @@ function compChips(r){const ch=[];
   for(const comp of (r.faces_us_at||'').split(',').filter(Boolean)){const s=el('span','cs-chip');const d=el('i','cs-dot');d.style.background=COMPC[comp]||'#999';s.append(d,document.createTextNode(COMPN[comp]||comp));ch.push(s)}
   if(r.bid)ch.push(mark(chip(bidTag(r.bid)),'teams','bid',r.key));
   for(const g of changeTags(r.track_note))ch.push(mark(chip(g),'teams','track_note',r.key));
+  if(r.status_note)ch.push(mark(chip(r.status_note,'cs-otherchip'),'teams','status_note',r.key));
   if(r.passing)ch.push(mark(chip('May decline bid','cs-passchip'),'teams','passing',r.key));return ch}
 function links(m,r,src){const L=el('div','cs-links');
   let v=null;if(src!=='last_season'){const sv=seasonVid(r.ent!=null?r.ent:entOf(r.key),r.program,r.team);if(sv)v=link(sv.url,'▶ '+sv.label)}

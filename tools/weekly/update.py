@@ -78,13 +78,16 @@ def fuzzy(tab,prog,team):
         if not (tc==oc or (len(min(tc,oc,key=len))>=4 and (tc.startswith(oc) or oc.startswith(tc)))): continue
         if pw & words(op) or nz(op)[:6]==nz(prog)[:6]: hits.add(e)
     return hits.pop() if len(hits)==1 else None
+# Same team under a different name, confirmed by Kerri: (tab, program nz, team nz) -> entity
+SAME={('JSlay','cheervillealabama','vendetta'):69,('J3','icewestfield','rain'):119,('J3','thestingrayallstars','blackbirds'):145,('J3','norcaleliteallstarssacramento','morpheus'):493}
 def ent_for(tab,prog,team):
     global next_ent
     k=(tab,nz(prog),nz(team))
     if k in ENT: return ENT[k]
+    if k in SAME: ENT[k]=SAME[k]; return ENT[k]
     if (k[1],k[2]) in ANY: ENT[k]=ANY[(k[1],k[2])]; return ENT[k]
     c=fuzzy(tab,prog,team)
-    if c is not None: ENT[k]=c; FUZZ.append((tab,prog,team,c)); return c
+    if c is not None: FUZZ.append((tab,prog,team,c))   # look-alike name: kept separate until Kerri confirms (Dec 7, 2026); add confirmed pairs to SAME below
     ENT[k]=next_ent; next_ent+=1; newteams.append((tab,prog,team,ENT[k])); return ENT[k]
 
 PRI={'Finals':5,'Day 2':4,'Semi-Finals':3,'Day 1':2,'Prelims':1,'Wild Card':0}
@@ -203,7 +206,7 @@ crawled={(t,EV[e]['label'],p,q) for (t,e,p,q) in TE}
 miss=[k for k in old if k not in crawled]; print('published but not in crawl:',len(miss)); [print('  ',m) for m in miss]
 for a in added: print('ADD',a['tab'],a['date'],a['event'][:40],'|',a['program'],a['team'],a['es'])
 for n in newteams: print('NEW',n)
-for f in FUZZ: print('MATCHED',f,NAMES.get((f[0],f[3])))
+for f in FUZZ: print('ASK KERRI (look-alike name, not linked):',f,NAMES.get((f[0],f[3])))
 
 # ---- this-season status tags for last season's teams (all levels, every name variation) ----
 LS=jl('last_season.json')

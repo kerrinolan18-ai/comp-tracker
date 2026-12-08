@@ -19,3 +19,14 @@ Each week, add that week's D2-tagged division rows to d2_teams.txt (crawl.js dro
 
 ## Two teams with one name
 - Top Gun - Queen Creek, AZ Young Gunz (Y2K's division, ent 470): Varsity lists two Top Gun All Stars "Young Gunz" in 2025-26 (an L2 Youth team in AZ and an L3 Youth team). Its 2025-26 card uses the L2 Youth rows only (Kerri, Dec 7, 2026): One Up AZ, ATC Phoenix Challenge, ATC Grand Nationals, Aloha GN, USA Super Nationals, Youth Summit (Wild Card 2nd, Finals 12th). Its L3 namesake's At-Large (American Championships, 01/19/2026) is not this team's. Keep this when cards are rebuilt.
+
+## Look-alike names: ask first (Kerri, Dec 7, 2026)
+Varsity spells programs and teams inconsistently. When a program and team name look alike but are not an exact match, do not link them: ask Kerri. Arizona = AZ (and other state names = their abbreviations).
+`update.py` prints `ASK KERRI` for look-alike names instead of linking them; once confirmed, add the pair to `SAME` in update.py.
+Confirmed Dec 7, 2026:
+- East Celebrity Elite Envy = the sheet's "Easy Celebrity Elite [Londonberry] ENVY" (Y2K, ent 304)
+- ICE - Westfield RAIN = the sheet's ICE Allstars [Indy] RAIN (J3, ent 119; Varsity name used)
+- The Stingray Allstars Blackbirds = the sheet's The Stingray Allstars [OH] Blackbird Rays (J3, ent 145). Blackbird Rays is no longer linked to Stingray "Black" (L3 Youth Flex).
+- Nor Cal Elite All-Stars- Sacramento MORPHEUS = the sheet's Nor Cal Elite Morpheus (J3, ent 493; competing in L3 Junior Flex this season)
+- CheerVille Alabama Vendetta = the sheet's CheerVille [Alabama] Vendetia (JSlay, ent 69; L3 Junior last season)
+- Limitless Allstars Sky (C3, ent 544) is the UK team: 2025-26 = JAMfest Northern JAM (Lancashire, England), L3 Senior Coed, 1st, 94.65
