@@ -1,0 +1,38 @@
+# Live comp-weekend scores
+
+Started Dec 8, 2026 (Kerri). During our teams' Varsity comp weekends the Competitions tab > This season updates as Varsity posts scores:
+Waiting for scores → Day 1 posted (Day 2 targets, live division order, live bid chances) → Final (final order, projected bids until the Monday 7:30 PM CT reveal).
+
+Live updates go to the **website only** (the Claude dashboard refuses data changes while it is public). The page loads `data/live.json`
+(or `test/live.json` on the test page) without caching and checks again every 2 minutes, so open phones update on their own.
+
+## Why it runs on Kerri's computer
+The cloud workspace cannot reach tv-admin.varsity.com, and the cloud browser can't do full-division pulls. The pull runs in the Claude desktop app's
+built-in browser, so the computer must be on and awake with the Claude app open. If it isn't, that check is skipped.
+
+## One check (scheduled task, about hourly on comp days)
+1. Attach and clone the repo with push access (add_repo kerrinolan18-ai/comp-tracker, access push; `git clone --depth 1` to /home/claude/comp-tracker).
+2. Built-in browser: open https://tv.varsity.com/results. Run the whole of `tools/weekly/live_crawl.js` with the javascript tool, followed by
+   `await liveStart('test')` (test weekends) or `await liveStart('champs')` (ASCS Champs Grand Nationals, Dec 19-20, 2026).
+   An empty list means no event is running: stop.
+3. Poll with `for(let i=0;i<40&&!_lv.done;i++)await new Promise(r=>setTimeout(r,1000)); _lv.done?liveDump():'still running'` until the result is saved to a file
+   (the dump is padded so it never enters the chat).
+4. `mkdir -p /home/claude/live && python3 tools/weekly/extract_live.py SAVED.json /home/claude/live/raw.txt /home/claude/live/events.txt`
+5. Test weekend: `python3 tools/weekly/pick_test.py /home/claude/live/raw.txt /home/claude/live/events.txt test/config.json`
+   then `python3 tools/weekly/live.py test/config.json /home/claude/live/raw.txt data /home/claude/live/live.json` and compare with `test/live.json`.
+   Champs: put the event id from events.txt into `tools/weekly/live_champs.json` (all four entries) if blank, then
+   `python3 tools/weekly/live.py tools/weekly/live_champs.json /home/claude/live/raw.txt data /home/claude/live/live.json` and compare with `data/live.json`.
+6. `python3 tools/weekly/live_changed.py OLD NEW`: if it exits 0, copy NEW over OLD, commit ("Live scores: <its summary line>") and push to main.
+   If it exits 1, push nothing.
+
+## After the weekend
+The Monday weekly update loads the full results as usual. Then reset `data/live.json` to `{"rows": []}` so the Competitions tab goes back to the normal view.
+
+## Day 2 model
+From 2025-26 two-day Varsity events (Level 2-4, 2,279 team pairs): Day 2 performance score = Day 1 + 0.24 + 1.05 x Day 1 deductions, give or take 1.17.
+47 of 50 two-day events weighted the event score 25% Day 1, 75% Day 2 (Semi-Finals/Finals events too). Targets: the Day 2 score (after deductions) that
+beats the team in that place in 50% ("even chance") and 80% ("likely") of 10,000 simulations.
+
+## Test weekend (Dec 12-13, 2026)
+`pick_test.py` picks, for each of our divisions, the two-day event with the most teams in a division like ours and uses its 2nd place team after Day 1
+as a stand-in (locked in `test/config.json` once picked). Test page: https://kerrinolan18-ai.github.io/comp-tracker/test/ (not linked, noindex).

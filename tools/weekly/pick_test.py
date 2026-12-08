@@ -1,0 +1,40 @@
+"""Test weekends only: picks one two-day event and stand-in team per tab from posted Day 1 results, and keeps earlier picks.
+Usage: python3 pick_test.py RAW.txt EVENTS.txt test/config.json
+  EVENTS: lines eid|title|start|end (from listEvents)
+A stand-in is the team in 2nd place after Day 1 in a division like ours with 3+ teams (so there is a place to move up to and to hold)."""
+import json, re, sys, collections, os, datetime
+RAW, EV, CFG = sys.argv[1:4]
+DIV = {'Y2K': r'^L2 Youth - Flex( - Small)?$', 'J3': r'^L3 Junior( - Small)?$', 'JSlay': r'^L4 Junior - Flex( - Medium)?$', 'C3': r'^L3 Senior Coed( - Small)?$'}
+POOL = {'Y2K': 'youth', 'J3': 'summit', 'JSlay': 'summit', 'C3': 'summit'}
+cfg = json.load(open(CFG)) if os.path.exists(CFG) else {'entries': []}
+have = {e['tab'] for e in cfg['entries']}
+titles = {}
+for ln in open(EV, encoding='utf-8'):
+    p = ln.rstrip('\n').split('|')
+    if len(p) >= 4:
+        def pt(x):
+            try: return datetime.datetime.fromisoformat(x.replace('+0000', '+00:00')) - datetime.timedelta(hours=8)
+            except ValueError: return None
+        a, b = pt(p[2]), pt(p[3])
+        lab = (a.strftime('%b ') + str(a.day) + ('-' + str(b.day) if b and b.day != a.day else '') + a.strftime(', %Y')) if a else ''
+        titles[p[0]] = (p[1], lab)
+d1 = collections.defaultdict(list)
+for ln in open(RAW, encoding='utf-8'):
+    p = ln.rstrip('\n').split('|')
+    if len(p) < 9 or p[2] not in ('Round 1', 'Day 1', 'Prelims', 'Semi-Finals'): continue
+    try: d1[(p[0], p[1])].append((float(p[7]), p[4], p[5]))
+    except ValueError: pass
+for tab, rx in DIV.items():
+    if tab in have: continue
+    best = None
+    for (eid, div), teams in d1.items():
+        if re.match(rx, div) and len(teams) >= 3 and (best is None or len(teams) > len(best[2])): best = (eid, div, teams)
+    if not best: continue
+    eid, div, teams = best
+    teams.sort(reverse=True); ps, prog, team = teams[1]
+    t, lab = titles.get(eid, ('Varsity event ' + eid, ''))
+    cfg['entries'].append(dict(tab=tab, comp='CHAMPS', eid=eid, event=re.sub(r'^20\d\d ', '', t), dates=lab,
+                               program=prog, team=team, bids=POOL[tab], field='posted', test=True))
+    print('picked', tab, eid, div, prog, team)
+json.dump(cfg, open(CFG, 'w'), indent=1)
+print('test entries:', [(e['tab'], e['team']) for e in cfg['entries']])
