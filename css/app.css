@@ -209,6 +209,18 @@ body{margin:0;background:var(--color-bg);font-family:var(--font-anthropic-sans);
 .cs-ov-chart .va-muted{fill:var(--cds-text-secondary)}
 .va-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:6px;padding:6px 8px;font-size:12px;max-width:220px;z-index:2}
 .va-fail{color:var(--color-bad);font-size:var(--cds-font-size-caption)}
+/* Full Division: Season / Bids */
+.cs-sseg{display:flex;gap:4px;background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:999px;padding:3px;margin:0 0 12px;max-width:320px}
+.cs-sseg button{flex:1;border:0;background:transparent;color:var(--color-fg-muted);padding:7px 4px;border-radius:999px;font:inherit;font-size:var(--cds-font-size-caption);font-weight:600;cursor:pointer}
+.cs-sseg button[aria-pressed="true"]{background:var(--color-bg);color:var(--color-fg);font-weight:700;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.cs-dsub{max-width:none;background:color-mix(in srgb,var(--cs-accent) 16%,var(--color-panel));border-color:color-mix(in srgb,var(--cs-accent) 45%,var(--color-border-line))}
+.cs-dsort{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:0 2px 10px;font-size:var(--cds-font-size-caption)}
+.cs-dsort label{display:flex;gap:5px;align-items:center;cursor:pointer}
+.cs-dbtab td{vertical-align:top}
+.cs-dbtab th:last-child,.cs-dbtab td.cs-num{text-align:right}
+.cs-dbtab td.cs-num{font-weight:700;white-space:nowrap}
+.cs-dbtab td.cs-dt{white-space:nowrap}
+.cs-dbtab tr.cs-me td{background:color-mix(in srgb,var(--cs-accent) 14%,transparent)}
 @media (max-width:420px){.cs-hdr-div{font-size:1.45rem}.cs-score{max-width:30%}}
 @media print{.cs-tabbar,.cs-seg,.cs-search{display:none}.cs-team{break-before:page}}
 

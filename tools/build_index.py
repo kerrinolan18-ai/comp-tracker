@@ -28,10 +28,13 @@ def team(tab, cls, div, size, comps, legend, ye, first):
     h += f'<details class="cs-sumbox" id="{tab}-summary"><summary>{tab} Summary</summary><p class="cs-take" data-draw="takeaway" data-tab="{tab}">—</p></details>\n'
     h += f'<nav class="cs-seg" data-tab="{tab}"><button data-view="season" aria-pressed="true">Our Season</button><button data-view="comp" aria-pressed="false">Competitions</button><button data-view="div" aria-pressed="false">Full Division</button><button data-view="last" aria-pressed="false">2025-26</button></nav>\n'
     legs = "".join(f'<span><i class="cs-dot" style="background:{LEG[c][0]}"></i>Competes at {LEG[c][1].split(' (')[0]}</span>' for c in legend)
-    h += (f'<div class="cs-view" data-view="div" id="{tab}-division" hidden><div class="cs-legend">{legs}</div><div data-draw="top3" data-tab="{tab}"></div>'
+    h += (f'<div class="cs-view" data-view="div" id="{tab}-division" hidden><nav class="cs-sseg cs-dsub" aria-label="Full Division view"><button type="button" data-dv="season" aria-pressed="true">Season</button><button type="button" data-dv="bids" aria-pressed="false">Bids</button></nav><div class="cs-dvpane" data-dv="season"><div class="cs-legend">{legs}</div><div data-draw="top3" data-tab="{tab}"></div>'
           f'<div class="cs-dsearch-box"><input class="cs-dsearch" type="search" placeholder="Search programs and teams in this division" aria-label="Search programs and teams in this division" autocomplete="off"></div>'
           
-          f'<div data-draw="division" data-tab="{tab}"></div></div>\n')
+          f'<div data-draw="division" data-tab="{tab}"></div></div>'
+          f'<div class="cs-dvpane" data-dv="bids" hidden><nav class="cs-sseg cs-dbt" aria-label="Bid type"><button type="button" data-bt="all" aria-pressed="true">All bids</button><button type="button" data-bt="paid" aria-pressed="false">Paid</button><button type="button" data-bt="al" aria-pressed="false">At-Large</button></nav>'
+          f'<div class="cs-dsort" role="radiogroup" aria-label="Sort by"><span class="cs-sub">Sort by</span><label><input type="radio" name="{tab}-dsort" value="date" checked> Awarded date</label><label><input type="radio" name="{tab}-dsort" value="avg"> Avg score</label></div>'
+          f'<div data-draw="divbids" data-tab="{tab}"></div></div></div>\n')
     opts = "".join(f'<option value="{v}"{" selected" if i == 0 else ""}>{html.escape(l)}{" (coming soon)" if s else ""}</option>' for i, (v, l, s) in enumerate(comps))
     h += (f'<div class="cs-view" data-view="comp" id="{tab}-competitions" hidden><select class="dash-select cs-select cs-comp cs-hidesel" data-tab="{tab}" aria-label="Competition">{opts}</select><div data-draw="compdd"></div>'
           f'<div class="cs-ctlrow"><nav class="cs-seg cs-seg2 cs-mode" data-tab="{tab}"><button data-mode="division" aria-pressed="true">Division</button><button data-mode="bid" aria-pressed="false">Bid race</button></nav>'
