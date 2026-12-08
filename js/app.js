@@ -277,6 +277,7 @@ dash.draw('comp',e=>{
   const yr=seasonSel(sec);
   e.replaceChildren();
   if(yr==='2526'){lastCompView(e,tab,comp,mode,sec);return}
+  {const LV=liveFor(tab,comp);if(LV&&liveView(e,tab,mode,sec,LV))return}
   const L=compList(tab,comp);
   if(!L.length){e.append(el('div','cs-soon','Team list coming soon.'));return}
   if(mode==='division'){
@@ -596,4 +597,77 @@ document.querySelectorAll('form.cs-form').forEach(f=>{
       await db.doc('data/manual/scores/'+tab+'_'+r.comp).set(Object.assign({tab,at:new Date().toISOString()},r))}catch(e){ok=false}
     show(ok);});
 });
+// ---- live comp weekend (data/live.json; written by tools/weekly/live.py while Varsity posts scores) ----
+function liveFor(tab,comp){const L=dash.data('live');if(!L||L.status!=='ok'||!Array.isArray(L.data))return null;return L.data.find(r=>r.tab===tab&&r.comp===comp)||null}
+function liveTime(iso){const d=new Date(iso);if(isNaN(d))return '';return d.toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit',timeZone:'America/Los_Angeles'})+' PT'}
+const LVSTAT={predicted:'Predicted',day1:'Day 1 posted',final:'Final'};
+function liveBanner(e,r){const b=el('div','cs-live cs-live-'+r.status);
+  const t=el('div','cs-live-top');t.append(el('span','cs-live-dot'),el('span','cs-live-st',r.status==='predicted'?'Waiting for scores':LVSTAT[r.status]));
+  t.append(el('span','cs-sub cs-live-upd','Updated '+liveTime(r.updated)));b.append(t);
+  if(r.test)b.append(el('div','cs-sub cs-live-test','Test: '+r.event+' ('+r.dates+'), with '+r.us_program+' · '+r.us_team+' standing in for '+r.tab+'.'));
+  else if(r.status==='predicted')b.append(el('div','cs-sub','Predictions below. Actual scores replace them as Varsity posts '+r.tab+'’s division.'));
+  e.append(b)}
+function tgtVal(x){if(x==null)return '—';if(x>100)return 'Not possible';if(x<80)return 'Any score';return f2(x)}
+function liveTargets(e,r){const T=r.targets;if(!T||!T.items||!T.items.length)return;const us=(r.teams||[]).find(t=>t.ours);if(!us||!us.d1)return;
+  const c=el('div','cs-card cs-live-tg');const hr=el('div','cs-ov-hrow');hr.append(el('div','cs-h0','Day 2 targets'));
+  const d=el('details','cs-info cs-ov-info');const s=el('summary');s.setAttribute('aria-label','How Day 2 targets work');const w=el('div','cs-ipop');
+  w.append(el('p',null,'The event score is 25% Day 1 and 75% Day 2. Each target is the Day 2 score (after deductions) '+r.tab+' needs for that finish.'),
+    el('p',null,'Other teams’ Day 2 scores are simulated 10,000 times from their Day 1: last season, Day 2 averaged 0.24 above Day 1, plus most of any Day 1 deductions back, give or take about 1.2 points (2,279 Level 2-4 teams at two-day Varsity events).'),
+    el('p',null,'Even chance: about 1 in 2. Likely: about 8 in 10.'));
+  d.append(s,w);hr.append(d);c.append(hr);
+  c.append(el('div','cs-sub',r.tab+' is '+ord(T.place_now)+' of '+T.n+' after Day 1 with '+f2(us.d1.ps)+(us.d1.ded?' (−'+f2(us.d1.ded)+')':'')+'. A typical Day 2 would be about '+f2(T.typical)+'.'));
+  const tb=el('div','cs-tg-grid');tb.append(el('span','cs-sub','Goal'),el('span','cs-sub cs-r','Even chance'),el('span','cs-sub cs-r','Likely'));
+  for(const it of T.items){tb.append(el('span','cs-tg-goal',it.goal),el('b','cs-r',tgtVal(it.even)),el('span','cs-r',tgtVal(it.likely)))}
+  c.append(tb);e.append(c)}
+function liveDivision(e,tab,r){
+  liveTargets(e,r);
+  const T=r.teams||[];e.append(el('div','cs-h',(r.division||'Division')+' · '+T.length+(r.status==='final'?' · final':' · after Day 1')));
+  for(const t of T){const c=el('div','cs-card'+(t.ours?' cs-ours':''));const row=el('div','cs-row');row.append(el('div','cs-rank',t.place?String(t.place):'·'));
+    const m=el('div','cs-main');m.append(nameEl(t.program+' · '+t.team,null));
+    const sub=el('div','cs-sub cs-live-days');
+    if(t.d1&&!t.d2)sub.append(el('span',null,t.d1.ded?'−'+f2(t.d1.ded)+' deductions':'No deductions'));
+    else if(t.d1)sub.append(el('span',null,'Day 1 '+f2(t.d1.ps)+(t.d1.ded?' (−'+f2(t.d1.ded)+')':'')));
+    if(t.d2)sub.append(el('span',null,(t.d1?'Day 2 ':'')+f2(t.d2.ps)+(t.d2.ded?' (−'+f2(t.d2.ded)+')':'')));
+    m.append(sub);const a=link(t.video,'▶ Watch Video');if(a){const L=el('div','cs-links');L.append(a);m.append(L)}
+    row.append(m);const sc=el('div','cs-score');
+    if(t.final!=null)sc.append(el('div','cs-big',f2(t.final)),el('div','cs-sub','event score'));
+    else if(t.d1)sc.append(el('div','cs-big',f2(t.d1.ps)),el('div','cs-sub','Day 1'));
+    row.append(sc);c.append(row);e.append(c);
+    if(t.ours&&t.place)pinUs(e,tab,ord(t.place)+' of '+T.length,f2(t.final!=null?t.final:t.d1.ps),r.status==='final'?'event score':'Day 1')}
+}
+function liveBids(e,tab,r,sec){const B=r.bids;if(!B){e.append(el('div','cs-soon','Live bid chances appear once '+tab+'’s Day 1 posts.'));return}
+  const sel=btSel(sec);const keep=b=>sel==='all'||(sel==='paid'?(BRANK[b]||0)>=3:b==='At-Large');
+  const info=dash.data('bidinfo');const types=(info.status==='ok'?info.data.filter(b=>b.tab===tab&&b.comp===r.comp):[]).filter(b=>keep(b.bid));
+  const sum=el('div','cs-bidsum');
+  for(const t of (types.length?types:Object.keys(B.probs).filter(b=>b!=='Any bid'&&keep(b)).map(b=>({bid:b,available:''})))){
+    const c=el('div','cs-card cs-bidtile');const top=el('div','cs-bt-top');top.append(el('span','cs-big',String(t.available||'')),el('span','cs-h0',t.bid));c.append(top);
+    c.append(el('div','cs-bt-odds',r.status==='final'?(B.probs[t.bid]>0.5?'Projected':'Not projected'):words0(B.probs[t.bid]||0)));sum.append(c)}
+  e.append(sum);
+  const ar=el('div','cs-bt-any');ar.append(el('span','cs-h0','Any bid'));ar.append(el('span','cs-bt-odds',r.status==='final'?(B.probs['Any bid']>0.5?'Projected':'Not projected'):words(B.probs['Any bid']||0)));
+  const d=el('details','cs-info cs-ov-info');const s=el('summary');s.setAttribute('aria-label','How live bid chances work');const w=el('div','cs-ipop');
+  w.append(el('p',null,'Rerun with the scores Varsity has posted: final event scores are fixed, teams with only Day 1 get a simulated Day 2 (as in Day 2 targets), and teams not posted yet use their 2026-27 average. Same bid rules as before the event.'+(B.unposted?' '+B.unposted+' teams on the list have not posted yet.':'')),
+    el('p',null,r.status==='final'?'All of '+tab+'’s rounds are in, so these are projected bids from the final scores until the Monday 7:30 PM CT reveal.':'Projected bids below assume every team with only Day 1 has a typical Day 2.'));
+  d.append(s,w);ar.append(d);e.append(ar);
+  const P=(B.projected||[]).filter(p=>keep(p.bid));
+  e.append(el('div','cs-h','Projected bids · '+P.length));
+  for(const p of P){const c=el('div','cs-card'+(p.ours?' cs-ours':''));const row=el('div','cs-row');const m=el('div','cs-main');
+    m.append(nameEl(p.program+' · '+p.team,null),el('div','cs-sub cs-small',p.division));row.append(m);
+    const sc=el('div','cs-score');sc.append(el('div','cs-h0',p.bid),el('div','cs-sub',f2(p.score)+(p.how==='final'?' final':(p.how==='day1'?' with typical Day 2':' season avg'))));row.append(sc);c.append(row);e.append(c)}
+  const R=B.rows||[];const k=R.findIndex(x=>x.ours);
+  const det=el('details','cs-sec cs-heldsec');det.append(el('summary','cs-h','All bid competitors · '+R.length));
+  R.forEach((x,i)=>{const c=el('div','cs-card'+(x.ours?' cs-ours':''));const row=el('div','cs-row');row.append(el('div','cs-rank',String(i+1)));
+    const m=el('div','cs-main');m.append(nameEl(x.program+' · '+x.team,null),el('div','cs-sub cs-small',x.division+(x.holds?' · holds a bid':'')));row.append(m);
+    const sc=el('div','cs-score');sc.append(el('div','cs-big'+(x.how==='avg'?' cs-dim':''),f2(x.score)),el('div','cs-sub',x.how==='final'?'final':(x.how==='day1'?'Day 1 + typical Day 2':(x.how==='avg'?'not posted · avg':'not posted'))));row.append(sc);c.append(row);det.append(c)});
+  e.append(det);
+  if(k>=0)pinUs(e,tab,ord(k+1)+' of '+R.length,f2(R[k].score),R[k].how==='final'?'final':'projected')
+}
+function liveView(e,tab,mode,sec,r){liveBanner(e,r);if(r.status==='predicted')return false;
+  if(mode==='division')liveDivision(e,tab,r);else liveBids(e,tab,r,sec);return true}
+(function(){if(document.getElementById('cs-live-css'))return;const st=document.createElement('style');st.id='cs-live-css';st.textContent=
+'.cs-live{border-radius:12px;padding:8px 12px;margin:4px 0 10px;background:var(--color-panel);border:1px solid var(--color-border-line)}'+
+'.cs-live-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.cs-live-st{font-family:var(--cs-hf);font-weight:800}.cs-live-upd{margin-left:auto}'+
+'.cs-live-dot{width:9px;height:9px;border-radius:50%;background:#9ca3af;flex:none}.cs-live-day1 .cs-live-dot{background:#dc2626;animation:cslive 1.6s infinite}.cs-live-final .cs-live-dot{background:#16a34a}'+
+'@keyframes cslive{50%{opacity:.25}}.cs-live-test{margin-top:4px;color:#92400e}'+
+'.cs-live-tg .cs-sub{margin:4px 0 8px}.cs-tg-grid{display:grid;grid-template-columns:1fr auto auto;gap:6px 14px;align-items:baseline;font-variant-numeric:tabular-nums}.cs-tg-grid .cs-r{text-align:right}'+
+'.cs-tg-goal{font-weight:600}.cs-live-days{display:flex;gap:10px;flex-wrap:wrap}';document.head.append(st)})();
 })();

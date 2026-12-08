@@ -35,8 +35,16 @@
   };
   window.claude={use:async()=>null};
   const v=(document.querySelector('meta[name="data-version"]')||{}).content||'';
-  Promise.all(SOURCES.map(id=>fetch('data/'+id+'.json'+(v?'?v='+v:'')).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(x=>{store[id]=rowsOf(x)}).catch(e=>{store[id]=e})))
+  Promise.all(SOURCES.map(id=>fetch(((document.querySelector('meta[name="data-base"]')||{}).content||'')+'data/'+id+'.json'+(v?'?v='+v:'')).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(x=>{store[id]=rowsOf(x)}).catch(e=>{store[id]=e})))
     .then(()=>{for(const k in calcCache)delete calcCache[k];runAll()});
+  // live comp weekends: data/live.json is optional and checked every 2 minutes while a competition is in progress
+  const liveSrc=(document.querySelector('meta[name="live-src"]')||{}).content||'data/live.json';let liveSig='',liveT=0;
+  function loadLive(){clearTimeout(liveT);fetch(liveSrc+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(x=>{const rows=x?rowsOf(x):null;const sig=JSON.stringify(rows);
+      if(Array.isArray(rows)&&sig!==liveSig){liveSig=sig;store.live=rows;run('comp')}
+      const going=Array.isArray(rows)&&rows.some(r=>r.status!=='final'||Date.now()-Date.parse(r.updated)<36e5*6);
+      if(going)liveT=setTimeout(loadLive,120000)}).catch(()=>{})}
+  loadLive();
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')loadLive()});
   // after a tab or view switch, draw any chart that was waiting for its tab to show
   document.addEventListener('click',ev=>{if(ev.target.closest&&ev.target.closest('.cs-tabbar button,.cs-seg button')){requestAnimationFrame(()=>{
     const names=new Set([...document.querySelectorAll('[data-pending="1"]')].map(e=>e.dataset.draw));names.forEach(run)})}});
