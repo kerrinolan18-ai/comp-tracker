@@ -173,8 +173,33 @@ function teamHead(r,m){
   m.append(sub);
   if(r.size_note)m.append(el('div','cs-sub cs-small',r.size_note));
 }
-function changeTags(t){const out=[];for(const x of String(t||'').split(/;\s*/)){if(!x)continue;const g=/different division/i.test(x)?'Division Change':(/^was (XSmall|Small|Medium|Large)\b/i.test(x)?'Size Change':(/^was |now named|also listed as/i.test(x)?'Name Change':null));if(g&&!out.includes(g))out.push(g)}return out}
+function changeTags(t){const out=[];for(const x of String(t||'').split(/;\s*/)){if(!x)continue;const g=/different division/i.test(x)?'Division Change':(/^was (XSmall|Small|Medium|Large)\b/i.test(x)?'Size Change':(/^was |now named|also listed as/i.test(x)?'Name Change':(/moved from D2 to D1/i.test(x)?'Moved D2 to D1':null)));if(g&&!out.includes(g))out.push(g)}return out}
 function bidTag(b){return 'Holds '+String(b||'').split(' · ')[0]}
+// Full Division: Season / Bids sub-toggle, bid type and sort for the awarded-bids table
+document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('.cs-dsub button,.cs-dbt button');if(!b)return;const nav=b.closest('nav');nav.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+  if(nav.classList.contains('cs-dsub')){const v=nav.closest('.cs-view');v.querySelectorAll('.cs-dvpane').forEach(p=>{p.hidden=p.dataset.dv!==b.dataset.dv});if(b.dataset.dv==='bids')dash.draw('divbids')}else dash.draw('divbids')});
+document.querySelectorAll('.cs-dsort input').forEach(r=>r.addEventListener('change',()=>dash.draw('divbids')));
+const MON3=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function bidTime(s){const m=String(s||'').match(/(\d+)\/(\d+)\/(\d+)/);return m?new Date(2000+(+m[3]%100),+m[1]-1,+m[2]).getTime():0}
+dash.draw('divbids',e=>{
+  const tab=e.dataset.tab;if(!status(e,['teams','results_2627']))return;
+  const v=e.closest('.cs-view');const bt=(v.querySelector('.cs-dbt button[aria-pressed="true"]')||{dataset:{bt:'all'}}).dataset.bt;const so=(v.querySelector('.cs-dsort input:checked')||{value:'date'}).value;
+  const D=divisionRows(tab);const avg={};for(const x of D.now)avg[x.r.key]=x.s.avg;
+  const all=dash.data('teams').data.filter(r=>r.tab===tab&&r.bid).map(r=>{const p=String(r.bid).split(' · ');return {r,type:p[0],where:shortName(p[1]||''),t:bidTime(p[2]),a:avg[r.key]}});
+  const rows=all.filter(x=>bt==='all'||(bt==='paid'?/Paid/.test(x.type):x.type==='At-Large'));
+  const byAvg=(a,b)=>((b.a!=null)-(a.a!=null))||((b.a||0)-(a.a||0));
+  rows.sort(so==='avg'?((a,b)=>byAvg(a,b)||(b.t-a.t)):((a,b)=>(b.t-a.t)||byAvg(a,b)));
+  e.replaceChildren();
+  infoRow(e,el('p',null,(tab==='Y2K'?'Youth Summit':'Summit')+' bids already awarded this season to D1 teams in '+DIVNAME[tab]+', from the CheerTheory bid lists. Awarded is the date of the event where the bid was won. Avg is the team’s 2026-27 average event score (“—” means no 2026-27 score in this division yet). Paid covers Full Paid and Partial-Paid; Wild Card bids show under All bids. Tap a team for its overview.'));
+  const lab={all:'bids awarded',paid:'paid bids awarded',al:'At-Large bids awarded'}[bt];
+  e.append(el('div','cs-h',rows.length+' '+lab+(bt!=='all'?' · '+all.length+' bids in all':'')));
+  if(!rows.length){e.append(el('p','cs-sub',bt==='all'?'No bids awarded in this division yet.':'None in this division yet.'));return}
+  const tb=el('table','cs-bidtab cs-dbtab');const thead=el('thead');const hr=el('tr');for(const h of ['Team','Bid','Awarded','Avg'])hr.append(el('th',null,h));thead.append(hr);const tbody=el('tbody');
+  for(const x of rows){const tr=el('tr',x.r.ours?'cs-me':null);const td=el('td');const n=el('span','cs-tlink',x.r.program+' · '+x.r.team);n.dataset.ent=entOf(x.r.key);n.setAttribute('role','button');n.tabIndex=0;td.append(n,el('div','cs-sub cs-small',x.where));
+    const d=x.t?new Date(x.t):null;
+    tr.append(td,mark(el('td','cs-bidtype',x.type),'teams','bid',x.r.key),el('td','cs-dt',d?MON3[d.getMonth()]+' '+d.getDate():'—'),el('td','cs-num',x.a!=null?f2(x.a):'—'));tbody.append(tr)}
+  tb.append(thead,tbody);e.append(tb);
+});
 function highWhere(n){return String(n||'').replace(/^20\d\d-\d\d high at /,'').replace(/ \((.*)\)$/,' · $1')}
 function compChips(r){const ch=[];
   for(const comp of (r.faces_us_at||'').split(',').filter(Boolean)){const s=el('span','cs-chip');const d=el('i','cs-dot');d.style.background=COMPC[comp]||'#999';s.append(d,document.createTextNode(COMPN[comp]||comp));ch.push(s)}
@@ -402,6 +427,7 @@ dash.draw('profile',e=>{
   for(const sn of ['2026-27','2025-26']){
     const s0=seasons.find(x=>x.season===sn);const box=el('section','cs-pseason'+(sn==='2025-26'?' cs-plast':''));box.append(el('div','cs-h',sn==='2026-27'?'This season · 2026-27':'Last season · 2025-26'));
     if(sn==='2026-27'&&renamed){const c=el('div','cs-chips');c.append(chip('Name Change'));box.append(c,el('p','cs-pnote','Now '+curName+'; last season '+oldNames.join(' / ')+'.'))}
+    if(sn==='2026-27'&&trow&&/moved from D2 to D1/i.test(trow.track_note||'')){const c=el('div','cs-chips');c.append(chip('Moved D2 to D1'));box.append(c,el('p','cs-pnote','D2 last season; D1 this season.'))}
     const s=s0?Object.assign({},s0,{nationals:JA(s0.nationals),bids:JA(s0.bids),yearend:JA(s0.yearend)}):null;
     if(!s&&sn==='2025-26'){box.append(el('p','cs-pnote','No 2025-26 Varsity record for this team (new team or new name).'));e.append(box);continue}
     if(!s){box.append(el('p','cs-sub','No Varsity scores loaded for this season.'));const ot=ourTab(first.program,first.team);const mv=ot&&manVid(ot);const a=mv&&link(mv.url,'▶ '+mv.label+' (non-Varsity)');if(a){const L=el('div','cs-links');L.append(a);box.append(L)}e.append(box);continue}
