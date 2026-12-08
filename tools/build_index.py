@@ -32,7 +32,7 @@ def team(tab, cls, div, size, comps, legend, ye, first):
           f'<div class="cs-dsearch-box"><input class="cs-dsearch" type="search" placeholder="Search programs and teams in this division" aria-label="Search programs and teams in this division" autocomplete="off"></div>'
           
           f'<div data-draw="division" data-tab="{tab}"></div></div>'
-          f'<div class="cs-dvpane" data-dv="bids" hidden><nav class="cs-sseg cs-dbt" aria-label="Bid type"><button type="button" data-bt="all" aria-pressed="true">All bids</button><button type="button" data-bt="paid" aria-pressed="false">Paid</button><button type="button" data-bt="al" aria-pressed="false">At-Large</button></nav>'
+          f'<div class="cs-dvpane" data-dv="bids" hidden><nav class="cs-sseg cs-dbt" aria-label="Bid type"><button type="button" data-bt="all" aria-pressed="true">All bids</button><button type="button" data-bt="paid" aria-pressed="false">Paid</button><button type="button" data-bt="al" aria-pressed="false">At-Large</button><button type="button" data-bt="wc" aria-pressed="false">Wild Card</button></nav>'
           f'<div class="cs-dsort" role="radiogroup" aria-label="Sort by"><span class="cs-sub">Sort by</span><label><input type="radio" name="{tab}-dsort" value="date" checked> Awarded date</label><label><input type="radio" name="{tab}-dsort" value="avg"> Avg score</label></div>'
           f'<div data-draw="divbids" data-tab="{tab}"></div></div></div>\n')
     opts = "".join(f'<option value="{v}"{" selected" if i == 0 else ""}>{html.escape(l)}{" (coming soon)" if s else ""}</option>' for i, (v, l, s) in enumerate(comps))

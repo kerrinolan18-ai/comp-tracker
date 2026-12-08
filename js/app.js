@@ -185,24 +185,29 @@ function teamHead(r,m){
 function changeTags(t){const out=[];for(const x of String(t||'').split(/;\s*/)){if(!x)continue;const g=/different division/i.test(x)?'Division Change':(/^was (XSmall|Small|Medium|Large)\b/i.test(x)?'Size Change':(/^was |now named|also listed as/i.test(x)?'Name Change':(/moved from D2 to D1/i.test(x)?'Moved D2 to D1':null)));if(g&&!out.includes(g))out.push(g)}return out}
 function bidTag(b){return 'Holds '+String(b||'').split(' · ')[0]}
 // Full Division: Season / Bids sub-toggle, bid type and sort for the awarded-bids table
-document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('.cs-dsub button,.cs-dbt button');if(!b)return;const nav=b.closest('nav');nav.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-  if(nav.classList.contains('cs-dsub')){const v=nav.closest('.cs-view');v.querySelectorAll('.cs-dvpane').forEach(p=>{p.hidden=p.dataset.dv!==b.dataset.dv});if(b.dataset.dv==='bids')dash.draw('divbids')}else dash.draw('divbids')});
+// bid types: All bids, or any mix of Paid, At-Large and Wild Card
+document.addEventListener('click',ev=>{const b=ev.target.closest&&ev.target.closest('.cs-dsub button,.cs-dbt button');if(!b)return;const nav=b.closest('nav');
+  if(nav.classList.contains('cs-dbt')){const bs=[...nav.querySelectorAll('button')];if(b.dataset.bt==='all')bs.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+    else{b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'));const any=bs.some(x=>x.dataset.bt!=='all'&&x.getAttribute('aria-pressed')==='true');const a=bs.find(x=>x.dataset.bt==='all');if(a)a.setAttribute('aria-pressed',String(!any))}
+    dash.draw('divbids');return}
+  nav.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const v=nav.closest('.cs-view');v.querySelectorAll('.cs-dvpane').forEach(p=>{p.hidden=p.dataset.dv!==b.dataset.dv});if(b.dataset.dv==='bids')dash.draw('divbids')});
 document.querySelectorAll('.cs-dsort input').forEach(r=>r.addEventListener('change',()=>dash.draw('divbids')));
 const MON3=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 function bidTime(s){const m=String(s||'').match(/(\d+)\/(\d+)\/(\d+)/);return m?new Date(2000+(+m[3]%100),+m[1]-1,+m[2]).getTime():0}
 dash.draw('divbids',e=>{
   const tab=e.dataset.tab;if(!status(e,['teams','results_2627']))return;
-  const v=e.closest('.cs-view');const bt=(v.querySelector('.cs-dbt button[aria-pressed="true"]')||{dataset:{bt:'all'}}).dataset.bt;const so=(v.querySelector('.cs-dsort input:checked')||{value:'date'}).value;
+  const v=e.closest('.cs-view');const sel=[...v.querySelectorAll('.cs-dbt button[aria-pressed="true"]')].map(b=>b.dataset.bt).filter(x=>x!=='all');const so=(v.querySelector('.cs-dsort input:checked')||{value:'date'}).value;
   const D=divisionRows(tab);const avg={};for(const x of D.now)avg[x.r.key]=x.s.avg;
   const all=dash.data('teams').data.filter(r=>r.tab===tab&&r.bid).map(r=>{const p=String(r.bid).split(' · ');return {r,type:p[0],where:shortName(p[1]||''),t:bidTime(p[2]),a:avg[r.key]}});
-  const rows=all.filter(x=>bt==='all'||(bt==='paid'?/Paid/.test(x.type):x.type==='At-Large'));
+  const cat=t=>/Paid/.test(t)?'paid':(t==='At-Large'?'al':(t==='Wild Card'?'wc':''));
+  const rows=all.filter(x=>!sel.length||sel.includes(cat(x.type)));
   const byAvg=(a,b)=>((b.a!=null)-(a.a!=null))||((b.a||0)-(a.a||0));
   rows.sort(so==='avg'?((a,b)=>byAvg(a,b)||(b.t-a.t)):((a,b)=>(b.t-a.t)||byAvg(a,b)));
   e.replaceChildren();
-  infoRow(e,el('p',null,(tab==='Y2K'?'Youth Summit':'Summit')+' bids already awarded this season to D1 teams in '+DIVNAME[tab]+', from the CheerTheory bid lists. Awarded is the date of the event where the bid was won. Avg is the team’s 2026-27 average event score (“—” means no 2026-27 score in this division yet). Paid covers Full Paid and Partial-Paid; Wild Card bids show under All bids. Tap a team for its overview.'));
-  const lab={all:'bids awarded',paid:'paid bids awarded',al:'At-Large bids awarded'}[bt];
-  e.append(el('div','cs-h',rows.length+' '+lab+(bt!=='all'?' · '+all.length+' bids in all':'')));
-  if(!rows.length){e.append(el('p','cs-sub',bt==='all'?'No bids awarded in this division yet.':'None in this division yet.'));return}
+  infoRow(e,el('p',null,(tab==='Y2K'?'Youth Summit':'Summit')+' bids already awarded this season to D1 teams in '+DIVNAME[tab]+', from the CheerTheory bid lists. Awarded is the date of the event where the bid was won. Avg is the team’s 2026-27 average event score (“—” means no 2026-27 score in this division yet). Pick All bids, or any mix of Paid (Full Paid and Partial-Paid), At-Large and Wild Card. Regional Summit bids are not counted here; they show on the team’s card. Tap a team for its overview.'));
+  const NM={paid:'Paid',al:'At-Large',wc:'Wild Card'};
+  e.append(el('div','cs-h',rows.length+(sel.length?' '+sel.map(k=>NM[k]).join(' + ')+' bid'+(rows.length===1?'':'s')+' · '+all.length+' bids in all':' bid'+(rows.length===1?'':'s')+' awarded')));
+  if(!rows.length){e.append(el('p','cs-sub',sel.length?'None in this division yet.':'No bids awarded in this division yet.'));return}
   const tb=el('table','cs-bidtab cs-dbtab');const thead=el('thead');const hr=el('tr');for(const h of ['Team','Bid','Awarded','Avg'])hr.append(el('th',null,h));thead.append(hr);const tbody=el('tbody');
   for(const x of rows){const tr=el('tr',x.r.ours?'cs-me':null);const td=el('td');const n=el('span','cs-tlink',x.r.program+' · '+x.r.team);n.dataset.ent=entOf(x.r.key);n.setAttribute('role','button');n.tabIndex=0;td.append(n,el('div','cs-sub cs-small',x.where));
     const d=x.t?new Date(x.t):null;
@@ -473,6 +478,7 @@ dash.draw('profile',e=>{
     box.append(el('div','cs-h0',sn==='2026-27'?'Bids held':'Bids awarded'));
     if(!s.bids.length)box.append(el('p','cs-sub',sn==='2026-27'?'None yet.':'None listed.'));
     for(const b of s.bids)box.append(el('p','cs-pline',b.bid+' · '+b.where+' · '+b.date));
+    {const rg=JA(s.regional);if(rg.length){box.append(el('div','cs-h0','Regional Summit bids'));for(const b of rg)box.append(el('p','cs-pline',b.bid+' · '+shortName(b.where)+' · '+b.date));box.append(el('p','cs-pnote','Not counted as Summit or Youth Summit bids.'))}}
     if(sn==='2026-27'){if(s.note)box.append(el('p','cs-pnote',s.note));e.append(box);continue}
     box.append(el('div','cs-h0','Year-end event'));
     if(!s.yearend.length)box.append(el('p','cs-sub','Did not compete at The Summit or Youth Summit.'));
