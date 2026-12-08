@@ -30,3 +30,4 @@ Confirmed Dec 7, 2026:
 - Nor Cal Elite All-Stars- Sacramento MORPHEUS = the sheet's Nor Cal Elite Morpheus (J3, ent 493; competing in L3 Junior Flex this season)
 - CheerVille Alabama Vendetta = the sheet's CheerVille [Alabama] Vendetia (JSlay, ent 69; L3 Junior last season)
 - Limitless Allstars Sky (C3, ent 544) is the UK team: 2025-26 = JAMfest Northern JAM (Lancashire, England), L3 Senior Coed, 1st, 94.65
+- Dec 7, 2026 follow-ups: ATA Gold is L2 Youth Medium this season (not Y2K's division; tagged in the 2025-26 view). CheerVille Alabama Vendetta is Small (Division Teams sheet), so it stays out of JSlay's Full Division. Limitless Allstars Sky is off the dashboard unless it competes in L3 Senior Coed.
