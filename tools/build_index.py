@@ -77,8 +77,9 @@ head = f'''<!DOCTYPE html>
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="theme-color" content="#000000">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon2-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon2-192.png">
+<link rel="apple-touch-icon" href="icons/icon2-180.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Comp Tracker">
 <meta property="og:title" content="Comp Tracker · 2026-27 Comp Season">

@@ -1,5 +1,5 @@
 // Comp Tracker: lets the installed app open offline. Pages and data always try the network first so Monday updates show right away.
-const CACHE='comp-tracker-v1';
+const CACHE='comp-tracker-v2';
 self.addEventListener('install',e=>{self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
