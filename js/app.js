@@ -41,7 +41,14 @@ function seasonVid(ent,program,team){const ot=ourTab(program,team);return varVid
 function lastVid(ent){const LS=dash.data('last_season');if(LS.status!=='ok'||ent==null||ent==='')return null;const r=LS.data.find(x=>String(x.ent)===String(ent)&&safeUrl(x.video));return r?{url:r.video,label:vl(r.video_label||((r.high_comp||'')+(r.high_date?' · '+r.high_date:'')))}:null}
 // link for an event that has happened: Watch Video, or the team's highest-scoring performance with a note when that event has no video
 // links show as small icons; the label (competition and date) moves into the tap/hover hint
-const ICO={vid:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="currentColor"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg>',ig:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.3" cy="6.7" r="1.4" fill="currentColor"/></svg>'};
+const ICO={vid:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="6" width="14" height="12" rx="2.5" fill="currentColor"/><path d="M16.5 10.2 22.5 6.8v10.4l-6-3.4z" fill="currentColor"/><circle cx="5.2" cy="9.4" r="1.3" fill="#fff"/></svg>',sheet:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3.5" width="15" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><rect x="8.5" y="1.8" width="7" height="3.6" rx="1.2" fill="currentColor"/><path d="M8 10h8M8 13.5h8M8 17h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',ig:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.3" cy="6.7" r="1.4" fill="currentColor"/></svg>'};
+// a details toggle shown as the scoresheet icon
+function sheetSum(lab){const s=el('summary','cs-sheetsum');s.setAttribute('aria-label',lab);s.title=lab;s.innerHTML=ICO.sheet;return s}
+// put the scoresheet toggle on the same row as the video and Instagram icons
+function joinSheets(root){for(const sm of root.querySelectorAll('details>summary.cs-sheetsum:not([data-j])')){const d=sm.parentElement;const L=d.previousElementSibling;if(!L||!L.classList.contains('cs-links'))continue;
+  sm.dataset.j='1';d.classList.add('cs-sheetjoined');const b=el('button','cs-ico cs-ico-sheet');b.type='button';b.title=sm.title;b.setAttribute('aria-label',sm.title);b.setAttribute('aria-expanded',String(d.open));b.innerHTML=ICO.sheet;
+  b.addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();d.open=!d.open;b.setAttribute('aria-expanded',String(d.open))});L.append(b)}}
+if('MutationObserver' in window)new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1)joinSheets(n.parentElement||n)}).observe(document.body,{childList:true,subtree:true});
 function icoLink(a,kind,lab){a.className='cs-ico cs-ico-'+kind;a.setAttribute('aria-label',lab);a.title=lab;a.innerHTML=ICO[kind];return a}
 function link(href,text,src,field,key){const u=safeUrl(href);if(!u)return null;const t=String(text||'');const a=el('a');a.href=u;a.target='_blank';a.rel='noopener';
   if(/^▶/.test(t)){const lab=t.replace(/^▶\s*/,'');icoLink(a,'vid',/^Watch /.test(lab)?lab:'Watch video'+(lab&&lab!=='Video'?' · '+lab:''))}
@@ -454,7 +461,7 @@ function lastCompView(e,tab,comp,mode,sec){
         const m=el('div','cs-main');m.append(nameEl(r.program+' · '+r.team,r.ent));m.append(el('div','cs-sub',(r.size==='Unknown'?'size unknown':r.size)+' · '+(r.division||'')));m.append(val('div','cs-sub','Placed '+(r.place_text||ord(r.place)),'lastcomp','place_text',r.key));
         const ch=[];if(r.own_div&&r.ours)ch.push(chip('Division Change'));if(r.bid)ch.push(mark(chip('Won '+r.bid+' bid','cs-bidchip'),'lastcomp','bid',r.key));chips(m,ch);
         m.append(evLinks(r.video,lastVid(r.ent),'lastcomp','video',r.key));
-        const d=el('details','cs-detail');d.append(el('summary',null,'Scores'));d.append(evtBlock(LASTN[comp][0],LASTN[comp][1],r.place,r.brk,r.es,r.rd||[],'lastcomp',r.key));m.append(d);
+        const d=el('details','cs-detail');d.append(sheetSum('Scores'));d.append(evtBlock(LASTN[comp][0],LASTN[comp][1],r.place,r.brk,r.es,r.rd||[],'lastcomp',r.key));m.append(d);
         row.append(m);const s=el('div','cs-score');s.append(val('div','cs-big',f2(r.es),'lastcomp','es',r.key),el('div','cs-sub','event score'));row.append(s);c.append(row);e.append(c)})}
   }else{
     const sel=btSel(sec);
@@ -555,7 +562,7 @@ dash.draw('season',e=>{
       m.append(evtBlock(vr.event,vr.date,vr.rank,vr.brk,vr.es,vr.rd||[],'results_2627',vr.key));
     }else if(mr){
       sc.append(markId(el('div','cs-big',f2(mr.es)),'es',mr.id));
-      const det=el('details','cs-detail');det.append(el('summary',null,'Score breakdown'));
+      const det=el('details','cs-detail');det.append(sheetSum('Score breakdown'));
       const kv=el('dl','cs-kv');
       const add=(k,v,f)=>{kv.append(el('dt',null,k),markId(el('dd',null,v),f,mr.id))};
       add('Day 1 raw',f2(mr.raw1),'raw1');add('Day 1 deductions',f2(mr.ded1),'ded1');add('Day 1 performance',f2(mr.ps1),'ps1');
