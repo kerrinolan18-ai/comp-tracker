@@ -7,19 +7,19 @@ SITE = "https://kerrinolan18-ai.github.io/comp-tracker/"
 TEAMS = [
   # tab, header class, division, size, comps (value, label, coming soon?), legend comps, year-end label
   ("Y2K", "y2k", "Level 2 Youth Flex", "Small",
-   [("CHAMPS","ASCS Champs Grand Nationals · Dec 19-20, 2026",0),("SUPER6","TSN Super Six · Jan 16-17, 2027",1),("SPIRIT","Spirit Sports · Jan 29-31, 2027",1),("USA","USA (Anaheim) · Mar 13-14, 2027",1),("NCA","NCA All-Star Nationals · Mar 19-21, 2027",0),("GLOBAL","Global Spirit · Apr 10-11, 2027",1)],
-   ["CHAMPS","NCA"], "Youth Summit · Apr 23-24, 2026"),
+   [("CHAMPS","ASCS Champs Grand Nationals · Dec 19-20, 2026",0),("SUPER6","TSN Super Six · Jan 16-17, 2027",0),("SPIRIT","Spirit Sports · Jan 29-31, 2027",1),("USA","USA (Anaheim) · Mar 13-14, 2027",1),("NCA","NCA All-Star Nationals · Mar 19-21, 2027",0),("GLOBAL","Global Spirit · Apr 10-11, 2027",1)],
+   ["CHAMPS","SUPER6","NCA"], "Youth Summit · Apr 23-24, 2026"),
   ("J3", "j3", "Level 3 Junior", "Small",
-   [("CHAMPS","ASCS Champs Grand Nationals · Dec 19-20, 2026",0),("SUPER6","TSN Super Six · Jan 16-17, 2027",1),("SPIRIT","Spirit Sports · Jan 29-31, 2027",1),("ALOHA","Aloha PHX · Mar 5-7, 2027",1),("NCA","NCA All-Star Nationals · Mar 19-21, 2027",0),("GLOBAL","Global Spirit · Apr 10-11, 2027",1)],
-   ["CHAMPS","NCA"], "The Summit · Apr 30-May 3, 2026"),
+   [("CHAMPS","ASCS Champs Grand Nationals · Dec 19-20, 2026",0),("SUPER6","TSN Super Six · Jan 16-17, 2027",0),("SPIRIT","Spirit Sports · Jan 29-31, 2027",1),("ALOHA","Aloha PHX · Mar 5-7, 2027",1),("NCA","NCA All-Star Nationals · Mar 19-21, 2027",0),("GLOBAL","Global Spirit · Apr 10-11, 2027",1)],
+   ["CHAMPS","SUPER6","NCA"], "The Summit · Apr 30-May 3, 2026"),
   ("JSlay", "jslay", "Level 4 Junior Flex", "Medium",
-   [("CHAMPS","ASCS Champs Grand Nationals · Dec 19-20, 2026",0),("SUPER6","TSN Super Six · Jan 16-17, 2027",1),("SPIRIT","Spirit Sports · Jan 29-31, 2027",1),("ALOHA","Aloha PHX · Mar 5-7, 2027",1),("NCA","NCA All-Star Nationals · Mar 19-21, 2027",0),("GLOBAL","Global Spirit · Apr 10-11, 2027",1)],
+   [("CHAMPS","ASCS Champs Grand Nationals · Dec 19-20, 2026",0),("SUPER6","TSN Super Six · Jan 16-17, 2027",0),("SPIRIT","Spirit Sports · Jan 29-31, 2027",1),("ALOHA","Aloha PHX · Mar 5-7, 2027",1),("NCA","NCA All-Star Nationals · Mar 19-21, 2027",0),("GLOBAL","Global Spirit · Apr 10-11, 2027",1)],
    ["CHAMPS","NCA"], "The Summit · Apr 30-May 3, 2026"),
   ("C3", "c3", "Level 3 Senior Coed", "Small",
-   [("CHAMPS","ASCS Champs Grand Nationals · Dec 19-20, 2026",0),("SUPER6","TSN Super Six · Jan 16-17, 2027",1),("SPIRIT","Spirit Sports · Jan 29-31, 2027",1),("ALOHA","Aloha PHX · Mar 5-7, 2027",1),("UCA","UCA Allstar Nationals · Mar 13-14, 2027",1),("GLOBAL","Global Spirit · Apr 10-11, 2027",1)],
+   [("CHAMPS","ASCS Champs Grand Nationals · Dec 19-20, 2026",0),("SUPER6","TSN Super Six · Jan 16-17, 2027",0),("SPIRIT","Spirit Sports · Jan 29-31, 2027",1),("ALOHA","Aloha PHX · Mar 5-7, 2027",1),("UCA","UCA Allstar Nationals · Mar 13-14, 2027",1),("GLOBAL","Global Spirit · Apr 10-11, 2027",1)],
    ["CHAMPS"], "The Summit · Apr 30-May 3, 2026"),
 ]
-LEG = {"CHAMPS": ("#7C3AED", "Champs (Dec 19-20, 2026)"), "NCA": ("#DC2626", "NCA (Mar 19-21, 2027)")}
+LEG = {"CHAMPS": ("#7C3AED", "Champs (Dec 19-20, 2026)"), "SUPER6": ("#0D9488", "TSN Super Six (Jan 16-17, 2027)"), "NCA": ("#DC2626", "NCA (Mar 19-21, 2027)")}
 
 def team(tab, cls, div, size, comps, legend, ye, first):
     h = f'<section class="cs-team" data-tab="{tab}" id="{tab}"{"" if first else " hidden"}>\n'

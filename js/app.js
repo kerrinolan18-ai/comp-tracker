@@ -7,7 +7,7 @@ function shortDate(d){return String(d||'').replace(/,? 20\d\d$/,'')}
 // video label: short competition name and short date
 function vl(l){return String(l||'').split(' · ').map((x,i)=>i===0?shortName(x):shortDate(x)).join(' · ')}
 const COMPD={TSN:'Nov 21, 2026',CHAMPS:'Dec 19-20, 2026',SUPER6:'Jan 16-17, 2027',SPIRIT:'Jan 29-31, 2027',ALOHA:'Mar 5-7, 2027',USA:'Mar 13-14, 2027',UCA:'Mar 13-14, 2027',NCA:'Mar 19-21, 2027',GLOBAL:'Apr 10-11, 2027'};
-const COMPC={CHAMPS:'#7C3AED',NCA:'#DC2626'};
+const COMPC={CHAMPS:'#7C3AED',SUPER6:'#0D9488',NCA:'#DC2626'};
 const DIVNAME={Y2K:'Level 2 Youth Flex Small',J3:'Level 3 Junior Small',JSlay:'Level 4 Junior Flex Medium',C3:'Level 3 Senior Coed Small'};
 const TABS=['Y2K','J3','JSlay','C3'];
 const enc=v=>String(v).replace(/%/g,'%25').replace(/&/g,'%26').replace(/=/g,'%3D');
@@ -275,11 +275,13 @@ dash.draw('comp',e=>{
   const sec=e.closest('.cs-team');const comp=compOf(sec);
   const mode=(sec.querySelector('.cs-mode button[aria-pressed="true"]')||{dataset:{mode:'division'}}).dataset.mode;
   const yr=seasonSel(sec);
+  {const bt=sec.querySelector('.cs-btype');if(bt)bt.hidden=mode!=='bid'||comp==='SUPER6'}
   e.replaceChildren();
   if(yr==='2526'){lastCompView(e,tab,comp,mode,sec);return}
   {const LV=liveFor(tab,comp);if(LV&&liveView(e,tab,mode,sec,LV))return}
   const L=compList(tab,comp);
   if(!L.length){e.append(el('div','cs-soon','Team list coming soon.'));return}
+  if(comp==='SUPER6'){tsnView(e,tab,mode,L);return}
   if(mode==='division'){
     infoRow(e,el('p',null,'Teams on the shared team list, in order of their 2026-27 average event score (for '+tab+', non-Varsity scores count until it has a Varsity score). Teams with no 2026-27 score yet follow, in order of their 2025-26 average. Amber cards may decline bids.'));
     // ASCS Champs runs these divisions without size splits, so the whole division is ranked together
@@ -304,6 +306,7 @@ function compCard(x,rank,main){
   const r=x.r;const c=el('div','cs-card'+(r.ours?' cs-ours':'')+(main?'':' cs-other')+(r.passing?' cs-pass':''));const row=el('div','cs-row');
   row.append(el('div','cs-rank',rank?String(rank):'·'));const m=el('div','cs-main');
   m.append(nameEl(r.program+' · '+r.team,r.ent));
+  if(r.note)m.append(val('div','cs-sub',r.note,'competitions','note',r.key));
   const ch=[];if(x.man)ch.push(chip('includes non-Varsity'));
   if(r.holds)ch.push(mark(chip(bidTag(r.bid||r.holds)),'competitions','bid',r.key));
   if(r.passing)ch.push(mark(chip('May decline bid','cs-passchip'),'competitions','passing',r.key));
@@ -317,6 +320,29 @@ function compCard(x,rank,main){
   else s.append(el('div','cs-sub','no scores'));
   if(Array.isArray(r.times)&&r.times.length){const t=el('div','cs-ctimes');for(const [d,h] of r.times)t.append(el('span',null,d),el('span',null,h));s.append(t)}
   row.append(s);c.append(row);return c;
+}
+// TSN Super Six: non-Varsity, no posted scores, bids are judges' choice Wild Cards
+function tsnView(e,tab,mode,L){
+  const youth=tab==='Y2K';
+  if(mode==='division'){
+    infoRow(e,el('p',null,'Teams in '+tab+'’s division on the TSN schedule (as of Dec 9, 2026; the schedule is likely to change). TSN does not split this division by size and does not post scores. Teams are listed by 2026-27 average event score; teams with no 2026-27 score follow with their 2025-26 average. On Sunday, teams go again in order of Saturday’s score, highest last. Times are Pacific.'));
+    let k=0,shown=false;
+    for(const x of L){if(x.a==null&&!shown){shown=true;e.append(el('div','cs-sub cs-subh','No 2026-27 score yet · 2025-26 average shown'))}
+      e.append(compCard(x,x.a!=null?++k:null,true));if(x.r.ours&&x.a!=null&&L.length>1)pinUs(e,tab,ord(k)+' of '+L.filter(y=>y.a!=null).length,f2(x.a),'2026-27 avg')}
+    if(L.length===1)e.append(el('p','cs-sub cs-subh','No other teams in this division on the schedule yet.'));
+    return}
+  const c=el('div','cs-card cs-tsnbid');
+  const top=el('div','cs-bt-top');top.append(el('span','cs-big',youth?'2':'5'),el('span','cs-h0',youth?'Youth Summit Wild Cards':'Summit Wild Cards'));c.append(top);
+  c.append(el('p','cs-sub','Judges’ choice across the whole event, not by score, so there are no bid lines or chances.'));
+  c.append(el('p','cs-sub','A program needs at least 50% of its athletes registered at the event to be eligible.'));
+  const w=el('p','cs-tsnwhen');w.append(el('b',null,'When to expect: '),document.createTextNode('TBA'));c.append(w);
+  e.append(c);
+  e.append(el('div','cs-h','Bids awarded at TSN Super Six'));
+  e.append(el('p','cs-sub cs-subh','None posted yet.'));
+  const held=L.filter(x=>x.r.holds);
+  e.append(el('div','cs-h','In '+tab+'’s division · '+L.length+(L.length===1?' team':' teams')));
+  for(const x of L)e.append(compCard(x,null,true));
+  if(held.length)e.append(el('p','cs-sub cs-subh',held.map(x=>x.r.team).join(', ')+(held.length===1?' already holds':' already hold')+' a bid, which a Wild Card would not improve.'));
 }
 const BRANK={'Wild Card':1,'At-Large':2,'Partial-Paid':3,'Partial Paid':3,'Full Paid':4,'Paid':4};
 function words0(p){if(p<0.005)return 'under 1 in 100';if(p>0.995)return 'nearly certain';if(p>=0.5){const k=Math.round(p*10);return k>=10?'nearly certain':'about '+k+' in 10'}const n=Math.round(1/p);return n<=1?'nearly certain':'about 1 in '+n}
