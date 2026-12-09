@@ -69,7 +69,7 @@ head = f'''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="data-version" content="{VER}">
 <title>Comp Tracker · 2026-27 Comp Season</title>
-<meta name="description" content="2026-27 comp season tracker for The California All Stars - San Marcos: Y2K, J3, JSlay and C3. Scores, division rankings and Summit bid chances.">
+<meta name="description" content="2026-27 all-star cheer comp season tracker: scores, division rankings and Summit bid chances.">
 <meta name="application-name" content="Comp Tracker">
 <meta name="apple-mobile-web-app-title" content="Comp Tracker">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -97,7 +97,7 @@ head = f'''<!DOCTYPE html>
 </head>
 <body>
 <div class="cs" id="cs-app">
-<div class="cs-top"><h1 class="cs-title">2026-27 Comp Season</h1><span class="cs-asof">The California All Stars - San Marcos · {html.escape(ASOF)}</span></div>
+<div class="cs-top"><h1 class="cs-title">2026-27 Comp Season</h1><span class="cs-asof">{html.escape(ASOF)}</span></div>
 '''
 tail = f'''
 <div class="cs-modal" hidden role="dialog" aria-modal="true" aria-label="Team overview"><div class="cs-modal-box"><button class="cs-modal-x" type="button" aria-label="Close">×</button><input type="hidden" class="cs-pid" value=""><div data-draw="profile"></div></div></div>

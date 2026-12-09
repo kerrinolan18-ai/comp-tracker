@@ -304,7 +304,6 @@ function compCard(x,rank,main){
   const r=x.r;const c=el('div','cs-card'+(r.ours?' cs-ours':'')+(main?'':' cs-other')+(r.passing?' cs-pass':''));const row=el('div','cs-row');
   row.append(el('div','cs-rank',rank?String(rank):'·'));const m=el('div','cs-main');
   m.append(nameEl(r.program+' · '+r.team,r.ent));
-  const sub=el('div','cs-sub');sub.append(val('span',null,(r.size==='Unknown'?'size unknown':r.size),'competitions','size',r.key),document.createTextNode(' · '+r.athletes+' athletes listed'));m.append(sub);
   const ch=[];if(x.man)ch.push(chip('includes non-Varsity'));
   if(r.holds)ch.push(mark(chip(bidTag(r.bid||r.holds)),'competitions','bid',r.key));
   if(r.passing)ch.push(mark(chip('May decline bid','cs-passchip'),'competitions','passing',r.key));

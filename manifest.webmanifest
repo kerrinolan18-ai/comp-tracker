@@ -1,7 +1,7 @@
 {
   "name": "Comp Tracker",
   "short_name": "Comp Tracker",
-  "description": "2026-27 comp season tracker for The California All Stars - San Marcos: Y2K, J3, JSlay and C3.",
+  "description": "2026-27 all-star cheer comp season tracker.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
