@@ -20,7 +20,6 @@ function JA(v){const x=J(v);return Array.isArray(x)?x:[]}
 function f2(x){return x==null||isNaN(x)?'—':Number(x).toFixed(2)}
 function ord(n){const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])}
 function safeUrl(u){return typeof u==='string'&&/^https?:\/\//.test(u)?u:null}
-function link(href,text,src,field,key){const u=safeUrl(href);if(!u)return null;const a=el('a',null,text);a.href=u;a.target='_blank';a.rel='noopener';if(src)mark(a,src,field,key);return a}
 function status(el_,ids){for(const id of ids){const d=dash.data(id);if(d.status!=='ok'){el_.replaceChildren(el('p',d.status==='error'?'cs-err':'cs-sub',d.status==='error'?'This part didn’t load.':'—'));return false}}return true}
 function chips(box,list){const c=el('div','cs-chips');for(const x of list){if(x)c.append(x)}if(c.childNodes.length)box.append(c)}
 function infoRow(e,...ps){const row=el('div','cs-irow');const d=el('details','cs-info cs-ov-info');const s=el('summary');s.setAttribute('aria-label','How this works');const w=el('div','cs-ipop');w.append(...ps);d.append(s,w);row.append(d);e.append(row);return row}
@@ -41,8 +40,17 @@ function ourTab(program,team){return /San Marcos/.test(program||'')&&TABS.includ
 function seasonVid(ent,program,team){const ot=ourTab(program,team);return varVid(ent,ot)||(ot?manVid(ot):null)}
 function lastVid(ent){const LS=dash.data('last_season');if(LS.status!=='ok'||ent==null||ent==='')return null;const r=LS.data.find(x=>String(x.ent)===String(ent)&&safeUrl(x.video));return r?{url:r.video,label:vl(r.video_label||((r.high_comp||'')+(r.high_date?' · '+r.high_date:'')))}:null}
 // link for an event that has happened: Watch Video, or the team's highest-scoring performance with a note when that event has no video
+// links show as small icons; the label (competition and date) moves into the tap/hover hint
+const ICO={vid:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="currentColor"/><path d="M10 8.2v7.6l6-3.8z" fill="#fff"/></svg>',ig:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.3" cy="6.7" r="1.4" fill="currentColor"/></svg>'};
+function icoLink(a,kind,lab){a.className='cs-ico cs-ico-'+kind;a.setAttribute('aria-label',lab);a.title=lab;a.innerHTML=ICO[kind];return a}
+function link(href,text,src,field,key){const u=safeUrl(href);if(!u)return null;const t=String(text||'');const a=el('a');a.href=u;a.target='_blank';a.rel='noopener';
+  if(/^▶/.test(t)){const lab=t.replace(/^▶\s*/,'');icoLink(a,'vid',/^Watch /.test(lab)?lab:'Watch video'+(lab&&lab!=='Video'?' · '+lab:''))}
+  else if(t==='Instagram')icoLink(a,'ig','Instagram');
+  else a.textContent=t;
+  if(src)mark(a,src,field,key);return a}
 function evLinks(url,fb,src,field,key){const L=el('div','cs-links');const a=link(url,'▶ Watch Video',src,field,key);
-  if(a)L.append(a);else{const b=fb&&link(fb.url,'▶ Watch Highest Score Performance');if(b)L.append(b);L.append(el('span','cs-sub cs-novid','No video from this event available'+(b&&fb.label?' (link: '+fb.label+')':'')+'.'))}
+  if(a)L.append(a);else{const b=fb&&link(fb.url,'▶ Watch Highest Score Performance');const note='No video from this event available'+(b&&fb.label?'; link is the season’s highest-scoring performance ('+fb.label+')':'')+'.';
+    if(b){b.classList.add('cs-ico-star');b.title=note;b.setAttribute('aria-label','Watch Highest Score Performance. '+note);L.append(b)}else L.append(el('span','cs-sub cs-novid','No video'))}
   return L}
 function compDone(ent,comp,tab){if(tab){const m=manualFor(tab).find(x=>x.comp===comp);if(m)return {video:safeUrl(m.video)}}
   const P=dash.data('results_2627');if(P.status!=='ok'||!COMPD[comp]||ent==null)return null;let b=null;for(const p of P.data)if(String(p.ent)===String(ent)&&(!tab||p.tab===tab)&&p.date===COMPD[comp]&&(b==null||(p.best_ps||0)>(b.best_ps||0)))b=p;return b?{video:safeUrl(b.video)}:null}
