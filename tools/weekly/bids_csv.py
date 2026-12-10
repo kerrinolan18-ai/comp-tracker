@@ -21,8 +21,10 @@ def n(s): return re.sub(r'[^a-z0-9]','',re.sub(r'\(.*?\)|\[.*?\]','',str(s or ''
 GENERIC={'the','all','star','stars','allstars','allstar','athletics','athletic','cheer','cheerleading','elite','and','of','co',
          'academy','company','tumble','tumbling','team','teams','club','gym','sports','spirit','dance','az','tx','ca','fl','ga','oh','pa','nj','ny'}
 def words(s): return [w for w in re.findall(r'[a-z0-9]+',re.sub(r'all[- ]?stars?','allstars',str(s or '').lower())) if w not in GENERIC and len(w)>=3]
+# Program names Kerri has confirmed are the same program (normalized spelling -> ours)
+PROG_ALIAS={'diamondallstars':'diamondsallstars'}  # Dec 9, 2026: Diamond All Stars Junior Black = Diamonds All Stars Junior black
 def pmatch(a,b):
-    na,nb=n(a),n(b)
+    na,nb=n(a),n(b); na=PROG_ALIAS.get(na,na); nb=PROG_ALIAS.get(nb,nb)
     if not na or not nb: return False
     if na==nb or (len(na)>5 and len(nb)>5 and (na in nb or nb in na)): return True
     wa,wb=words(a),words(b)
