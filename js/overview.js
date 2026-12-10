@@ -1,4 +1,4 @@
-dash.calc('standing',{title:'Division standing this season',description:'Every D1 team in each of our four divisions with a 2026-27 score, ranked by its average event score. Our teams use their non-Varsity scores until they have a Varsity score.',inputs:['teams','results_2627','manual'],
+dash.calc('standing',{title:'Division standing this season',description:'Every D1 team in each of our five divisions with a 2026-27 score, ranked by its average event score. Our teams use their non-Varsity scores until they have a Varsity score.',inputs:['teams','results_2627','manual'],
 fn:(teams,results,manual)=>{
   const latest={};for(const m of manual||[]){if(m.es==null)continue;const k=m.tab+'|'+m.comp;if(!latest[k]||(m.at||'')>(latest[k].at||''))latest[k]=m}
   const man=Object.values(latest);const out=[];
@@ -15,8 +15,8 @@ fn:(teams,results,manual)=>{
 }});
 
 (function(){
-const TABS=['Y2K','J3','JSlay','C3'];
-const ACC={Y2K:'#6f8fd8',J3:'#b8cc00',JSlay:'#0fb8d6',C3:'#1b9cc0'};
+const TABS=['Y2K','J3','JSlay','C3','Blush'];
+const ACC={Y2K:'#6f8fd8',J3:'#b8cc00',JSlay:'#0fb8d6',C3:'#1b9cc0',Blush:'#e8338b'};
 const enc=v=>String(v).replace(/%/g,'%25').replace(/&/g,'%26').replace(/=/g,'%3D');
 const ord=n=>{const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])};
 const f2=x=>Number(x).toFixed(2);

@@ -42,6 +42,7 @@ def tab_of(div):
     if re.match(r'L3 Junior(\s-\s(Small|Medium|Large|XSmall))?$',d): return 'J3'
     if re.match(r'L4 Junior - Flex(\s-\s(Small|Medium|Large))?$',d): return 'JSlay'
     if re.match(r'L3 Senior Coed(\s-\s(XSmall|Small|Medium|Large))?$',d): return 'C3'
+    if re.match(r'L1 Junior(\s-\s(XSmall|Small|Medium|Large))?$',d): return 'Blush'   # added Dec 9, 2026
     return None
 
 # team-event records for our divisions
@@ -118,7 +119,7 @@ for (tab,eid,p,t),recs in TE.items():
         continue
     added.append(row)
 # ---- size rule: Full Division holds only our size (or size unknown) ----
-OURSZ={'Y2K':'Small','J3':'Small','JSlay':'Medium','C3':'Small'}
+OURSZ={'Y2K':'Small','J3':'Small','JSlay':'Medium','C3':'Small','Blush':'Small'}
 def divsize(d):
     m=re.search(r'-\s(XSmall|Small|Medium|Large|XLarge)$',d.strip()); return m and ('Small' if m.group(1)=='XSmall' else m.group(1))
 SZ=collections.defaultdict(set)

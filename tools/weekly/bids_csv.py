@@ -43,7 +43,7 @@ def divok(csvdiv,div):
     if a[4]!=b[4] or a[0]!=b[0]: return False
     if a[1] and b[1] and a[1]!=b[1]: return False
     return a[2]==b[2] and (a[1]!='SENIOR' or a[3]==b[3])
-TABDIV={'Y2K':'L2 Youth - Flex','J3':'L3 Junior','JSlay':'L4 Junior - Flex','C3':'L3 Senior Coed'}
+TABDIV={'Y2K':'L2 Youth - Flex','J3':'L3 Junior','JSlay':'L4 Junior - Flex','C3':'L3 Senior Coed','Blush':'L1 Junior'}
 
 # ---- read CSV ----
 R=list(csv.DictReader(open(CSV,encoding='utf-8-sig')))

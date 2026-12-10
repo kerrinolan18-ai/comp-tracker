@@ -76,11 +76,11 @@ CURDIV={}
 for f in ['bidfield','teams']:
     for r in F[f]['rows']:
         e=str(r.get('ent') if r.get('ent') is not None else r['key'].split('|')[1])
-        d=r.get('division') or {'Y2K':'L2 Youth - Flex','J3':'L3 Junior','JSlay':'L4 Junior - Flex','C3':'L3 Senior Coed'}.get(r.get('tab'),'')
+        d=r.get('division') or {'Y2K':'L2 Youth - Flex','J3':'L3 Junior','JSlay':'L4 Junior - Flex','C3':'L3 Senior Coed','Blush':'L1 Junior'}.get(r.get('tab'),'')
         CURDIV.setdefault(e,d)
 def natkey(n): return (re.sub(r'^\d{4}\s+','',n['event']).lower()[:22], n.get('date',''))
 # ---- profiles ----
-TABDIV={'Y2K':'L2 Youth - Flex','J3':'L3 Junior','JSlay':'L4 Junior - Flex','C3':'L3 Senior Coed'}
+TABDIV={'Y2K':'L2 Youth - Flex','J3':'L3 Junior','JSlay':'L4 Junior - Flex','C3':'L3 Senior Coed','Blush':'L1 Junior'}
 RES=collections.defaultdict(list)
 for r in jl('results_2627.json')['rows']:
     if r.get('es') is not None and r['es']>=50: RES[str(r['ent'])].append(r)
@@ -140,7 +140,7 @@ F['profiles']['rows']=[p for p in newP if p]
 rep('SUMMARY profiles',len(F['profiles']['rows']),'created',created,'2026-27 refreshed',fixed27,'2025-26 added',fixed25,'nationals added',added_nats,'year-end added',added_ye)
 
 # ---- Full Division: last season's numbers for teams that had none ----
-OURDIV={'Y2K':r'^L2 Youth - Flex','J3':r'^L3 Junior(?! - Flex)','JSlay':r'^L4 Junior - Flex','C3':r'^L3 Senior Coed'}
+OURDIV={'Y2K':r'^L2 Youth - Flex','J3':r'^L3 Junior(?! - Flex)','JSlay':r'^L4 Junior - Flex','C3':r'^L3 Senior Coed','Blush':r'^L1 Junior(?! - Flex)'}
 def size_of(div):
     m=re.search(r'-\s(XSmall|Small|Medium|Large)\b',div); return m.group(1) if m else ''
 nteam=0

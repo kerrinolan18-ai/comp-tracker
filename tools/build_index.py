@@ -18,6 +18,9 @@ TEAMS = [
   ("C3", "c3", "Level 3 Senior Coed", "Small",
    [("CHAMPS","ASCS Champs Grand Nationals · Dec 19-20, 2026",0),("SUPER6","TSN Super Six · Jan 16-17, 2027",0),("SPIRIT","Spirit Sports · Jan 29-31, 2027",1),("ALOHA","Aloha PHX · Mar 5-7, 2027",1),("UCA","UCA Allstar Nationals · Mar 13-14, 2027",1),("GLOBAL","Global Spirit · Apr 10-11, 2027",1)],
    ["CHAMPS"], "The Summit · Apr 30-May 3, 2026"),
+  ("Blush", "blush", "Level 1 Junior", "Small",
+   [("CHAMPS","ASCS Champs Grand Nationals · Dec 19-20, 2026",0),("SUPER6","TSN Super Six · Jan 16-17, 2027",0),("SPIRIT","Spirit Sports · Jan 29-31, 2027",1),("ALOHA","Aloha PHX · Mar 5-7, 2027",1),("UCA","UCA Allstar Nationals · Mar 13-14, 2027",1),("GLOBAL","Global Spirit · Apr 10-11, 2027",1)],
+   ["SUPER6"], "The Summit · Apr 30-May 3, 2026"),
 ]
 LEG = {"CHAMPS": ("#7C3AED", "Champs (Dec 19-20, 2026)"), "SUPER6": ("#0D9488", "TSN Super Six (Jan 16-17, 2027)"), "NCA": ("#DC2626", "NCA (Mar 19-21, 2027)")}
 
@@ -48,7 +51,7 @@ def team(tab, cls, div, size, comps, legend, ye, first):
     return h
 
 overview = '''<section class="cs-team cs-ov" data-tab="ALL" id="all-teams" hidden>
-<header class="cs-hdr cs-hdr-all"><div class="cs-hdr-in"><div class="cs-hdr-team">Y2K · J3 · JSlay · C3</div><div class="cs-hdr-div">At a Glance</div><div class="cs-hdr-size">2026-27 season</div></div></header>
+<header class="cs-hdr cs-hdr-all"><div class="cs-hdr-in"><div class="cs-hdr-team">Y2K · J3 · JSlay · C3 · Blush</div><div class="cs-hdr-div">At a Glance</div><div class="cs-hdr-size">2026-27 season</div></div></header>
 <details class="cs-sumbox" id="glance-summary"><summary>At a Glance Summary</summary><div class="cs-take" data-draw="ovlede">—</div></details>
 <nav class="cs-ovseg" aria-label="Charts"><button type="button" data-g="avg" aria-pressed="true">Season average vs. the top of each division</button><button type="button" data-g="bids" aria-pressed="false">Chance of any Summit bid</button></nav>
 <div class="cs-ovgrp" data-g="avg"><div class="cs-ov-hrow"><div class="cs-h">Season average vs. the top of each division</div><details class="cs-info cs-ov-info"><summary aria-label="About this chart"></summary><p>Each division’s top five D1 teams by 2026-27 average event score, plus our team if it isn’t among them (colored). Our averages come from non-Varsity scores until we have a Varsity score; the other teams’ come from Varsity events, mostly one each so far. Tap a team name for its overview.</p></details></div>
@@ -83,7 +86,7 @@ head = f'''<!DOCTYPE html>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Comp Tracker">
 <meta property="og:title" content="Comp Tracker · 2026-27 Comp Season">
-<meta property="og:description" content="Scores, division rankings and Summit bid chances for Y2K, J3, JSlay and C3.">
+<meta property="og:description" content="Scores, division rankings and Summit bid chances for Y2K, J3, JSlay, C3 and Blush.">
 <meta property="og:url" content="{SITE}">
 <meta property="og:image" content="{SITE}og-image4.jpg">
 <meta property="og:image:width" content="1200">
@@ -91,7 +94,7 @@ head = f'''<!DOCTYPE html>
 <meta property="og:image:alt" content="Comp Tracker logo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Comp Tracker · 2026-27 Comp Season">
-<meta name="twitter:description" content="Scores, division rankings and Summit bid chances for Y2K, J3, JSlay and C3.">
+<meta name="twitter:description" content="Scores, division rankings and Summit bid chances for Y2K, J3, JSlay, C3 and Blush.">
 <meta name="twitter:image" content="{SITE}og-image4.jpg">
 <link rel="stylesheet" href="css/app.css?v={VER}">
 </head>
@@ -101,7 +104,7 @@ head = f'''<!DOCTYPE html>
 '''
 tail = f'''
 <div class="cs-modal" hidden role="dialog" aria-modal="true" aria-label="Team overview"><div class="cs-modal-box"><button class="cs-modal-x" type="button" aria-label="Close">×</button><input type="hidden" class="cs-pid" value=""><div data-draw="profile"></div></div></div>
-<nav class="cs-tabbar" aria-label="Teams"><button data-tab="ALL" aria-pressed="false" class="cs-tab-all">At a Glance</button><button data-tab="Y2K" aria-pressed="true">Y2K</button><button data-tab="J3" aria-pressed="false">J3</button><button data-tab="JSlay" aria-pressed="false">JSlay</button><button data-tab="C3" aria-pressed="false">C3</button></nav>
+<nav class="cs-tabbar" aria-label="Teams"><button data-tab="ALL" aria-pressed="false" class="cs-tab-all">At a Glance</button><button data-tab="Y2K" aria-pressed="true">Y2K</button><button data-tab="J3" aria-pressed="false">J3</button><button data-tab="JSlay" aria-pressed="false">JSlay</button><button data-tab="C3" aria-pressed="false">C3</button><button data-tab="Blush" aria-pressed="false">Blush</button></nav>
 </div>
 <script src="js/d3.min.js"></script>
 <script src="js/shim.js?v={VER}"></script>

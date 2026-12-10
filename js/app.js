@@ -8,8 +8,8 @@ function shortDate(d){return String(d||'').replace(/,? 20\d\d$/,'')}
 function vl(l){return String(l||'').split(' · ').map((x,i)=>i===0?shortName(x):shortDate(x)).join(' · ')}
 const COMPD={TSN:'Nov 21, 2026',CHAMPS:'Dec 19-20, 2026',SUPER6:'Jan 16-17, 2027',SPIRIT:'Jan 29-31, 2027',ALOHA:'Mar 5-7, 2027',USA:'Mar 13-14, 2027',UCA:'Mar 13-14, 2027',NCA:'Mar 19-21, 2027',GLOBAL:'Apr 10-11, 2027'};
 const COMPC={CHAMPS:'#7C3AED',SUPER6:'#0D9488',NCA:'#DC2626'};
-const DIVNAME={Y2K:'Level 2 Youth Flex Small',J3:'Level 3 Junior Small',JSlay:'Level 4 Junior Flex Medium',C3:'Level 3 Senior Coed Small'};
-const TABS=['Y2K','J3','JSlay','C3'];
+const DIVNAME={Y2K:'Level 2 Youth Flex Small',J3:'Level 3 Junior Small',JSlay:'Level 4 Junior Flex Medium',C3:'Level 3 Senior Coed Small',Blush:'Level 1 Junior Small'};
+const TABS=['Y2K','J3','JSlay','C3','Blush'];
 const enc=v=>String(v).replace(/%/g,'%25').replace(/&/g,'%26').replace(/=/g,'%3D');
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function mark(e,src,field,key){e.dataset.source=src;e.dataset.field=field;if(key!=null)e.dataset.where='key='+enc(key);return e}
@@ -406,6 +406,7 @@ function bidView(e,tab,comp,sec){
   const d=el('details','cs-info cs-ov-info');const sm=el('summary');sm.setAttribute('aria-label','How this works');
   const w=el('div','cs-ipop');d.append(sm,w);w.append(mark(el('p',null,info[0].scope),'bidinfo','scope',info[0].key),el('p',null,'Each box: the number of bids available; the bid line, the lowest score that would win that bid today if every team here scored its 2026-27 Varsity average (teams with no 2026-27 score left out); how far '+tab+'’s average is above (+) or below (−) that line'+((BL[0]&&/non-Varsity/.test(BL[0].our_src||''))?' (from TSN, a non-Varsity event, until '+tab+' has a Varsity score)':'')+'; and how often '+tab+' won that bid in 10,000 simulated competitions built from 2026-27 scores only'+(P[0]&&P[0].confidence?' ('+P[0].confidence.toLowerCase()+' confidence)':'')+'.'),
     el('p',null,'Teams are listed by weighted season average: the average event score pulled toward this field’s average by the equivalent of '+WK+' events, so one high score does not outrank a steadier record. Grey numbers are last season’s, for teams with no 2026-27 score yet. A team that already holds a bid can only compete for a better one. Amber cards may decline bids; they stay in the list and are left out of the chances.'));
+  if(tab==='Blush')w.append(el('p',null,'Blush is in Level 1, which uses a 46-point raw score. Varsity converts every level to the same 100-point performance score, so the scores here compare directly. Bids at Champs rotate by level, so Blush competes with the other L1 teams for the L1 spot.'));
   hrow.append(d);e.append(hrow);
   const sortF=(a,b)=>((b.__w.cur)-(a.__w.cur))||((b.__w.v!=null)-(a.__w.v!=null))||((b.__w.v||0)-(a.__w.v||0));
   const ES=elig.sort(sortF);ES.forEach((f,k)=>e.append(bidCard(f,tab,false,k+1)));
@@ -468,7 +469,7 @@ function lastCompView(e,tab,comp,mode,sec){
   if(!LASTN[comp]){e.append(el('div','cs-soon','This is a non-Varsity competition, so last season’s results aren’t on Varsity TV.'));return}
   if(mode==='division'){
     infoRow(e,el('p',null,'How '+DIVNAME[tab].replace(/ (Small|Medium)$/,'')+' finished at this competition last season, ranked by event score across the whole division as the event ran it (break placements shown). If the event did not split the division by size, every team in it is ranked together whatever its size; if it did, only our size’s division is ranked and the other divisions are listed below it. Teams are listed under the names they used then; tap a name for the team’s full history.'));
-    const BASED={Y2K:'L2 Youth - Flex',J3:'L3 Junior',JSlay:'L4 Junior - Flex',C3:'L3 Senior Coed'}[tab];const OURSZ={Y2K:'Small',J3:'Small',JSlay:'Medium',C3:'Small'}[tab];
+    const BASED={Y2K:'L2 Youth - Flex',J3:'L3 Junior',JSlay:'L4 Junior - Flex',C3:'L3 Senior Coed',Blush:'L1 Junior'}[tab];const OURSZ={Y2K:'Small',J3:'Small',JSlay:'Medium',C3:'Small',Blush:'Small'}[tab];
     const nob=d=>String(d||'').trim().replace(/\s*-\s*[A-D]$/,'');const dsize=d=>(nob(d).match(/(Small|Medium|Large|XSmall)$/)||[])[1]||null;const dbase=d=>nob(d).replace(/\s*-\s*(Small|Medium|Large|XSmall)$/,'');
     // the division as the event ran it: if the event did not split it by size, every team in it is ranked together
     const isMain=r=>!!r.ours||(dbase(r.division)===BASED&&(!dsize(r.division)||dsize(r.division)===OURSZ));
@@ -639,13 +640,13 @@ dash.draw('last',e=>{
 function ord1(s){s=String(s);if(/^\d+(st|nd|rd|th)\b/.test(s)||/^[A-Z]/.test(s))return s;const m=s.match(/^(\d+)(.*)$/);return m?ord(+m[1])+m[2]:s}
 function readForm(f){const g=n=>{const v=f.elements[n].value;return v===''?null:Number(v)};
   const raw1=g('raw1'),ded1=g('ded1')||0,raw2=g('raw2'),ded2=g('ded2')||0,w1=g('w1');
-  if(raw1==null)return null;const ps1=raw1*2-ded1;const ps2=raw2==null?null:raw2*2-ded2;
+  if(raw1==null)return null;const L1=f.dataset.tab==='Blush';const pf=x=>L1?x/46*100:x*2;const ps1=pf(raw1)-ded1;const ps2=raw2==null?null:pf(raw2)-ded2;
   const w=w1==null?25:w1;const es=ps2==null?ps1:(w/100)*ps1+(1-w/100)*ps2;
   const vv=((f.elements.video||{}).value||'').trim();
   return {video:/^https?:\/\//.test(vv)?vv:null,comp:f.elements.comp.value,raw1,ded1,raw2,ded2:raw2==null?null:ded2,w1:raw2==null?null:w,ps1,ps2,es,place:g('place')};}
 dash.draw('preview',e=>{
   const f=e.closest('form');const r=f&&readForm(f);
-  e.textContent=r?('Performance score '+r.ps1.toFixed(4)+(r.ps2!=null?' / '+r.ps2.toFixed(4):'')+' → event score '+r.es.toFixed(4)+' (raw × 2 minus deductions; 2-day events weighted by the Day 1 %)'):'Enter the raw score to see the performance and event score.';
+  e.textContent=r?('Performance score '+r.ps1.toFixed(4)+(r.ps2!=null?' / '+r.ps2.toFixed(4):'')+' → event score '+r.es.toFixed(4)+(f.dataset.tab==='Blush'?' (L1: raw ÷ 46 × 100 minus deductions; 2-day events weighted by the Day ':' (raw × 2 minus deductions; 2-day events weighted by the Day ')+'1 %)'):'Enter the raw score to see the performance and event score.';
 });
 document.querySelectorAll('form.cs-form').forEach(f=>{
   f.addEventListener('input',()=>dash.draw('preview'));

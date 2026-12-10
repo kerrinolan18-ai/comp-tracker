@@ -15,7 +15,7 @@ ROUNDPRI={'Finals':5,'Day 2':4,'Semi-Finals':3,'Day 1':2,'Prelims':1,'Wild Card'
 NSIM=10000
 DATES={'CHAMPS':'Dec 19-20, 2026','NCA':'Mar 19-21, 2027'}
 NAMES={'CHAMPS':'ASCS Champs Grand Nationals','NCA':'NCA All-Star Nationals'}
-OUR={'Y2K':('L2 Youth Flex','L2'),'J3':('L3 Junior','L3'),'JSlay':('L4 Junior Flex','L4'),'C3':('L3 Senior Coed','L3')}
+OUR={'Y2K':('L2 Youth Flex','L2'),'J3':('L3 Junior','L3'),'JSlay':('L4 Junior Flex','L4'),'C3':('L3 Senior Coed','L3'),'Blush':('L1 Junior','L1')}
 
 def nz(s): return re.sub(r'[^a-z0-9]','',str(s or '').lower())
 def ndiv(d):
