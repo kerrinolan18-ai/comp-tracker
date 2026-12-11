@@ -12,6 +12,9 @@ Day 2 model (2025-26 Varsity two-day events, L2-L4, 2,279 team pairs; 47 of 50 e
 """
 import json, re, sys, ast, collections, datetime
 import numpy as np
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import race_lib as RL
 
 CFG, RAW, DATA, OUT = sys.argv[1:5]
 NSIM = 10000
@@ -205,7 +208,43 @@ def bid_live(e, us_k):
                       bid=b, score=round(byid[i][1], 2), how=('final' if 'final' in byid[i][0]['st'] else ('day1' if 'd1' in byid[i][0]['st'] else 'avg')))
                  for i, b in g.items()]
     projected.sort(key=lambda r: (-RANK.get(r['bid'], 0), -r['score']))
-    return dict(pool=pool, probs=probs, field=len(field), unposted=unposted, rows=rows, projected=projected)
+    race = race_live(e, field, S, alloc, ui, pool)
+    return dict(pool=pool, probs=probs, field=len(field), unposted=unposted, rows=rows, projected=projected, race=race)
+
+def race_live(e, field, S, alloc, ui, pool):
+    """The Bid race page's data on a comp weekend, from the same simulation as the probabilities above.
+    show = final event score, else the Day 1 performance score, else season average. d1 = the posted Day 1 breakdown."""
+    bfent = {(nz(r['program']), ncore(r['team'])): r for r in BF if r['tab'] == e['tab'] and r['comp'] == e['comp']}
+    rf = []
+    for f in field:
+        st = f['st']; b = bfent.get((nz(f['program']), ncore(f['team'])), {})
+        if 'final' in st: show, how = st['final'], 'final'
+        elif 'd1' in st: show, how = st['d1']['ps'], 'day1'   # Kerri, Dec 11: once Day 1 posts, the race shows Day 1 scores
+        elif st.get('proj') is not None: show, how = st['proj'], 'avg'
+        else: show, how = None, 'none'
+        d1 = None
+        if 'd1' in st:
+            x = st['d1']; div46 = f['lv'] == 'L1'
+            raw = (x['ps'] + x['ded']) * (0.46 if div46 else 0.5)
+            d1 = dict(ps=round(x['ps'], 2), ded=round(x['ded'], 2), raw=round(raw, 2), rank=x.get('rank'), video=x.get('video', ''))
+        rf.append(dict(id=f['id'], ent=b.get('ent'), program=f['program'], team=f['team'], division=f['division'], lv=f['lv'], h=f['h'],
+                       passing=bool(b.get('passing')), ours_tab=(e['tab'] if f['ours'] else None), show=show, how=how, n=0,
+                       video=(d1 or {}).get('video') or st.get('video', ''), d1=d1))
+    per, lvp, lv2, _ = RL.counts(rf, S, alloc)
+    teams = RL.team_rows(rf, per, S.shape[1])
+    kind = 'youth_gn' if pool == 'youth' else ('summit_gn' if e['comp'] != 'NCA' else 'nat')
+    levels, lap1, lap2 = RL.laps(rf, lvp, lv2, S.shape[1]) if kind == 'summit_gn' else ([], [], [])
+    us = rf[ui]; st = field[ui]['st']
+    lad = []
+    if 'd1' in st and 'final' not in st:   # Day 2 ladder: our event score = 25% Day 1 + 75% this Day 2 score
+        d1ps = st['d1']['ps']
+        lad = RL.ladder(rf, S[:, :4000], alloc, ui, (99, 98, 97, 96, 95), to_event=lambda x: W1 * d1ps + (1 - W1) * x)
+        for r in lad: r['day2'] = True
+    me = next(t for t in teams if t['id'] == us['id'])
+    return dict(kind=kind, our_id=us['id'], our_lv=us['lv'], our_show=None if us['show'] is None else round(us['show'], 2), our_how=us['how'],
+                our_holds=RL.HOLDNAME.get(us['h'], ''), ours=dict(any=me['any'], fp=me['fp'], pp=me['pp'], al=me['al']),
+                ladder=lad, teams=teams, levels=levels, lap1=lap1, lap2=lap2, passing=[], addback={}, n_field=len(rf),
+                n_scored=sum(1 for f in rf if f['show'] is not None))
 
 OUTROWS = []
 now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')

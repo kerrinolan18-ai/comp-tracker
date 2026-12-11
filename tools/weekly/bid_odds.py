@@ -105,7 +105,7 @@ def alloc_summit_gn(teams, fp=3, al=8):
             if label=='At-Large':
                 for t in elig:
                     if t is not best and t['lv']==best['lv'] and t['s']==best['s'] and t['id'] not in got: got[t['id']]=label
-    give(fp,4,'Full Paid'); give(al,2,'At-Large')
+    give(fp,4,'Full Paid'); give(al,1,'At-Large')  # Wild Card / At-Large / Partial-Paid holders can only upgrade to a paid bid
     return got
 def alloc_youth_gn(teams, pp=1, al=3):
     got={}
@@ -116,7 +116,7 @@ def alloc_youth_gn(teams, pp=1, al=3):
         if t['h']<3: got[t['id']]='Partial-Paid'; n-=1
     n=al; last=None
     for t in order:
-        if t['id'] in got or t['h']>=2: continue
+        if t['id'] in got or t['h']>=1: continue
         if n==0 and (last is None or t['s']!=last): break
         got[t['id']]='At-Large'; n=max(0,n-1); last=t['s']
     return got
@@ -125,7 +125,7 @@ def alloc_nationals_div(teams):
     got={}
     order=sorted(teams,key=lambda t:-t['s'])
     for pos,t in enumerate(order[:3]):
-        if t['h']<2: got[t['id']]='At-Large'; break
+        if t['h']<1: got[t['id']]='At-Large'; break
     return got
 EVTYPE={('CHAMPS','summit'):alloc_summit_gn,('CHAMPS','youth'):alloc_youth_gn,('NCA','summit'):alloc_nationals_div,('NCA','youth'):alloc_nationals_div}
 AVAIL={('CHAMPS','summit'):[('Full Paid',3),('At-Large',8)],('CHAMPS','youth'):[('Partial-Paid',1),('At-Large',3)],

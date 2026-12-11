@@ -36,3 +36,6 @@ beats the team in that place in 50% ("even chance") and 80% ("likely") of 10,000
 ## Test weekend (Dec 12-13, 2026)
 `pick_test.py` picks, for each of our divisions, the two-day event with the most teams in a division like ours and uses its 2nd place team after Day 1
 as a stand-in (locked in `test/config.json` once picked). Test page: https://kerrinolan18-ai.github.io/comp-tracker/test/ (not linked, noindex).
+
+## Bid race on comp weekend (Dec 11, 2026)
+live.py also writes `bids.race` for each entry (same shape as data/race.json, from the same simulation): once Day 1 posts, the Bid race shows Day 1 scores on the LAP medals, heats and lists, the dashboard's video and score-sheet icons on each row, and a Day 2 score ladder. After the Monday reveal (and live.json reset), race.json's `awarded` list shows the bids actually awarded.

@@ -9,6 +9,8 @@ Needs the Claude desktop app's built-in browser (the cloud browser and web reade
 3. `update.py` (set D to a copy of the last published data, never to its own output): adds new team-events in our four divisions to results_2627,
    new teams to teams, updates competitions averages and the this-season status tags in last_season.
 4. `bid_odds.py` with bidfield.json, manual.json and all_2627.txt in its folder: bid lines, odds, and bid-field averages (out_scores -> bidfield).
+   Then `race.py` (same folder): one shared simulation per event for the Bid race page -> out_race.json (copy to data/race.json). It also rewrites out_bids.json so At a Glance and the Bid race show the same Grand Nationals chances. Put Varsity's bid CSV in the folder as varsity_bids.csv so an event's race switches to the bids actually awarded after its reveal.
+   Bid rule (Kerri, Dec 11, 2026): a Wild Card, At-Large or Partial-Paid holder can only upgrade to a paid bid; it can't take another At-Large.
 5. Copy the JSON into data/, update the as-of text and ?v= version in index.html, test at 390px, push. Dashboard: upload the same files, point each dataset's source.url at the new blob, update `updated.at`, and edit the as-of text in files/index.html and files/app.js.
 
 ## D2 check (Kerri, Dec 7, 2026)

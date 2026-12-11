@@ -296,12 +296,12 @@ function lastCard(r){
 }
 // competitions
 function seasonSel(sec){const r=sec.querySelector('.cs-season-rb input:checked');return r?r.value:'2627'}
-dash.draw('comp',e=>{
+function drawComp(e){
   const tab=e.dataset.tab;if(!status(e,['competitions','bids','bidfield','bidinfo','lastcomp','lastbids']))return;
   const sec=e.closest('.cs-team');const comp=compOf(sec);
   const mode=(sec.querySelector('.cs-mode button[aria-pressed="true"]')||{dataset:{mode:'division'}}).dataset.mode;
   const yr=seasonSel(sec);
-  {const bt=sec.querySelector('.cs-btype');if(bt)bt.hidden=mode!=='bid'||comp==='SUPER6'}
+  {const bt=sec.querySelector('.cs-btype');const LVr=liveFor(tab,comp);if(bt)bt.hidden=mode!=='bid'||comp==='SUPER6'||!!raceFor(tab,comp)||!!(LVr&&LVr.bids&&LVr.bids.race)}
   e.replaceChildren();
   if(yr==='2526'){lastCompView(e,tab,comp,mode,sec);return}
   {const LV=liveFor(tab,comp);if(LV&&liveView(e,tab,mode,sec,LV))return}
@@ -316,8 +316,10 @@ dash.draw('comp',e=>{
       let k=0,shown=false;
       for(const x of G){if(x.a==null&&!shown){shown=true;e.append(el('div','cs-sub cs-subh','No 2026-27 score yet · 2025-26 average shown'))}
         e.append(compCard(x,x.a!=null?++k:null,!h));if(x.r.ours&&x.a!=null)pinUs(e,tab,ord(k)+' of '+G.filter(y=>y.a!=null).length,f2(x.a),'2026-27 avg')}}
-  }else bidView(e,tab,comp,sec);
-});
+  }else{const R=raceFor(tab,comp);const A=R?(R.awarded||[]).filter(a=>tab==='Y2K'?/youth/i.test(a.tier):!/youth/i.test(a.tier)):[];
+    if(R&&A.length)raceAwarded(e,tab,comp,Object.assign({},R,{awarded:A}));else if(R)raceView(e,tab,comp,R,null);else bidView(e,tab,comp,sec)}
+}
+dash.draw('comp',drawComp);
 function compEvent(ent,comp,tab){const P=dash.data('results_2627');if(P.status!=='ok'||!COMPD[comp]||ent==null)return null;
   let b=null;for(const p of P.data)if(String(p.ent)===String(ent)&&(!tab||p.tab===tab)&&p.date===COMPD[comp]&&safeUrl(p.video)&&(b==null||(p.best_ps||0)>(b.best_ps||0)))b=p;return b}
 function evScores(ent){const P=dash.data('results_2627');if(P.status!=='ok'||ent==null)return [];
@@ -734,7 +736,278 @@ function liveBids(e,tab,r,sec){const B=r.bids;if(!B){e.append(el('div','cs-soon'
   if(k>=0)pinUs(e,tab,ord(k+1)+' of '+R.length,f2(R[k].score),R[k].how==='final'?'final':'projected')
 }
 function liveView(e,tab,mode,sec,r){liveBanner(e,r);if(r.status==='predicted')return false;
-  if(mode==='division')liveDivision(e,tab,r);else liveBids(e,tab,r,sec);return true}
+  if(mode==='division')liveDivision(e,tab,r);else if(r.bids&&r.bids.race)raceView(e,tab,r.comp,r.bids.race,r);else liveBids(e,tab,r,sec);return true}
+// ---- Bid race (Kerri's redesign, Dec 11, 2026). Data: data/race.json (tools/weekly/race.py); on comp weekends live.json bids.race (tools/weekly/live.py) ----
+const RS={};const rst=(tab,comp)=>RS[tab+'|'+comp]||(RS[tab+'|'+comp]={lap:0,sel:null,cm:'any',add:{},open:false,info:false,lp:false,rb:false,ps:false,sheet:null,grp:false,dd:false});
+function raceFor(tab,comp){const d=dash.data('race');if(!d||d.status!=='ok'||!Array.isArray(d.data))return null;return d.data.find(r=>r.tab===tab&&r.comp===comp)||null}
+function rpc(p){if(p==null)return '—';if(p>0.99&&p<0.995)return '>99%';if(p>=0.995)return '>99%';if(p>0&&p<0.005)return '<1%';return Math.round(p*100)+'%'}
+function rwords(p){const w=words0(p);return w.charAt(0).toUpperCase()+w.slice(1)}
+function rhtml(cls,html){const e=el('span',cls);e.innerHTML=html;return e}
+const RMEGA=f=>'<svg width="30" height="26" viewBox="0 0 30 26" aria-hidden="true"><path d="M3 10h5l14-7v20L8 16H3z" fill="'+f+'" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 16l2 7h4l-2-6" fill="'+f+'" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><path d="M25 8.5c1.6 1.2 1.6 6.8 0 8" fill="none" stroke="'+f+'" stroke-width="2" stroke-linecap="round"/></svg>';
+const RCHEV='<svg width="16" height="10" viewBox="0 0 16 10" aria-hidden="true"><path d="M1 1l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+const RARR='<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M7 1L3 5l4 4" fill="none" stroke="#fff" stroke-width="2"/></svg>';
+function rtrack(){const t=el('span','cs-rc-track');t.append(el('span','cs-rc-lane'),el('span','cs-rc-flag'));return t}
+function rmedal(score,cls){const m=el('span','cs-rc-medal'+(cls?' '+cls:''));m.append(rhtml('cs-rc-rib','<i></i><i></i>'),el('span','cs-rc-coin',score));return m}
+function rpiece(node,p,lo,hi){node.style.left=Math.max(lo,Math.min(hi,p*100)).toFixed(1)+'%';return node}
+function rdrop(st,key,title,n,body,redo){const s=el('section','cs-rc-drop');const b=el('button','cs-rc-droph');b.type='button';b.setAttribute('aria-expanded',st[key]?'true':'false');
+  b.append(el('span','cs-rc-dropt',title+' ('+n+')'),rhtml('cs-rc-chev'+(st[key]?' cs-rc-up':''),RCHEV));b.onclick=()=>{st[key]=!st[key];redo()};s.append(b);
+  if(st[key]){const w=el('div','cs-rc-dropb');w.append(...body);s.append(w)}return s}
+function rempty(t){return el('div','cs-rc-empty',t)}
+function rinfo(st,txt,redo){const b=el('button','cs-rc-ibtn','i');b.type='button';b.setAttribute('aria-label','How this works');b.setAttribute('aria-expanded',st.info?'true':'false');b.onclick=()=>{st.info=!st.info;redo()};return b}
+function rchanceDD(st,opts,redo){const w=el('div','cs-rc-dd');w.append(el('span','cs-rc-ddl','Chance of'));
+  const b=el('button','cs-rc-ddb');b.type='button';b.setAttribute('aria-expanded',st.dd?'true':'false');b.append(el('span',null,(opts.find(o=>o[0]===st.cm)||opts[0])[1]),rhtml('cs-rc-chev',RCHEV));b.onclick=()=>{st.dd=!st.dd;redo()};w.append(b);
+  if(st.dd){const l=el('div','cs-rc-ddlist');for(const [k,t] of opts){const o=el('button',k===st.cm?'cs-on':null,t);o.type='button';o.onclick=()=>{st.cm=k;st.dd=false;redo()};l.append(o)}w.append(l)}return w}
+function rpick(t,cm){return cm==='fp'?t.fp:cm==='pp'?t.pp:cm==='al'?t.al:t.any}
+function rholds(t){if(!t.holds||t.holds==='Full Paid')return null;const w=el('span','cs-rc-hold');w.append(el('span','cs-rc-holdp','Holds '+t.holds),el('span','cs-rc-holdn','Full Paid only'));return w}
+function rhow(t,live){if(t.show==null)return 'no score yet';if(t.how==='final')return f2(t.show)+' final';if(t.how==='day1')return 'Day 1 '+f2(t.show);if(t.how==='tsn')return f2(t.show)+' TSN';return f2(t.show)+' avg'}
+// Day 1: the dashboard's own video and score-sheet icons, then the sheet (raw, deductions, performance)
+function rd1icons(t,st,redo){const w=el('span','cs-rc-icons');
+  const u=safeUrl(t.d1&&t.d1.video);if(u){const a=el('a','cs-ico');a.href=u;a.target='_blank';a.rel='noopener';a.innerHTML=ICO.vid;a.title='Watch Video · Day 1';a.setAttribute('aria-label','Watch '+t.team+'’s Day 1 video');w.append(a)}
+  const b=el('button','cs-ico cs-ico-sheet');b.type='button';b.innerHTML=ICO.sheet;b.title='Day 1 score sheet';b.setAttribute('aria-label','Show '+t.team+'’s Day 1 score sheet');b.setAttribute('aria-expanded',st.sheet===t.id?'true':'false');
+  b.onclick=ev=>{ev.stopPropagation();st.sheet=st.sheet===t.id?null:t.id;redo()};w.append(b);return w}
+function rsheet(t){const s=el('div','cs-rc-sheet');s.append(rhtml(null,'Raw <b>'+f2(t.d1.raw)+'</b>'),rhtml(null,'Deductions <b>'+f2(t.d1.ded)+'</b>'),rhtml(null,'Performance <b>'+f2(t.d1.ps)+'</b>'));return s}
+
+function raceView(e,tab,comp,R,live){
+  const st=rst(tab,comp);const redo=()=>drawComp(e);
+  const kind=R.kind;const day1=R.our_how==='day1'||(R.teams||[]).some(t=>t.how==='day1');const fin=live&&live.status==='final';
+  // likely-to-pass teams added back: swap in that run's chances
+  const addIds=Object.keys(st.add).filter(k=>st.add[k]).sort();const ab=addIds.length&&R.addback?R.addback[addIds.join('+')]:null;
+  const P=R.passing||[];
+  let T=(R.teams||[]).map(t=>Object.assign({},t));
+  if(ab){const m={};for(const x of ab.teams)m[x.id]=x;T=T.map(t=>m[t.id]?Object.assign(t,m[t.id]):t);
+    for(const p of P)if(st.add[p.id]){const x=m[p.id]||{};T.push(Object.assign({},p,{h:0,holds:'',passing:true,fp:x.fp||0,pp:x.pp||0,al:x.al||0,any:x.any||0}))}}
+  const levels=(R.levels||[]).map(L=>{const o=Object.assign({},L);if(ab&&ab.levels){const x=ab.levels.find(y=>y.lv===L.lv);if(x)Object.assign(o,x)}return o});
+  const us=T.find(t=>t.id===R.our_id)||T.find(t=>t.ours_tab===tab);const ours=ab&&us?{any:us.any,fp:us.fp,pp:us.pp,al:us.al}:R.ours;
+  const names={};T.forEach(t=>{names[t.team]=(names[t.team]||0)+1});
+  const isUs=t=>t.id===R.our_id||t.ours_tab===tab;
+
+  // 1. header
+  const H=el('section','cs-rc-head');const hr=el('div','cs-rc-hrow');
+  const nF=T.filter(t=>!t.passing||st.add[t.id]).length;
+  const title=kind==='summit_gn'?'11 bids, 2 laps':kind==='youth_gn'?'4 bids, '+nF+' teams':'Division bid, '+nF+' teams';
+  hr.append(el('h3','cs-rc-h2',title),rinfo(st,'',redo));H.append(hr);
+  const body=el('div','cs-rc-body');const howRow=day1?'repeats its Day 1 score':'scores its average';
+  if(kind==='summit_gn')body.innerHTML='<b>3 Paid</b> and <b>8 At-Large</b> go round-robin to the highest-scoring team in each of the '+(levels.length||6)+' levels. Rows show the projected finish if every team '+howRow+'.';
+  else if(kind==='youth_gn')body.innerHTML='<b>1 Partial-Paid</b> and <b>3 At-Large</b> go in order of highest scores across all bid-eligible D1 Youth teams, regardless of level. Rows show the projected finish if every team '+howRow+'.';
+  else body.innerHTML='The division winner gets an <b>At-Large</b> bid (2nd, then 3rd, if the winner already holds one). Full Paid goes to the top-scoring national champions across '+(tab==='Y2K'?'every Youth division':'the level')+'. Rows show the projected finish if every team '+howRow+'.';
+  H.append(body);
+  if(st.info){const ip=el('div','cs-rc-ipanel');
+    if(kind==='summit_gn')ip.innerHTML='The closer a piece is to the flag, the more likely it gets there. On the LAP rows the medal and percentage are the <b>level’s</b>: LAP 1 is the chance any team in that level gets a Paid bid, LAP 2 the chance the level gets a 2nd bid. The name is the level’s projected leader (LAP 1) or projected 2nd team without a bid (LAP 2). In a level’s heat, the percentage is each team’s own chance.';
+    else ip.innerHTML='The closer a piece is to the flag, the more likely it gets there. The medal is the team’s '+(day1?'Day 1 score':'season average')+' (? = no score yet) and the percentage is its own chance.';
+    ip.append(el('p',null,(day1?'After Day 1, each team’s Day 1 score is locked in and only Day 2 is simulated (event score = 25% Day 1, 75% Day 2). Teams not posted yet use their season average.':'Chances come from '+(R.nsim||10000).toLocaleString()+' simulated competitions using 2026-27 scores only; teams with no score yet are drawn from this season’s spread in their level. Non-Varsity (TSN) averages count with extra uncertainty.')+' A team holding a Wild Card, At-Large or Partial-Paid bid can only move up to a paid bid. Teams likely to pass are left out unless added back.'+(R.confidence?' Confidence: '+R.confidence+' ('+R.n_scored+' of '+R.n_field+' teams have a 2026-27 score).':'')));
+    H.append(ip)}
+  e.append(H);
+
+  // 2. callout
+  const c=el('section','cs-rc-call');const big=el('div','cs-rc-bigrow');
+  const paidK=kind==='youth_gn'?'pp':'fp';const paidL=kind==='youth_gn'?'Partial-Paid':'Full Paid';
+  const held=R.our_holds;
+  if(held==='Full Paid'){c.classList.add('cs-rc-grey');big.append(el('span','cs-rc-bigw','Holds Full Paid. Nothing more to win here.'));c.append(big)}
+  else if(!ours||R.our_show==null){big.append(el('span','cs-rc-bigw',tab+' has no score this season yet.'));c.append(big)}
+  else{
+    const up=!!held;const p=up?ours.fp:ours.any;
+    const ws=el('span','cs-rc-bigt');ws.append(el('span','cs-rc-bigw',rwords(p)),el('span','cs-rc-bigs',up?'Chance of upgrading to Full Paid':'Chance of any bid'));
+    big.append(el('span','cs-rc-big',rpc(p)),ws);c.append(big);
+    const noFP=kind==='nat'&&tab!=='Y2K'&&!ours.fp;
+    if(!up){const bar=el('div','cs-rc-bar');const a=el('i','cs-rc-b1');a.style.width=((ours[paidK]||0)*100).toFixed(1)+'%';const b=el('i','cs-rc-b2');b.style.width=((ours.al||0)*100).toFixed(1)+'%';bar.append(a,b);c.append(bar);
+      const lg=el('div','cs-rc-leg');if(!noFP)lg.append(rhtml(null,'<i class="cs-rc-sw1"></i>'+paidL+' <b>'+rpc(ours[paidK]||0)+'</b>'));lg.append(rhtml(null,'<i class="cs-rc-sw2"></i>At-Large <b>'+rpc(ours.al||0)+'</b>'));c.append(lg);
+      if(noFP)c.append(el('div','cs-rc-dim','Full Paid is counted inside At-Large until the other divisions at '+COMPN[comp]+' are loaded (a division winner gets at least At-Large).'))}
+    else c.append(el('div','cs-rc-sub',tab+' holds '+(/^[AEIOU]/.test(held)?'an ':'a ')+held+' bid, so only Full Paid would change it.'));
+    let sub=day1?(R.our_how==='day1'?'After Day 1: '+tab+' '+f2(R.our_show)+'.':'Final: '+tab+' '+f2(R.our_show)+'.'):'At '+tab+'’s '+f2(R.our_show)+' average'+(R.our_how==='tsn'?' (TSN).':'.');
+    c.append(el('div','cs-rc-sub',sub));
+    if(addIds.length){const nm=P.filter(x=>st.add[x.id]).map(x=>x.team);c.append(el('div','cs-rc-addnote','Includes '+nm.join(', ')+', likely to pass.'))}
+    if(R.confidence==='Low'&&!day1)c.append(el('div','cs-rc-sub cs-rc-dim','Low confidence: '+R.n_scored+' of '+R.n_field+' teams have a 2026-27 score.'))}
+  e.append(c);
+
+  // 3. path drop-down with the score ladder
+  if(held!=='Full Paid'&&R.our_show!=null){const ps=el('section','cs-rc-path');const b=el('button','cs-rc-droph');b.type='button';b.setAttribute('aria-expanded',st.open?'true':'false');
+    b.append(el('span','cs-rc-dropt',tab+'’s path to a bid'),rhtml('cs-rc-chev'+(st.open?' cs-rc-up':''),RCHEV));b.onclick=()=>{st.open=!st.open;redo()};ps.append(b);
+    if(st.open){const w=el('div','cs-rc-dropb');const tx=el('div','cs-rc-ptxt');tx.innerHTML=day1?rpathDay1(tab,R,T):(R.path||'');w.append(tx);
+      const lad=R.ladder||[];
+      if(lad.length&&!held){const d2=lad[0].day2;w.append(el('div','cs-rc-lt',d2?'What Day 2 score gets '+tab+' a bid?':'What score gets '+tab+' a bid?'),el('div','cs-rc-ls',d2?tab+'’s chance if its Day 2 score is exactly this, with its Day 1 score locked in.':tab+'’s chance if its '+COMPN[comp]+' event score is exactly this.'));
+        const lg=el('div','cs-rc-leg');lg.append(rhtml(null,'<i class="cs-rc-sw1"></i>'+paidL),rhtml(null,'<i class="cs-rc-sw2"></i>At-Large'));w.append(lg);
+        for(const r of lad){const row=el('div','cs-rc-lad');const bar=el('div','cs-rc-bar');const a=el('i','cs-rc-b1');a.style.width=(r.paid*100).toFixed(1)+'%';const bb=el('i','cs-rc-b2');bb.style.width=(Math.max(0,r.any-r.paid)*100).toFixed(1)+'%';bar.append(a,bb);
+          row.append(el('span','cs-rc-ls1',String(r.score)),bar,el('span','cs-rc-lp',rpc(r.any)));w.append(row)}}
+      ps.append(w)}
+    e.append(ps)}
+
+  if(kind==='summit_gn')raceSummit(e,tab,comp,R,T,levels,st,redo,isUs,day1,P);
+  else raceList(e,tab,comp,R,T,st,redo,isUs,day1,P,names,kind);
+}
+function rpathDay1(tab,R,T){const lv=R.our_lv;const L=T.filter(t=>(R.kind!=='summit_gn'||t.lv===lv)&&t.how==='day1'&&t.h<4).sort((a,b)=>b.show-a.show);
+  const i=L.findIndex(t=>t.id===R.our_id||t.ours_tab===tab);if(i<0)return '';const me=L[i],a=L[i-1],b=L[i+1];const grp=R.kind==='summit_gn'?'Level '+lv.slice(1):'the race';
+  let s=tab+' is '+ord(i+1)+' in '+grp+' after Day 1: <b>'+f2(me.show)+'</b>';
+  if(a)s+=', '+f2(a.show-me.show)+' behind <b>'+esc(a.team)+' ('+f2(a.show)+')</b>';if(b)s+=(a?' and ':', ')+f2(me.show-b.show)+' ahead of <b>'+esc(b.team)+' ('+f2(b.show)+')</b>';
+  return s+'. Day 2 counts for 75% of the event score.'}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+function raceSummit(e,tab,comp,R,T,levels,st,redo,isUs,day1,P){
+  if(!st.sel||!levels.some(L=>L.lv===st.sel))st.sel=R.our_lv;
+  const n=levels.length;const nAL1=Math.max(0,n-3);const nAL2=8-nAL1;
+  const byLv={};levels.forEach(L=>byLv[L.lv]=L);
+  const ord1=(R.lap1||[]).filter(l=>byLv[l]),ord2=(R.lap2||[]).filter(l=>byLv[l]);
+  const slot1=i=>i<3?'Paid '+(i+1):'At-Large '+(i-2);const slot2=i=>i<nAL2?'At-Large '+(nAL1+i+1):'Out';
+  const wrap=el('section','cs-rc-laps');const tabs=el('div','cs-rc-laptabs');tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Laps');
+  ['LAP 1','LAP 2'].forEach((t,i)=>{const b=el('button',st.lap===i?'cs-on':null,t);b.type='button';b.setAttribute('aria-pressed',st.lap===i?'true':'false');b.onclick=()=>{st.lap=i;redo()};tabs.append(b)});wrap.append(tabs);
+  const box=el('div','cs-rc-box');box.append(el('span','cs-rc-boxdash'),el('span','cs-rc-boxflag'),rhtml('cs-rc-boxarr',RARR+RARR+RARR));
+  const lap=st.lap;const lst=lap?ord2:ord1;
+  const out2=ord2.length>nAL2?ord2[ord2.length-1]:null;
+  box.append(el('div','cs-rc-boxsub',lap?nAL2+' bids for '+n+' levels'+(out2?' · Most likely to miss out: '+out2:''):'Every level gets a bid'));
+  const ch=el('div','cs-rc-colh');ch.append(el('span',null,'Medal = level’s '+(lap?'2nd-best ':'top ')+(day1?'Day 1 score':'average')),el('span',null,lap?'Level’s chance of 2nd bid':'Level’s chance of Paid'));box.append(ch);
+  lst.forEach((lv,i)=>{const L=byLv[lv];const m=lap?L.second:L.top;const p=lap?L.p_two:L.p_paid;const slot=lap?slot2(i):slot1(i);
+    const mine=lv===R.our_lv;const row=el('div','cs-rc-lvrow'+(mine?' cs-rc-mine':'')+(st.sel===lv?' cs-rc-sel':'')+(slot==='Out'?' cs-rc-out':''));row.tabIndex=0;row.setAttribute('role','button');row.setAttribute('aria-label','See the Level '+lv.slice(1)+' heat');
+    row.onclick=ev=>{if(ev.target.closest('.cs-tlink'))return;st.sel=lv;redo()};row.onkeydown=ev=>{if((ev.key==='Enter'||ev.key===' ')&&!ev.target.closest('.cs-tlink')){ev.preventDefault();st.sel=lv;redo()}};
+    const pill=el('span','cs-rc-pill'+(slot.startsWith('Paid')?' cs-rc-paid':slot==='Out'?' cs-rc-outp':''));pill.innerHTML=esc(slot).replace('At-Large ','At-Large<br>');
+    const nm=el('span','cs-rc-lvn');nm.append(el('span','cs-rc-lv',lv));nm.append(m?nameEl(m.team,m.ent):el('span','cs-rc-none','No scores'));
+    const tr=rtrack();tr.append(rpiece(rmedal(m?f2(m.score):'?',mine?'cs-rc-mmine':(m?'':'cs-rc-mghost')),p,14,78));
+    row.append(pill,nm,tr,el('span','cs-rc-pct',rpc(p)));box.append(row)});
+  // swipe between laps
+  let x0=null;box.addEventListener('pointerdown',ev=>{x0=ev.clientX});box.addEventListener('pointerup',ev=>{if(x0==null)return;const dx=ev.clientX-x0;x0=null;if(dx<-40&&!st.lap){st.lap=1;redo()}else if(dx>40&&st.lap){st.lap=0;redo()}});
+  wrap.append(box,el('div','cs-rc-tapnote','Tap a level to see its heat'));e.append(wrap);
+
+  // level heat
+  const lv=st.sel;const L=byLv[lv]||{};const all=T.filter(t=>t.lv===lv);
+  const inRace=all.filter(t=>!(t.passing&&!st.add[t.id])&&t.h<4);
+  const hs=el('section','cs-rc-heat');const hh=el('div','cs-rc-hh');const hl=el('div');
+  const nb=L.p_two>=0.75?'likely 2 bids':L.p_two>=0.4?'1 or 2 bids':'likely 1 bid';
+  hl.append(el('h3','cs-rc-h3','Level '+lv.slice(1)+' heat'),el('div','cs-rc-hsub',inRace.length+' teams, '+nb));
+  hh.append(hl,rchanceDD(st,[['any','Any bid'],['fp','Full Paid'],['al','At-Large']],redo));hs.append(hh);
+  const sc=inRace.filter(t=>t.show!=null).sort(day1?((a,b)=>b.show-a.show):((a,b)=>rpick(b,'any')-rpick(a,'any')||b.show-a.show));
+  const un=inRace.filter(t=>t.show==null).sort((a,b)=>b.any-a.any);
+  for(const t of sc)hs.append(...rheatRow(t,st,redo,isUs(t)));
+  if(un.length){const g=el('div','cs-rc-grp');const b=el('button','cs-rc-grph');b.type='button';b.setAttribute('aria-expanded',st.grp?'true':'false');
+    const avg=k=>un.reduce((s,t)=>s+rpick(t,k),0)/un.length;const p=avg(st.cm);
+    const lab=el('span','cs-rc-tn');lab.append(el('b',null,un.length+' team'+(un.length===1?'':'s')),el('span','cs-rc-tsub','no score yet · tap to list'));
+    const tr=rtrack();const mg=rhtml('cs-rc-mega',RMEGA('#aab0b8'));tr.append(rpiece(mg,p,6,86));
+    b.append(lab,tr,el('span','cs-rc-pct',rpc(p)));b.onclick=()=>{st.grp=!st.grp;redo()};g.append(b);
+    if(st.grp){const w=el('div','cs-rc-grpl');for(const t of un){const r=el('div','cs-rc-unrow');const a=el('span','cs-rc-tn');a.append(nameEl(t.team,t.ent),el('span','cs-rc-tsub',t.division));r.append(a,el('b',null,rpc(rpick(t,st.cm))));w.append(r)}g.append(w)}
+    hs.append(g)}
+  e.append(hs);
+  // the selected level's other lists
+  const lp=P.filter(p=>p.lv===lv);const rb=T.filter(t=>t.lv===lv&&t.h>=4);
+  raceBottom(e,st,redo,lp,rb,R);
+}
+function rheatRow(t,st,redo,mine){
+  const r=el('div','cs-rc-trow'+(mine?' cs-rc-mine':'')+(t.passing?' cs-rc-passrow':''));
+  const a=el('span','cs-rc-tn');a.append(nameEl(t.team,t.ent));
+  const hp=rholds(t);if(hp)a.append(hp);if(t.passing)a.append(chip('Likely to pass','cs-passchip'));
+  const sub=el('span','cs-rc-tsub cs-rc-scl');sub.append(el('span',null,rhow(t)));if(t.how==='day1'&&t.d1)sub.append(rd1icons(t,st,redo));a.append(sub);
+  const tr=rtrack();tr.append(rpiece(rhtml('cs-rc-mega',RMEGA(mine?'var(--cs-accent-text)':(t.passing?'#b07a1e':'#3a3f46'))),rpick(t,st.cm),6,86));
+  r.append(a,tr,el('span','cs-rc-pct',rpc(rpick(t,st.cm))));
+  const out=[r];if(st.sheet===t.id&&t.d1)out.push(rsheet(t));return out}
+function raceBottom(e,st,redo,lp,rb,R){
+  const w=el('div','cs-rc-bottom');
+  const lpb=[];if(lp.length){lpb.push(el('div','cs-rc-ls','Left out of the race and the chances. Add one back to see the race with it.'));
+    for(const p of lp){const r=el('div','cs-rc-lprow');const a=el('span','cs-rc-tn');a.append(nameEl(p.team,p.ent),el('span','cs-rc-tsub',p.program+' · '+p.division+(p.show!=null?' · '+f2(p.show)+(p.how==='tsn'?' TSN':' avg'):'')));
+      const on=!!st.add[p.id];const canAdd=R.addback&&Object.keys(R.addback).some(k=>k.split('+').includes(p.id));
+      r.append(a);if(canAdd){const b=el('button','cs-rc-addb'+(on?' cs-on':''),on?'Added':'Add back');b.type='button';b.setAttribute('aria-pressed',on?'true':'false');b.onclick=()=>{st.add[p.id]=!on;redo()};r.append(b)}
+      lpb.push(r)}}else lpb.push(rempty('None known'));
+  w.append(rdrop(st,'lp','Likely to pass',lp.length,lpb,redo));
+  if(rb){const rbb=rb.length?rb.map(t=>{const r=el('div','cs-rc-lprow');const a=el('span','cs-rc-tn');a.append(nameEl(t.team,t.ent),el('span','cs-rc-tsub',t.division));r.append(a,chip('Holds '+t.holds));return r}):[rempty('None yet')];
+    w.append(rdrop(st,'rb','Received bids',rb.length,rbb,redo))}
+  w.append(rdrop(st,'ps','Passed',0,[rempty('None yet')],redo));
+  e.append(w)}
+function raceList(e,tab,comp,R,T,st,redo,isUs,day1,P,names,kind){
+  const youth=kind==='youth_gn';const nb=youth?4:1;
+  const inRace=T.filter(t=>!(t.passing&&!st.add[t.id])&&t.h<4);
+  const sc=inRace.filter(t=>t.show!=null).sort((a,b)=>b.show-a.show);const un=inRace.filter(t=>t.show==null).sort((a,b)=>b.any-a.any);
+  const s=el('section','cs-rc-list');const hh=el('div','cs-rc-hh');
+  hh.append(el('span','cs-rc-hsub','Medal = '+(day1?'Day 1 score':'season average')),rchanceDD(st,youth?[['any','Any bid'],['pp','Partial-Paid'],['al','At-Large']]:[['any','Any bid'],['al','At-Large']],redo));s.append(hh);
+  const slots=youth?['Partial-\nPaid','At-Large\n1','At-Large\n2','At-Large\n3']:['At-Large'];
+  // a holder of Wild Card / At-Large / Partial-Paid can't take At-Large, so it takes no slot here
+  let k=0;
+  sc.forEach(t=>{let slot='';if(t.h>0)slot='';else if(k<slots.length)slot=slots[k++];else slot=youth?'Out':'—';
+    const mine=isUs(t);const r=el('div','cs-rc-yrow'+(mine?' cs-rc-mine':'')+(t.passing?' cs-rc-passrow':''));
+    const pill=el('span','cs-rc-pill'+(slot.startsWith('Partial')?' cs-rc-paid':slot==='Out'||!slot?' cs-rc-dimp':''));pill.textContent=slot||(youth?'Paid\nonly':'Holds\nbid');
+    const a=el('span','cs-rc-tn');a.append(nameEl(t.team,t.ent));if(names[t.team]>1)a.append(el('span','cs-rc-tsub',t.program));a.append(el('span','cs-rc-tsub',t.division));
+    const hp=rholds(t);if(hp)a.append(hp);if(t.passing)a.append(chip('Likely to pass','cs-passchip'));
+    if(t.how==='day1'&&t.d1){const sub=el('span','cs-rc-tsub cs-rc-scl');sub.append(rd1icons(t,st,redo));a.append(sub)}
+    const tr=rtrack();tr.append(rpiece(rmedal(f2(t.show),mine?'cs-rc-mmine':(t.passing?'cs-rc-mpass':'')),rpick(t,st.cm),12,80));
+    r.append(pill,a,tr,el('span','cs-rc-pct',rpc(rpick(t,st.cm))));s.append(r);if(st.sheet===t.id&&t.d1)s.append(rsheet(t))});
+  if(un.length){const left=Math.max(0,slots.length-k);
+    if(left)s.append(rhtml('cs-rc-divd','<i></i><span>'+(youth?(left===1?'At-Large 3':left===slots.length?'All 4 bids':'At-Large '+(4-left)+'-3'):'The bid')+': '+un.length+' teams, no score yet</span><i></i>'));
+    else s.append(el('div','cs-rc-hsub',un.length+' teams with no score yet'));
+    un.forEach(t=>{const mine=isUs(t);const r=el('div','cs-rc-yrow cs-rc-ghost'+(mine?' cs-rc-mine':''));const pill=el('span','cs-rc-pill cs-rc-dimp','?');
+      const a=el('span','cs-rc-tn');a.append(nameEl(t.team,t.ent));if(names[t.team]>1)a.append(el('span','cs-rc-tsub',t.program));a.append(el('span','cs-rc-tsub',t.division));
+      const tr=rtrack();tr.append(rpiece(rmedal('?','cs-rc-mghost'),rpick(t,st.cm),12,80));r.append(pill,a,tr,el('span','cs-rc-pct',rpc(rpick(t,st.cm))));s.append(r)})}
+  e.append(s);
+  raceBottom(e,st,redo,P,youth?T.filter(t=>t.h>=4):null,R);
+}
+// After the event: the bids actually awarded (Varsity's reveal), our division's teams marked
+function raceAwarded(e,tab,comp,R){const A=R.awarded||[];
+  e.append(el('div','cs-h','Bids awarded at '+COMPN[comp]+' ('+COMPD[comp]+') · '+A.length));
+  const order={'FULL PAID':0,'PAID':0,'PARTIAL PAID':1,'AT-LARGE':2,'AT LARGE':2,'WILD CARD':3};
+  A.slice().sort((a,b)=>(order[String(a.bid).toUpperCase()]??9)-(order[String(b.bid).toUpperCase()]??9)).forEach(a=>{const ours=/san marcos/i.test(a.program)&&a.team===tab;
+    const c=el('div','cs-card cs-slim'+(ours?' cs-ours':''));const row=el('div','cs-row');const m=el('div','cs-main');m.append(nameEl(a.program+' · '+a.team,null),el('div','cs-sub cs-small',a.division));row.append(m);
+    const s=el('div','cs-score');s.append(el('div','cs-h0',a.bid));row.append(s);c.append(row);e.append(c)})}
+(function(){if(document.getElementById('cs-race-css'))return;const st=document.createElement('style');st.id='cs-race-css';st.textContent=[
+'.cs-team{--rc-hi:var(--cs-accent-text);--rc-lo:color-mix(in srgb,var(--cs-accent) 45%,#fff);--rc-tint:color-mix(in srgb,var(--cs-accent) 11%,#fff)}',
+'.cs-rc-head,.cs-rc-call,.cs-rc-path,.cs-rc-laps,.cs-rc-heat,.cs-rc-list,.cs-rc-bottom{margin:0 0 12px}',
+'.cs-rc-hrow{display:flex;justify-content:space-between;align-items:center;gap:8px}.cs-rc-h2{margin:0;font-family:var(--cs-hf);font-weight:800;font-size:16px}',
+'.cs-rc-body{font-size:12.5px;line-height:1.4;color:#565b61;margin-top:4px}.cs-rc-body b{color:#1f1f1f}',
+'.cs-rc-ibtn{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid #565b61;background:transparent;color:#565b61;font:inherit;font-size:13px;font-weight:700;padding:0;cursor:pointer}',
+'.cs-rc-ipanel{border:1px solid #dfe2e6;background:#f8f9fa;border-radius:10px;padding:10px 12px;margin-top:6px;font-size:12.5px;line-height:1.45;color:#3c4148}.cs-rc-ipanel p{margin:6px 0 0}',
+'.cs-rc-call{border:2px solid var(--rc-hi);border-radius:12px;background:var(--rc-tint);padding:12px 14px;display:flex;flex-direction:column;gap:6px}',
+'.cs-rc-call.cs-rc-grey{border-color:#9aa1aa;background:#f1f2f4}.cs-rc-grey .cs-rc-bigw{color:#4a4f55}',
+'.cs-rc-bigrow{display:flex;align-items:center;gap:10px}.cs-rc-big{font-family:var(--cs-hf);font-weight:800;font-size:30px;line-height:1;color:var(--rc-hi)}',
+'.cs-rc-bigt{display:flex;flex-direction:column}.cs-rc-bigw{font-size:15px;font-weight:700;color:#1f1f1f}.cs-rc-bigs{font-size:12px;color:#3c4148}',
+'.cs-rc-bar{height:8px;border-radius:4px;background:#fff;overflow:hidden;display:flex}.cs-rc-path .cs-rc-bar,.cs-rc-lad .cs-rc-bar{height:10px;background:#eceef1}',
+'.cs-rc-b1{background:var(--rc-hi)}.cs-rc-b2{background:var(--rc-lo)}',
+'.cs-rc-leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:13px;color:#1f1f1f}.cs-rc-leg>span{display:inline-flex;align-items:center;gap:6px}',
+'.cs-rc-sw1,.cs-rc-sw2{width:10px;height:10px;border-radius:3px;display:inline-block}.cs-rc-sw1{background:var(--rc-hi)}.cs-rc-sw2{background:var(--rc-lo)}',
+'.cs-rc-sub{font-size:13px;line-height:1.4;color:#3c4148}.cs-rc-dim{font-size:12px;color:#565b61}.cs-rc-addnote{font-size:12.5px;font-weight:700;color:#7a4a00}',
+'.cs-rc-path,.cs-rc-drop{border:1px solid #dfe2e6;border-radius:12px;background:#f8f9fa}.cs-rc-drop{background:#fff}',
+'.cs-rc-droph{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:48px;border:0;background:transparent;padding:0 12px;font:inherit;color:#1f1f1f;cursor:pointer}',
+'.cs-rc-dropt{font-family:var(--cs-hf);font-weight:800;font-size:15px;text-align:left}.cs-rc-chev{display:inline-flex}.cs-rc-up{transform:rotate(180deg)}',
+'.cs-rc-dropb{display:flex;flex-direction:column;gap:8px;padding:0 12px 12px}.cs-rc-ptxt{font-size:13px;line-height:1.45;color:#3c4148}',
+'.cs-rc-lt{font-family:var(--cs-hf);font-weight:800;font-size:14px;margin-top:4px}.cs-rc-ls{font-size:12.5px;line-height:1.4;color:#565b61}',
+'.cs-rc-lad{display:grid;grid-template-columns:40px minmax(0,1fr) 46px;align-items:center;gap:10px;min-height:34px}.cs-rc-ls1,.cs-rc-lp{font-family:var(--cs-hf);font-weight:800;font-size:15px}.cs-rc-lp{font-size:14px;text-align:right}',
+'.cs-rc-laptabs{display:flex;gap:4px}.cs-rc-laptabs button{min-height:38px;min-width:88px;border:0;border-radius:12px 12px 0 0;padding:0 16px;font-family:var(--cs-hf);font-weight:800;font-size:14px;letter-spacing:.04em;background:#eceef1;color:#4a4f55;cursor:pointer}',
+'.cs-rc-laptabs button.cs-on{background:var(--rc-lo);color:#1f1f1f}',
+'.cs-rc-box{position:relative;border:12px solid var(--rc-lo);border-radius:0 34px 34px 34px;background:#fff;padding:12px 6px;display:flex;flex-direction:column;gap:5px;touch-action:pan-y}',
+'.cs-rc-boxdash{position:absolute;inset:-7px;border:1.5px dashed #fff;border-radius:0 28px 28px 28px;pointer-events:none}',
+'.cs-rc-boxflag{position:absolute;right:-12px;top:38%;width:12px;height:26px;background:conic-gradient(#1f1f1f 25%,#fff 0 50%,#1f1f1f 0 75%,#fff 0) 0 0/6px 6px}',
+'.cs-rc-boxarr{position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);height:12px;display:flex;align-items:center;gap:18px}',
+'.cs-rc-boxsub{font-size:13px;font-weight:700;padding:0 4px}.cs-rc-colh{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:#565b61;padding:0 4px}',
+'.cs-rc-lvrow{display:grid;grid-template-columns:48px 62px minmax(0,1fr) 38px;align-items:center;gap:5px;min-height:50px;padding:3px 6px;border-radius:10px;border:2px solid transparent;background:#f8f9fa;cursor:pointer}',
+'.cs-rc-lvrow.cs-rc-mine{background:var(--rc-tint)}.cs-rc-lvrow.cs-rc-sel{border-color:var(--rc-hi)}.cs-rc-lvrow.cs-rc-out{background:#fef6e6;outline:1px solid #d9a441}',
+'.cs-rc-pill{border-radius:6px;padding:3px 0;text-align:center;font-size:10.5px;font-weight:700;line-height:1.15;background:var(--rc-lo);color:#1f1f1f;white-space:pre-line}',
+'.cs-rc-pill.cs-rc-paid{background:var(--rc-hi);color:#fff}.cs-rc-pill.cs-rc-outp{background:#7a4a00;color:#fff}.cs-rc-pill.cs-rc-dimp{background:#eceef1;color:#565b61}',
+'.cs-rc-lvn{display:flex;flex-direction:column;gap:1px;min-width:0}.cs-rc-lv{font-family:var(--cs-hf);font-weight:800;font-size:14px}.cs-rc-mine .cs-rc-lv,.cs-rc-mine .cs-rc-pct{color:var(--rc-hi)}',
+'.cs-rc-lvn .cs-name{font-size:11px;font-weight:400;line-height:1.2;color:#565b61;overflow-wrap:anywhere}.cs-rc-none{font-size:11px;color:#565b61}',
+'.cs-rc-track{position:relative;height:42px;display:block}.cs-rc-lane{position:absolute;left:0;right:8px;top:50%;border-top:2px dashed #c3c8cf}',
+'.cs-rc-flag{position:absolute;right:0;top:4px;bottom:4px;width:8px;background:conic-gradient(#1f1f1f 25%,#fff 0 50%,#1f1f1f 0 75%,#fff 0) 0 0/8px 8px;border-radius:2px}',
+'.cs-rc-medal{position:absolute;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none;--m:#3a3f46}',
+'.cs-rc-medal.cs-rc-mmine{--m:var(--rc-hi)}.cs-rc-medal.cs-rc-mghost{--m:#9aa1aa}.cs-rc-medal.cs-rc-mpass{--m:#b07a1e}',
+'.cs-rc-rib{display:flex;gap:3px;margin-bottom:-3px}.cs-rc-rib i{display:block;width:6px;height:9px;background:var(--m);transform:skewX(12deg)}.cs-rc-rib i+i{transform:skewX(-12deg)}',
+'.cs-rc-coin{min-width:44px;height:26px;padding:0 4px;box-sizing:border-box;border-radius:13px;background:var(--m);border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.35);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800}',
+'.cs-rc-mega{position:absolute;top:50%;transform:translate(-50%,-50%);display:flex;pointer-events:none}',
+'.cs-rc-pct{font-family:var(--cs-hf);font-weight:800;font-size:14px;text-align:right}',
+'.cs-rc-tapnote{font-size:12.5px;color:#565b61;text-align:center;margin-top:10px}',
+'.cs-rc-heat,.cs-rc-list{display:flex;flex-direction:column;gap:6px;border-top:1px solid #dfe2e6;padding-top:12px}.cs-rc-list{border-top:0;padding-top:0}',
+'.cs-rc-hh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}.cs-rc-list .cs-rc-hh{align-items:flex-end}',
+'.cs-rc-h3{margin:0;font-family:var(--cs-hf);font-weight:800;font-size:15px}.cs-rc-hsub{font-size:12.5px;color:#565b61}',
+'.cs-rc-dd{position:relative;display:flex;flex-direction:column;align-items:flex-end;gap:2px}.cs-rc-ddl{font-size:11.5px;color:#565b61}',
+'.cs-rc-ddb{display:flex;align-items:center;gap:8px;min-height:36px;border:1px solid #aab0b8;border-radius:8px;background:#fff;padding:0 10px;font:inherit;font-size:13.5px;font-weight:700;color:#1f1f1f;cursor:pointer}',
+'.cs-rc-ddlist{position:absolute;top:100%;right:0;z-index:5;margin-top:4px;min-width:150px;border:1px solid #c3c8cf;border-radius:10px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.14);overflow:hidden}',
+'.cs-rc-ddlist button{display:block;width:100%;min-height:40px;border:0;background:#fff;padding:0 12px;font:inherit;font-size:13.5px;text-align:left;color:#1f1f1f;cursor:pointer}.cs-rc-ddlist button.cs-on{background:#eef2f6;font-weight:700}',
+'.cs-rc-trow,.cs-rc-yrow{display:grid;grid-template-columns:132px minmax(0,1fr) 40px;align-items:center;gap:8px;min-height:50px;padding:4px 8px;border-radius:10px;border:1px solid #dfe2e6;background:#f8f9fa}',
+'.cs-rc-yrow{grid-template-columns:50px minmax(0,1.1fr) minmax(0,1fr) 38px;gap:6px}.cs-rc-yrow .cs-rc-pill{font-size:11px}',
+'.cs-rc-trow.cs-rc-mine,.cs-rc-yrow.cs-rc-mine{border:2px solid var(--rc-hi);background:var(--rc-tint)}.cs-rc-ghost{background:#fff;border-style:dashed}.cs-rc-passrow{background:#fef6e6;border-color:#d9a441}',
+'.cs-rc-tn{display:flex;flex-direction:column;gap:1px;min-width:0}.cs-rc-tn .cs-name{font-size:13.5px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}',
+'.cs-rc-tsub{font-size:11px;color:#565b61;line-height:1.3}.cs-rc-scl{display:flex;align-items:center;flex-wrap:wrap}.cs-rc-icons{display:inline-flex;align-items:center;margin-left:4px}',
+'.cs-rc-icons .cs-ico{color:var(--rc-hi);border:0;background:none;padding:0}',
+'.cs-rc-hold{display:flex;flex-wrap:wrap;align-items:center;gap:2px 5px;margin-top:2px}.cs-rc-holdp{background:var(--rc-lo);color:#1f1f1f;border-radius:999px;padding:1px 8px;font-size:10.5px;font-weight:700;line-height:1.4;white-space:nowrap}.cs-rc-holdn{font-size:10.5px;color:#565b61;white-space:nowrap}',
+'.cs-rc-sheet{border:1px solid #c3c8cf;background:#fff;border-radius:10px;padding:8px 12px;margin:-2px 0 2px;font-size:12.5px;color:#3c4148;display:flex;gap:14px;flex-wrap:wrap}',
+'.cs-rc-grp{border:1px dashed #aab0b8;border-radius:10px;background:#fff}.cs-rc-grph{display:grid;grid-template-columns:132px minmax(0,1fr) 40px;align-items:center;gap:8px;min-height:50px;width:100%;border:0;background:transparent;padding:4px 8px;font:inherit;text-align:left;color:#1f1f1f;cursor:pointer}',
+'.cs-rc-grph b{font-size:13.5px}.cs-rc-grpl{display:flex;flex-direction:column;padding:0 8px 6px}.cs-rc-unrow,.cs-rc-lprow{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;border-top:1px solid #dfe2e6;padding:4px}',
+'.cs-rc-lprow{border:1px solid #d9a441;background:#fef6e6;border-radius:10px;padding:4px 10px}.cs-rc-drop .cs-rc-lprow .cs-chip{white-space:nowrap}',
+'.cs-rc-addb{min-height:36px;border-radius:999px;padding:0 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;border:1.5px solid #7a4a00;background:#fff;color:#7a4a00}.cs-rc-addb.cs-on{background:#7a4a00;color:#fff}',
+'.cs-rc-bottom{display:flex;flex-direction:column;gap:8px;border-top:1px solid #dfe2e6;padding-top:12px}',
+'.cs-rc-empty{border:1px dashed #c3c8cf;border-radius:10px;padding:10px 12px;font-size:12.5px;color:#565b61}',
+'.cs-rc-divd{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:12.5px;font-weight:700;color:var(--rc-hi)}.cs-rc-divd i{flex:1 1 0;border-top:2px dashed var(--rc-lo)}',
+'@media (max-width:380px){.cs-rc-trow,.cs-rc-grph{grid-template-columns:112px minmax(0,1fr) 38px}}'
+].join('');document.head.append(st)})();
 (function(){if(document.getElementById('cs-live-css'))return;const st=document.createElement('style');st.id='cs-live-css';st.textContent=
 '.cs-live{border-radius:12px;padding:8px 12px;margin:4px 0 10px;background:var(--color-panel);border:1px solid var(--color-border-line)}'+
 '.cs-live-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.cs-live-st{font-family:var(--cs-hf);font-weight:800}.cs-live-upd{margin-left:auto}'+

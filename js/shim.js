@@ -1,6 +1,6 @@
 // Stand-in for the Claude dashboard runtime: loads the JSON data files and runs the dashboard's own drawing code.
 (function(){
-  const SOURCES=['bidfield','bidinfo','bidlines','bids','competitions','last_season','lastbids','lastcomp','manual','method','profiles','results_2627','season','teams'];
+  const SOURCES=['bidfield','bidinfo','bidlines','bids','competitions','last_season','lastbids','lastcomp','manual','method','profiles','race','results_2627','season','teams'];
   const store={};const calcs={};const calcCache={};const draws={};const made=new WeakMap();
   function rowsOf(x){if(Array.isArray(x))return x;if(x&&typeof x==='object'){for(const k of ['rows','data','results'])if(Array.isArray(x[k]))return x[k]}return x}
   function data(id){
