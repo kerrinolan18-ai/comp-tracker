@@ -37,7 +37,10 @@ function manVid(tab,comp){const m=manualFor(tab).filter(x=>safeUrl(x.video)&&(!c
 function varVid(ent,tab){const P=dash.data('results_2627');if(P.status!=='ok'||ent==null||ent==='')return null;let b=null;for(const p of P.data)if(String(p.ent)===String(ent)&&(!tab||p.tab===tab)&&safeUrl(p.video)&&(b==null||(p.best_ps||0)>(b.best_ps||0)))b=p;return b?{url:b.video,label:vl(String(b.event)+' · '+b.date)}:null}
 function ourTab(program,team){return /San Marcos/.test(program||'')&&TABS.includes(team)?team:null}
 // season video: Varsity 2026-27 first; for our teams, the non-Varsity video Kerri entered until a Varsity video exists
-function seasonVid(ent,program,team){const ot=ourTab(program,team);return varVid(ent,ot)||(ot?manVid(ot):null)}
+// Non-Varsity videos for other teams, sent by the team owner (used until the team has a 2026-27 Varsity video)
+const NVV={'steeleathleticscoloradosprings|hydro':['https://youtu.be/WCLRw8mUsXE','TSN · Nov 8, 2026'],'rockcheercompany|lavagirls':['https://youtu.be/Kqybb3vHNXI','TSN · Nov 8, 2026'],'steeleathleticsnorthernco|poprocks':['https://youtu.be/lcBkJEUoc6Y','TSN · Nov 8, 2026'],'steeleathleticsnorthernco|bombshells':['https://youtu.be/i106jwu8dCw','TSN · Nov 8, 2026'],'steeleathleticsdenver|cobalt':['https://youtu.be/hZMl2YIXFaw','TSN · Nov 8, 2026'],'rockcheercompany|lovebugs':['https://youtu.be/2Hu74PgDCIo','TSN · Nov 8, 2026']};
+function nvVid(program,team){const k=String(program||'').toLowerCase().replace(/[^a-z0-9]/g,'')+'|'+String(team||'').toLowerCase().replace(/[^a-z0-9]/g,'');const v=NVV[k];return v?{url:v[0],label:v[1]}:null}
+function seasonVid(ent,program,team){const ot=ourTab(program,team);return varVid(ent,ot)||(ot?manVid(ot):null)||nvVid(program,team)}
 function lastVid(ent){const LS=dash.data('last_season');if(LS.status!=='ok'||ent==null||ent==='')return null;const r=LS.data.find(x=>String(x.ent)===String(ent)&&safeUrl(x.video));return r?{url:r.video,label:vl(r.video_label||((r.high_comp||'')+(r.high_date?' · '+r.high_date:'')))}:null}
 // link for an event that has happened: Watch Video, or the team's highest-scoring performance with a note when that event has no video
 // links show as small icons; the label (competition and date) moves into the tap/hover hint
@@ -528,7 +531,7 @@ dash.draw('profile',e=>{
     if(!s&&sn==='2025-26'){const tab=trow?trow.tab:(lrow?lrow.tab:null);const prog=(trow||lrow||first).program;const pn=String(prog||'').toLowerCase().replace(/[^a-z0-9]/g,'');
       const sib=(LS.status==='ok'?LS.data:[]).filter(r=>r.tab===tab&&r.same_division&&String(r.program||'').toLowerCase().replace(/[^a-z0-9]/g,'')===pn&&String(r.ent)!==String(id));
       box.append(el('p','cs-pnote',sib.length?'This team has no 2025-26 scores loaded. The program’s team in this division last season: '+sib.map(r=>r.team).join(', ')+'.':(prog+' did not have a team in this division last season.')));e.append(box);continue}
-    if(!s){box.append(el('p','cs-sub','No Varsity scores loaded for this season.'));const ot=ourTab(first.program,first.team);const mv=ot&&manVid(ot);const a=mv&&link(mv.url,'▶ '+mv.label+' (non-Varsity)');if(a){const L=el('div','cs-links');L.append(a);box.append(L)}e.append(box);continue}
+    if(!s){box.append(el('p','cs-sub','No Varsity scores loaded for this season.'));const ot=ourTab(first.program,first.team);const mv=(ot&&manVid(ot))||nvVid(first.program,first.team);const a=mv&&link(mv.url,'▶ '+mv.label+' (non-Varsity)');if(a){const L=el('div','cs-links');L.append(a);box.append(L)}e.append(box);continue}
     const kv=el('dl','cs-kv');const add=(k,v)=>kv.append(el('dt',null,k),el('dd',null,v));
     add('Program',s.program);add('Team',sn==='2025-26'&&oldNames.length?oldNames.join(' / '):s.team);add('Division',s.division||'—');
     add('Season average',s.avg!=null?f2(s.avg)+' ('+s.n+' event'+(s.n===1?'':'s')+')':'—');
