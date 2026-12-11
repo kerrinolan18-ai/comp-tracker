@@ -382,3 +382,7 @@ details.cs-sheetjoined{margin-top:0}details.cs-sheetjoined>summary.cs-sheetsum{d
 /* six tabs on one line */
 .cs-tabbar button{font-size:13px;padding-left:1px;padding-right:1px;letter-spacing:-.01em}
 .cs-tabbar button.cs-tab-all{font-size:12px;white-space:nowrap}
+
+/* last season's video in a this-season view (Dec 11, 2026) */
+.cs-links a.cs-ico.cs-ico-last{color:#94a3b8}
+.cs-ico-last::before{content:'25-26';position:absolute;top:-6px;right:-5px;font:700 9px/13px var(--cs-hf);letter-spacing:0;background:#64748b;color:#fff;border-radius:6px;padding:0 3px;white-space:nowrap;pointer-events:none;z-index:1}

@@ -58,6 +58,9 @@ function link(href,text,src,field,key){const u=safeUrl(href);if(!u)return null;c
   else if(t==='Instagram')icoLink(a,'ig','Instagram');
   else a.textContent=t;
   if(src)mark(a,src,field,key);return a}
+// last season's video shown where this season's would be: grey icon with a 25-26 badge (position unchanged)
+function isLastLab(l){return /\(last season\)|^\s*2025-26/i.test(String(l||''))}
+function lastSzn(a){if(a){a.classList.add('cs-ico-last');const t='Last season’s video (2025-26)'+(a.title?' · '+a.title.replace(/^Watch video · /,'').replace(/\s*\(last season\)/i,''):'');a.title=t;a.setAttribute('aria-label',t)}return a}
 function evLinks(url,fb,src,field,key){const L=el('div','cs-links');const a=link(url,'▶ Watch Video',src,field,key);
   if(a)L.append(a);else{const b=fb&&link(fb.url,'▶ Watch Highest Score Performance');const note='No video from this event available'+(b&&fb.label?'; link is the season’s highest-scoring performance ('+fb.label+')':'')+'.';
     if(b){b.classList.add('cs-ico-star');b.title=note;b.setAttribute('aria-label','Watch Highest Score Performance. '+note);L.append(b)}else L.append(el('span','cs-sub cs-novid','No video'))}
@@ -242,7 +245,7 @@ function compChips(r){const ch=[];
   if(r.passing)ch.push(mark(chip('May decline bid','cs-passchip'),'teams','passing',r.key));return ch}
 function links(m,r,src){const L=el('div','cs-links');
   let v=null;if(src!=='last_season'){const sv=seasonVid(r.ent!=null?r.ent:entOf(r.key),r.program,r.team);if(sv)v=link(sv.url,'▶ '+sv.label)}
-  if(!v)v=link(r.video,'▶ '+(vl(r.video_label)||'Video'),src,'video',r.key);if(v)L.append(v);
+  if(!v){v=link(r.video,'▶ '+(vl(r.video_label)||'Video'),src,'video',r.key);if(v&&src!=='last_season'&&isLastLab(r.video_label))lastSzn(v)}if(v)L.append(v);
   for(const x of (Array.isArray(r.extra_links)?r.extra_links:[])){const a=link(x.url,x.label);if(a)L.append(a)}
   const ig=link(r.instagram,'Instagram',src,'instagram',r.key);if(ig)L.append(ig);
   if(L.childNodes.length)m.append(L)}
@@ -457,7 +460,7 @@ function bidCard(f,tab,isHeld,rank){
     if(sv)bv=link(sv.url,'▶ '+sv.label);
     else if(f.high_2627!=null&&safeUrl(f.high_video))bv=link(f.high_video,'▶ 2026-27 high','bidfield','high_video',f.key);
     else if(safeUrl(f.tsn_video))bv=link(f.tsn_video,'▶ TSN · Nov 21','bidfield','tsn_video',f.key);
-    else if(safeUrl(f.high_video))bv=link(f.high_video,'▶ '+vl(highWhere(f.high_note)||'2025-26 high'),'bidfield','high_video',f.key)}
+    else if(safeUrl(f.high_video)){bv=link(f.high_video,'▶ '+vl(highWhere(f.high_note)||'2025-26 high'),'bidfield','high_video',f.key);if(!f.high_note||isLastLab(f.high_note))lastSzn(bv)}}
   if(bv){const L=el('div','cs-links');L.append(bv);m.append(L)}
   {const sh=seasonSheet(f.ent,f.program,f.team,f.comp);if(sh)m.append(sh)}
   row.append(m);const s=el('div','cs-score');
