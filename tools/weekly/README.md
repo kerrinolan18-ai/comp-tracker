@@ -36,3 +36,9 @@ Confirmed Dec 7, 2026:
 - Regional Summit bids (Kerri, Dec 9, 2026): teams in our divisions holding a Regional Summit bid get the tile tag "Holds Regional Summit bid" (teams.json `other_bid`) and a "Regional Summit <type>" line in their card's bids. Source: CheerTheory regional-summit-bids page plus Varsity's bid CSV (summit_tier "Regional Summit Championship"). They are not counted in bid lists or bid odds. Recheck weekly. As of Dec 9: Young Gunz, Indiana Elite Fierce, Brellas (Y2K); JPAC Citrus, CheerForce Arizona TRIAGE. (J3); Pacific Beach Black Pearl (Blush).
 - Infinity Cheer and Dance = Infinity Allstars (Kerri, Dec 10, 2026); Varsity's name Infinity Allstars is used (Royalty, JSlay ent 516; Pink Pearls, Y2K ent 309).
 - Non-Varsity videos for other teams (Kerri sends them): js/app.js NVV map, label 'TSN · Nov 8, 2026' etc. Used as the team's this-season video until it has a 2026-27 Varsity video (Dec 11, 2026: Hydro, Lava Girls, Pop Rocks, Bombshells, Cobalt, Love Bugs).
+
+## Bid winners in our divisions (Kerri, Dec 11, 2026)
+Any team in one of our divisions that wins a Summit or Youth Summit bid must be in teams.json for that division, so it shows in Full Division > Bids.
+Each Monday, after the bid CSV is saved, run `python3 tools/weekly/bidcheck.py data-raw/bids/varsity_bids_<date>.csv` and add every MISSING team (scores from the raw crawl, card from profiles or seasonlib). LOOK-ALIKE lines go to Kerri first.
+Teams of the other size (from the bid list's division, e.g. "L3 JUNIOR MEDIUM" for J3) are left out under the size rule.
+Dec 11, 2026: added Blush teams PowerHouse Godspeed (At-Large), Top Gun MAVA Chic, Oregon Dream Teams Radiance, Premier Athletics - Nashville BOBCATS, TNT Cheer Legacy (ent 1708, D1 per Kerri), Stingray Mango, and Nor Cal Elite Sacramento HERO (At-Large). Diamonds All Stars Junior black left out: its bid list division is L1 JUNIOR MEDIUM.
