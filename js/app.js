@@ -739,7 +739,10 @@ function liveView(e,tab,mode,sec,r){liveBanner(e,r);if(r.status==='predicted')re
   if(mode==='division')liveDivision(e,tab,r);else if(r.bids&&r.bids.race)raceView(e,tab,r.comp,r.bids.race,r);else liveBids(e,tab,r,sec);return true}
 // ---- Bid race (Kerri's redesign, Dec 11, 2026). Data: data/race.json (tools/weekly/race.py); on comp weekends live.json bids.race (tools/weekly/live.py) ----
 const RS={};const rst=(tab,comp)=>RS[tab+'|'+comp]||(RS[tab+'|'+comp]={lap:0,sel:null,cm:'any',add:{},open:false,info:false,lp:false,rb:false,ps:false,sheet:null,grp:false,dd:false});
-function raceFor(tab,comp){const d=dash.data('race');if(!d||d.status!=='ok'||!Array.isArray(d.data))return null;return d.data.find(r=>r.tab===tab&&r.comp===comp)||null}
+// nested fields can arrive as JSON text on the dashboard, so parse them back
+function rparse(v,d){if(typeof v==='string'&&v){try{return JSON.parse(v)}catch(e){return d}}return v==null?d:v}
+function raceFor(tab,comp){const d=dash.data('race');if(!d||d.status!=='ok'||!Array.isArray(d.data))return null;const r=d.data.find(r=>r.tab===tab&&r.comp===comp);if(!r)return null;
+  const o=Object.assign({},r);for(const k of ['teams','levels','lap1','lap2','ladder','passing','awarded'])o[k]=rparse(r[k],[]);for(const k of ['ours','addback'])o[k]=rparse(r[k],k==='ours'?null:{});return o}
 function rpc(p){if(p==null)return '—';if(p>0.99&&p<0.995)return '>99%';if(p>=0.995)return '>99%';if(p>0&&p<0.005)return '<1%';return Math.round(p*100)+'%'}
 function rwords(p){const w=words0(p);return w.charAt(0).toUpperCase()+w.slice(1)}
 function rhtml(cls,html){const e=el('span',cls);e.innerHTML=html;return e}
