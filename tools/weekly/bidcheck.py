@@ -18,7 +18,7 @@ haveteam={}
 for r in T: haveteam.setdefault((r['tab'],nz(r['team'])),[]).append(r['program'])
 for f in sys.argv[1:]:
     for x in csv.DictReader(open(f)):
-        if x['summit_tier'] not in ('THE SUMMIT','THE YOUTH SUMMIT'): continue
+        if x['summit_tier'] not in ('THE SUMMIT','THE YOUTH SUMMIT','SUMMIT YOUTH CHAMPIONSHIP'): continue
         t=tab_of(x['division'])
         if not t or (t,nz(x['program_name']),nz(x['team_name'])) in have: continue
         alike=haveteam.get((t,nz(x['team_name'])))

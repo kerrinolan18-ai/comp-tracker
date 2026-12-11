@@ -9,6 +9,7 @@ function vl(l){return String(l||'').split(' · ').map((x,i)=>i===0?shortName(x):
 const COMPD={TSN:'Nov 21, 2026',CHAMPS:'Dec 19-20, 2026',SUPER6:'Jan 16-17, 2027',SPIRIT:'Jan 29-31, 2027',ALOHA:'Mar 5-7, 2027',USA:'Mar 13-14, 2027',UCA:'Mar 13-14, 2027',NCA:'Mar 19-21, 2027',GLOBAL:'Apr 10-11, 2027'};
 const COMPC={CHAMPS:'#7C3AED',SUPER6:'#0D9488',NCA:'#DC2626'};
 const DIVNAME={Y2K:'Level 2 Youth Flex Small',J3:'Level 3 Junior Small',JSlay:'Level 4 Junior Flex Medium',C3:'Level 3 Senior Coed Small',Blush:'Level 1 Junior Small'};
+const OTHERSZ={Y2K:'Medium',J3:'Medium',JSlay:'Small',C3:'Medium',Blush:'Medium'};
 const TABS=['Y2K','J3','JSlay','C3','Blush'];
 const enc=v=>String(v).replace(/%/g,'%25').replace(/&/g,'%26').replace(/=/g,'%3D');
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
@@ -97,7 +98,7 @@ dash.draw('compdd',e=>{const sec=e.closest('.cs-team');const tab=sec&&sec.datase
 document.addEventListener('click',()=>{if(Object.values(ddOpen).some(Boolean)){for(const k in ddOpen)ddOpen[k]=false;dash.draw('compdd')}});
 dash.draw('top3',e=>{const tab=e.dataset.tab;if(!status(e,['teams','results_2627']))return;e.replaceChildren(topThree(tab,divisionRows(tab)))});
 function divisionRows(tab){
-  const T=dash.data('teams').data.filter(r=>r.tab===tab);const P=dash.data('results_2627').data.filter(r=>r.tab===tab);
+  const T=dash.data('teams').data.filter(r=>r.tab===tab&&!r.other_size);const P=dash.data('results_2627').data.filter(r=>r.tab===tab);
   const now=[],last=[],none=[];
   for(const r of T){const s=season(r,P);if(s)now.push({r,s});else if(r.avg_2526!=null)last.push(r);else none.push(r)}
   const mAll=now.length?now.reduce((a,x)=>a+x.s.avg,0)/now.length:0;
@@ -219,7 +220,7 @@ dash.draw('divbids',e=>{
   const tab=e.dataset.tab;if(!status(e,['teams','results_2627']))return;
   const v=e.closest('.cs-view');const sel=[...v.querySelectorAll('.cs-dbt button[aria-pressed="true"]')].map(b=>b.dataset.bt).filter(x=>x!=='all');const so=(v.querySelector('.cs-dsort input:checked')||{value:'date'}).value;
   const D=divisionRows(tab);const avg={};for(const x of D.now)avg[x.r.key]=x.s.avg;
-  const all=dash.data('teams').data.filter(r=>r.tab===tab&&r.bid).map(r=>{const p=String(r.bid).split(' · ');return {r,type:p[0],where:shortName(p[1]||''),t:bidTime(p[2]),a:avg[r.key]}});
+  const all=dash.data('teams').data.filter(r=>r.tab===tab&&r.bid).map(r=>{const p=String(r.bid).split(' · ');return {r,type:p[0],where:shortName(p[1]||''),t:bidTime(p[2]),a:avg[r.key]!=null?avg[r.key]:(r.other_size&&r.avg_2627!=null?r.avg_2627:null)}});
   const cat=t=>/Paid/.test(t)?'paid':(t==='At-Large'?'al':(t==='Wild Card'?'wc':''));
   const rows=all.filter(x=>!sel.length||sel.includes(cat(x.type)));
   const byAvg=(a,b)=>((b.a!=null)-(a.a!=null))||((b.a||0)-(a.a||0));
@@ -227,13 +228,16 @@ dash.draw('divbids',e=>{
   e.replaceChildren();
   infoRow(e,el('p',null,(tab==='Y2K'?'Youth Summit':'Summit')+' bids already awarded this season to D1 teams in '+DIVNAME[tab]+', from the CheerTheory bid lists. Awarded is the date of the event where the bid was won. Avg is the team’s 2026-27 average event score (“—” means no 2026-27 score in this division yet). Pick All bids, or any mix of Paid (Full Paid and Partial-Paid), At-Large and Wild Card. Regional Summit bids are not counted here; they show on the team’s card. Tap a team for its overview.'));
   const NM={paid:'Paid',al:'At-Large',wc:'Wild Card'};
-  e.append(el('div','cs-h',rows.length+(sel.length?' '+sel.map(k=>NM[k]).join(' + ')+' bid'+(rows.length===1?'':'s')+' · '+all.length+' bids in all':' bid'+(rows.length===1?'':'s')+' awarded')));
-  if(!rows.length){e.append(el('p','cs-sub',sel.length?'None in this division yet.':'No bids awarded in this division yet.'));return}
-  const tb=el('table','cs-bidtab cs-dbtab');const thead=el('thead');const hr=el('tr');for(const h of ['Team','Bid','Awarded','Avg'])hr.append(el('th',null,h));thead.append(hr);const tbody=el('tbody');
-  for(const x of rows){const tr=el('tr',x.r.ours?'cs-me':null);const td=el('td');const n=el('span','cs-tlink',x.r.program+' · '+x.r.team);n.dataset.ent=entOf(x.r.key);n.setAttribute('role','button');n.tabIndex=0;td.append(n,el('div','cs-sub cs-small',x.where));
-    const d=x.t?new Date(x.t):null;
-    tr.append(td,mark(el('td','cs-bidtype',x.type),'teams','bid',x.r.key),el('td','cs-dt',d?MON3[d.getMonth()]+' '+d.getDate():'—'),el('td','cs-num',x.a!=null?f2(x.a):'—'));tbody.append(tr)}
-  tb.append(thead,tbody);e.append(tb);
+  const nMine=rows.filter(x=>!x.r.other_size).length;e.append(el('div','cs-h',nMine+(sel.length?' '+sel.map(k=>NM[k]).join(' + ')+' bid'+(nMine===1?'':'s')+' · '+all.filter(x=>!x.r.other_size).length+' bids in all':' bid'+(nMine===1?'':'s')+' awarded')));
+  const mine=rows.filter(x=>!x.r.other_size),oth=rows.filter(x=>x.r.other_size);
+  const bidTable=list=>{const tb=el('table','cs-bidtab cs-dbtab');const thead=el('thead');const hr=el('tr');for(const h of ['Team','Bid','Awarded','Avg'])hr.append(el('th',null,h));thead.append(hr);const tbody=el('tbody');
+    for(const x of list){const tr=el('tr',x.r.ours?'cs-me':null);const td=el('td');const n=el('span','cs-tlink',x.r.program+' · '+x.r.team);n.dataset.ent=entOf(x.r.key);n.setAttribute('role','button');n.tabIndex=0;td.append(n,el('div','cs-sub cs-small',x.where));
+      if(!x.r.other_size&&(x.r.size==='Unknown'||!x.r.size)){const c=el('div','cs-chips');c.append(chip('size unknown'));td.append(c)}
+      const d=x.t?new Date(x.t):null;
+      tr.append(td,mark(el('td','cs-bidtype',x.type),'teams','bid',x.r.key),el('td','cs-dt',d?MON3[d.getMonth()]+' '+d.getDate():'—'),el('td','cs-num',x.a!=null?f2(x.a):'—'));tbody.append(tr)}
+    tb.append(thead,tbody);return tb};
+  if(mine.length)e.append(bidTable(mine));else e.append(el('p','cs-sub',sel.length?'None in this division yet.':'No bids awarded in this division yet.'));
+  if(oth.length){const sz=OTHERSZ[tab]||'Other size';e.append(el('div','cs-h',DIVNAME[tab].replace(/\s*(Small|Medium)$/,'')+' '+sz+' · '+oth.length+' bid'+(oth.length===1?'':'s')));e.append(bidTable(oth))}
 });
 function highWhere(n){return String(n||'').replace(/^20\d\d-\d\d high at /,'').replace(/ \((.*)\)$/,' · $1')}
 function compChips(r){const ch=[];
