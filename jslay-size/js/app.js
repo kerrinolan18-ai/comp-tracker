@@ -78,7 +78,7 @@ function season(r,P){
   return null;
 }
 const WK=2;
-function wscore(avg,n,m){if(avg==null)return null;n=n||0;return (n*avg+WK*m)/(n+WK)}
+function wscore(avg,n,m){return avg==null?null:avg}
 function dsTokens(e){const v=e.closest('.cs-view');const i=v&&v.querySelector('.cs-dsearch');const q=(i&&i.value||'').trim().toLowerCase();return q?q.split(/\s+/):[]}
 function dsMatch(r,toks){if(!toks.length)return true;const h=[r.program,r.team,r.location].filter(Boolean).join(' ').toLowerCase();const hs=h.replace(/[^a-z0-9]/g,'');return toks.every(t=>h.includes(t)||hs.includes(t.replace(/[^a-z0-9]/g,'')))}
 document.querySelectorAll('.cs-dsearch').forEach(i=>i.addEventListener('input',()=>dash.draw('division')));
@@ -150,7 +150,7 @@ dash.draw('takeaway',e=>{
   const tab=e.dataset.tab;if(['teams','results_2627','competitions'].some(id=>dash.data(id).status!=='ok')){e.textContent='—';return}
   const D=divisionRows(tab);const us=D.now.find(x=>x.r.ours);
   e.replaceChildren();
-  if(us){e.append(document.createTextNode(TNM+' ranks '),el('b',null,ord(us.rank)),document.createTextNode(' of '+D.now.length+' teams with a 2026-27 score in '+DIVNAME[tab]+' by weighted average ('),el('b',null,f2(us.w)),document.createTextNode('; season average '+f2(us.s.avg)),
+  if(us){e.append(document.createTextNode(TNM+' ranks '),el('b',null,ord(us.rank)),document.createTextNode(' of '+D.now.length+' teams with a 2026-27 score in '+DIVNAME[tab]+' by average ('),el('b',null,f2(us.w)),document.createTextNode(''),
     document.createTextNode(us.s.manual.length?' from non-Varsity '+us.s.manual.map(m=>(COMPN[m.comp]||m.comp)+', '+(COMPD[m.comp]||'')).join('; ')+'; no Varsity score yet). ':' from '+us.s.n+' Varsity event'+(us.s.n>1?'s':'')+'). '))}
   else e.append(document.createTextNode(TNM+' has no 2026-27 score yet. '));
   const N=compList(tab,'NCA');const inDiv=N.filter(x=>x.r.in_division);const sc=inDiv.filter(x=>x.a!=null);const pos=sc.findIndex(x=>x.r.ours);
@@ -165,17 +165,17 @@ dash.draw('division',e=>{
   e.replaceChildren();
   if(toks.length){const n=D.now.length+D.last.length+D.none.length;e.append(el('p','cs-sub',n?n+' team'+(n>1?'s':'')+' match “'+toks.join(' ')+'”.':'No teams in this division match “'+toks.join(' ')+'”.'))}
   infoRow(e,
-    el('p',null,'This season and last season are kept separate. “This season” ranks every D1 Elite team in '+DIVNAME[tab]+' that has a 2026-27 score by a weighted score: its average event score this season, pulled toward the division average by the equivalent of '+WK+' events, so a team with one high score does not outrank a team that scored almost as high across many events. The weighted average is shown in large type, with the plain average below it. Varsity events count for every team; JSlay’s non-Varsity TSN score counts until it has a Varsity score. Green is how far the average is above the team’s lowest 2026-27 score, red how far below its highest. Tap any team name for its overview.'),
+    el('p',null,'This season and last season are kept separate. “This season” ranks every D1 Elite team in '+DIVNAME[tab]+' that has a 2026-27 score by its average event score this season. Varsity events count for every team; JSlay’s non-Varsity TSN score counts until it has a Varsity score. Green is how far the average is above the team’s lowest 2026-27 score, red how far below its highest. Tap any team name for its overview.'),
     el('p',null,'“Last season” lists teams on a team list or the Division Teams sheet that have not competed yet this season, with their 2025-26 average. Dashed cards were in a different division last season. Amber cards may decline bids. '+(tab==='JMed'?'Small teams are left out; teams with no known size are tagged. This tab matches the JSlay tab on the main dashboard.':'Medium teams are left out; teams with no known size are included and tagged. JSlay is listed with its current size (Medium) but ranked with the Small teams, to show where it would stand.')));
   const secN=el('details','cs-sec cs-now');secN.open=true;secN.append(el('summary','cs-h','This season · 2026-27 · '+D.now.length+' teams'));
   if(!D.now.length)secN.append(el('p','cs-sub','No 2026-27 scores yet.'));
   for(const x of D.now)secN.append(teamCard(x.r,x,D.P));e.append(secN);
   if(D.last.length){const secL=el('details','cs-sec');secL.open=true;secL.append(el('summary','cs-h','Last season · 2025-26 · not yet competed this season · '+D.last.length));for(const r of D.last)secL.append(lastCard(r));e.append(secL)}
-  {const us=D.now.find(x=>x.r.ours);if(us)pinUs(e,TNM,ord(us.rank)+' of '+D.now.length,f2(us.w),'weighted avg');}
+  {const us=D.now.find(x=>x.r.ours);if(us)pinUs(e,TNM,ord(us.rank)+' of '+D.now.length,f2(us.w),'avg');}
   if(D.none.length){const d=el('details','cs-card cs-detail');d.append(el('summary',null,D.none.length+' teams with no 2026-27 score yet and no 2025-26 scores loaded in this research view'));for(const r of D.none)d.append(lastCard(r));e.append(d)}
 });
 function topThree(tab,D){
-  const box=el('div','cs-card cs-top3');box.append(el('div','cs-h0','Top 3 this season · '+DIVNAME[tab]),el('div','cs-sub cs-small','Ranked by weighted average'));
+  const box=el('div','cs-card cs-top3');box.append(el('div','cs-h0','Top 3 this season · '+DIVNAME[tab]),el('div','cs-sub cs-small','Ranked by average'));
   if(!D.now.length){box.append(el('p','cs-sub','No 2026-27 scores yet.'));return box}
   const us=D.now.find(x=>x.r.ours);const top=D.now.slice(0,3);
   const ol=el('div','cs-top3-list');
@@ -273,7 +273,7 @@ function teamCard(r,x,P){
       d.append(evtBlock((COMPN[mr.comp]||mr.comp)+' (non-Varsity)',COMPD[mr.comp]||'',mr.place,'',mr.es,rd,null,null))}
     m.append(d)}
   row.append(m);
-  const sc=el('div','cs-score');if(x.w!=null)sc.append(el('div','cs-big',f2(x.w)),el('div','cs-sub','weighted avg · '+s.n+' event'+(s.n>1?'s':'')),el('div','cs-sub cs-small','avg '+f2(s.avg)));else sc.append(el('div','cs-big',f2(s.avg)),el('div','cs-sub','avg · '+s.n+' event'+(s.n>1?'s':'')));
+  const sc=el('div','cs-score');sc.append(el('div','cs-big',f2(s.avg)),el('div','cs-sub','avg · '+s.n+' event'+(s.n>1?'s':'')));
   row.append(sc);c.append(row);return c;
 }
 function lastCard(r){
@@ -408,11 +408,11 @@ function bidView(e,tab,comp,sec){
   const hrow=el('div','cs-ov-hrow');hrow.append(el('div','cs-h','Competing · '+elig.length+' teams'));
   const d=el('details','cs-info cs-ov-info');const sm=el('summary');sm.setAttribute('aria-label','How this works');
   const w=el('div','cs-ipop');d.append(sm,w);w.append(mark(el('p',null,info[0].scope),'bidinfo','scope',info[0].key),el('p',null,'Each box: the number of bids available; the bid line, the lowest score that would win that bid today if every team here scored its 2026-27 Varsity average (teams with no 2026-27 score left out); how far '+TNM+'’s average is above (+) or below (−) that line'+((BL[0]&&/non-Varsity/.test(BL[0].our_src||''))?' (from TSN, a non-Varsity event, until '+TNM+' has a Varsity score)':'')+'; and how often '+TNM+' won that bid in 10,000 simulated competitions built from 2026-27 scores only'+(P[0]&&P[0].confidence?' ('+P[0].confidence.toLowerCase()+' confidence)':'')+'.'),
-    el('p',null,'Teams are listed by weighted season average: the average event score pulled toward this field’s average by the equivalent of '+WK+' events, so one high score does not outrank a steadier record. Grey numbers are last season’s, for teams with no 2026-27 score yet. A team that already holds a bid can only compete for a better one. Amber cards may decline bids; they stay in the list and are left out of the chances.'));
+    el('p',null,'Teams are listed by season average. Grey numbers are last season’s, for teams with no 2026-27 score yet. A team that already holds a bid can only compete for a better one. Amber cards may decline bids; they stay in the list and are left out of the chances.'));
   hrow.append(d);e.append(hrow);
   const sortF=(a,b)=>((b.__w.cur)-(a.__w.cur))||((b.__w.v!=null)-(a.__w.v!=null))||((b.__w.v||0)-(a.__w.v||0));
   const ES=elig.sort(sortF);ES.forEach((f,k)=>e.append(bidCard(f,tab,false,k+1)));
-  {const k=ES.findIndex(f=>f.ours);if(k>=0)pinUs(e,TNM,ord(k+1)+' of '+ES.length,f2(ES[k].__w.v),'weighted '+ES[k].__w.lab)}
+  {const k=ES.findIndex(f=>f.ours);if(k>=0)pinUs(e,TNM,ord(k+1)+' of '+ES.length,f2(ES[k].__w.v),ES[k].__w.lab)}
   const hd=el('details','cs-sec cs-heldsec');hd.append(el('summary','cs-h','Already received '+(sel==='all'?'a bid':'this bid or better')+' · '+held.length));
   if(!held.length)hd.append(el('p','cs-sub','None of the teams here hold a bid yet.'));
   for(const f of held.sort(sortF))hd.append(bidCard(f,tab,true));e.append(hd);
@@ -451,7 +451,7 @@ function bidCard(f,tab,isHeld,rank){
   {const sh=seasonSheet(f.ent,f.program,f.team,f.comp);if(sh)m.append(sh)}
   row.append(m);const s=el('div','cs-score');
   const h=f.__w||{v:null};
-  if(h.v!=null)s.append(el('div','cs-big'+(h.cur?'':' cs-dim'),f2(h.v)),el('div','cs-sub','weighted '+h.lab),el('div','cs-sub cs-small','avg '+f2(h.a)));
+  if(h.v!=null)s.append(el('div','cs-big'+(h.cur?'':' cs-dim'),f2(h.v)),el('div','cs-sub',h.lab));
   else s.append(el('div','cs-sub','no scores found'));
   row.append(s);c.append(row);return c;
 }
@@ -591,7 +591,7 @@ dash.draw('last',e=>{
   const sec=e.closest('.cs-team');const f=(sec.querySelector('.cs-lastsel')||{}).value||'ALL';
   const L=dash.data('last_season').data.filter(r=>r.tab===tab);
   e.replaceChildren();
-  infoRow(e,el('p',null,(tab==='JMed'?'Last season’s D1 Elite teams in Level 4 Junior Flex Medium, as on the main dashboard. “All comps”':'Last season’s Level 4 Junior Flex teams that are Small (or size unknown) this season, plus last season’s Small teams. 2025-26 records cover every Varsity event last season. “All comps”')+' ranks by a weighted 2025-26 score: the season average of event scores (The Summit included), pulled toward the division average by the equivalent of '+WK+' events; the weighted score is shown in large type, with the plain season average and the highest single performance score below it. A single competition ranks by event score; “All Nationals” ranks by the best event score at Jamfest, CHEERSPORT or NCA. “Size Change” marks teams that were Medium last season. Grey “Not seen yet this season”: no 2026-27 Varsity score, not on the Champs or NCA team list and not on the Division Teams sheet. Dashed cards were in a different division last season. Amber cards may decline bids.'));
+  infoRow(e,el('p',null,(tab==='JMed'?'Last season’s D1 Elite teams in Level 4 Junior Flex Medium, as on the main dashboard. “All comps”':'Last season’s Level 4 Junior Flex teams that are Small (or size unknown) this season, plus last season’s Small teams. 2025-26 records cover every Varsity event last season. “All comps”')+' ranks by the 2025-26 season average of event scores (The Summit included), with the highest single performance score below it. A single competition ranks by event score; “All Nationals” ranks by the best event score at Jamfest, CHEERSPORT or NCA. “Size Change” marks teams that were Medium last season. Grey “Not seen yet this season”: no 2026-27 Varsity score, not on the Champs or NCA team list and not on the Division Teams sheet. Dashed cards were in a different division last season. Amber cards may decline bids.'));
   const C=f==='ALL'||f==='NAT'?null:(f==='YE'?yeInfo(tab):LCOMP[f]);
   let rows;
   if(f==='ALL'){const pool=L.filter(r=>r.same_division&&r.avg_2526!=null);const m=pool.length?pool.reduce((a,r)=>a+r.avg_2526,0)/pool.length:0;
@@ -619,7 +619,7 @@ dash.draw('last',e=>{
     let cvC=C;if(f==='NAT'){let b=null;for(const it of [LCOMP.JAM,LCOMP.CS,LCOMP.NCA])if(r[it[1]]!=null&&(b==null||r[it[1]]>r[b[1]]))b=it;cvC=b}
     if(cvC&&r[cvC[0]]){const L=evLinks(r[cvC[0]+'_video'],safeUrl(r.video)?{url:r.video,label:vl(r.video_label||((r.high_comp||'')+(r.high_date?' · '+r.high_date:'')))}:null,'last_season',cvC[0]+'_video',r.key);const ig=link(r.instagram,'Instagram','last_season','instagram',r.key);if(ig)L.append(ig);if(L.childNodes.length)m.append(L)}
     else links(m,r,'last_season');
-    row.append(m);const s=el('div','cs-score');if(x.w!=null)s.append(el('div','cs-big',Number(x.w).toFixed(2)),el('div','cs-sub','weighted '+x.lab),el('div','cs-sub cs-small','avg '+Number(x.sc).toFixed(2)));else s.append(el('div','cs-big',x.sc==null?'—':Number(x.sc).toFixed(2)),el('div','cs-sub',x.lab));if(x.hi!=null)s.append(el('div','cs-sub cs-small','high '+Number(x.hi).toFixed(2)));row.append(s);
+    row.append(m);const s=el('div','cs-score');s.append(el('div','cs-big',x.sc==null?'—':Number(x.sc).toFixed(2)),el('div','cs-sub',x.lab));if(x.hi!=null)s.append(el('div','cs-sub cs-small','high '+Number(x.hi).toFixed(2)));row.append(s);
     c.append(row);e.append(c);
   });
 });
