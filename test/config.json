@@ -11,6 +11,42 @@
    "bids": "summit",
    "field": "posted",
    "test": true
+  },
+  {
+   "tab": "Y2K",
+   "comp": "CHAMPS",
+   "eid": "16156325",
+   "event": "America's Best Grand Nationals",
+   "dates": "Dec 12-13, 2026",
+   "program": "Cheer Extreme - Raleigh",
+   "team": "Lulu",
+   "bids": "youth",
+   "field": "posted",
+   "test": true
+  },
+  {
+   "tab": "C3",
+   "comp": "CHAMPS",
+   "eid": "16156043",
+   "event": "Aloha Gatlinburg Showdown",
+   "dates": "Dec 12-13, 2026",
+   "program": "Hive Athletics",
+   "team": "Blackout",
+   "bids": "summit",
+   "field": "posted",
+   "test": true
+  },
+  {
+   "tab": "Blush",
+   "comp": "CHAMPS",
+   "eid": "16156075",
+   "event": "Spirit Sports Worcester Nationals",
+   "dates": "Dec 12-13, 2026",
+   "program": "Adirondack Athletics",
+   "team": "Wildfire",
+   "bids": "summit",
+   "field": "posted",
+   "test": true
   }
  ]
 }

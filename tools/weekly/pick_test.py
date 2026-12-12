@@ -1,7 +1,7 @@
 """Test weekends only: picks one two-day event and stand-in team per tab from posted Day 1 results, and keeps earlier picks.
 Usage: python3 pick_test.py RAW.txt EVENTS.txt test/config.json
   EVENTS: lines eid|title|start|end (from listEvents)
-A stand-in is the team in 2nd place after Day 1 in a division like ours with 3+ teams (so there is a place to move up to and to hold)."""
+A stand-in is the team in 2nd place after Day 1 in a division like ours, preferring a competition no other tab uses, then 3+ teams; 2-team divisions count when nothing bigger has posted (Dec 12, 2026)."""
 import json, re, sys, collections, os, datetime
 RAW, EV, CFG = sys.argv[1:4]
 DIV = {'Y2K': r'^L2 Youth - Flex( - Small)?$', 'J3': r'^L3 Junior( - Small)?$', 'JSlay': r'^L4 Junior - Flex( - Medium)?$', 'C3': r'^L3 Senior Coed( - Small)?$', 'Blush': r'^L1 Junior( - Small)?$'}
@@ -30,12 +30,12 @@ for tab, rx in DIV.items():
     used = {e['eid'] for e in cfg['entries']}
     best = None
     for (eid, div), teams in d1.items():
-        if not re.match(rx, div) or len(teams) < 3: continue
-        cand = (eid not in used, len(teams))
+        if not re.match(rx, div) or len(teams) < 2: continue
+        cand = (eid not in used, len(teams) >= 3, len(teams))   # a different event first, then 3+ teams, then the biggest field
         if best is None or cand > best[3]: best = (eid, div, teams, cand)
     if not best: continue
     eid, div, teams, _ = best
-    teams.sort(reverse=True); ps, prog, team = teams[1]
+    teams.sort(reverse=True); ps, prog, team = teams[1]   # 2nd after Day 1
     t, lab = titles.get(eid, ('Varsity event ' + eid, ''))
     cfg['entries'].append(dict(tab=tab, comp='CHAMPS', eid=eid, event=re.sub(r'^20\d\d ', '', t), dates=lab,
                                program=prog, team=team, bids=POOL[tab], field='posted', test=True))
