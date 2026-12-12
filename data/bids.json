@@ -123,9 +123,9 @@
 "comp": "NCA",
 "bid": "At-Large",
 "available": "1 (division winner)",
-"prob": 0.058,
+"prob": 0.064,
 "status": "ok",
-"note": "J3 uses its TSN (Nov 21, 2026) non-Varsity average, with extra uncertainty. 12 of 25 competitors have a 2026-27 score; the rest are drawn from this season's spread in their level.",
+"note": "J3 uses its TSN (Nov 21, 2026) non-Varsity average, with extra uncertainty. 12 of 24 competitors have a 2026-27 score; the rest are drawn from this season's spread in their level.",
 "already_holds": false,
 "confidence": "Low",
 "basis": "non-Varsity"
@@ -136,9 +136,9 @@
 "comp": "NCA",
 "bid": "Any bid",
 "available": "",
-"prob": 0.058,
+"prob": 0.064,
 "status": "ok",
-"note": "J3 uses its TSN (Nov 21, 2026) non-Varsity average, with extra uncertainty. 12 of 25 competitors have a 2026-27 score; the rest are drawn from this season's spread in their level.",
+"note": "J3 uses its TSN (Nov 21, 2026) non-Varsity average, with extra uncertainty. 12 of 24 competitors have a 2026-27 score; the rest are drawn from this season's spread in their level.",
 "already_holds": false,
 "confidence": "Low",
 "basis": "non-Varsity"
