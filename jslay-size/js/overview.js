@@ -35,7 +35,7 @@ fn:(teams,results,manual,competitions,bids,bidlines,lastcomp,last_season,nat2526
     const now=[];
     for(const r of teams.filter(x=>x.tab===t)){let xs=results.filter(p=>p.key.startsWith(r.key+'|')&&p.es!=null).map(p=>Number(p.es));if(!xs.length&&r.ours)xs=manFor(t);
       if(xs.length)now.push({r,avg:xs.reduce((a,b)=>a+b,0)/xs.length,n:xs.length})}
-    const m=now.length?now.reduce((a,x)=>a+x.avg,0)/now.length:0;now.forEach(x=>{x.w=(x.n*x.avg+2*m)/(x.n+2)});now.sort((a,b)=>b.w-a.w||b.avg-a.avg);
+    const m=now.length?now.reduce((a,x)=>a+x.avg,0)/now.length:0;now.forEach(x=>{x.w=x.avg});now.sort((a,b)=>b.w-a.w||b.avg-a.avg);
     const ui=now.findIndex(x=>x.r.ours);
     set('div','n',sz,String(now.length));
     if(now[0])set('div','top',sz,f2(now[0].avg)+' · '+now[0].r.team);
