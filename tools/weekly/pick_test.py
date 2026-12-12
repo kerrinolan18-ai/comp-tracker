@@ -4,8 +4,8 @@ Usage: python3 pick_test.py RAW.txt EVENTS.txt test/config.json
 A stand-in is the team in 2nd place after Day 1 in a division like ours with 3+ teams (so there is a place to move up to and to hold)."""
 import json, re, sys, collections, os, datetime
 RAW, EV, CFG = sys.argv[1:4]
-DIV = {'Y2K': r'^L2 Youth - Flex( - Small)?$', 'J3': r'^L3 Junior( - Small)?$', 'JSlay': r'^L4 Junior - Flex( - Medium)?$', 'C3': r'^L3 Senior Coed( - Small)?$'}
-POOL = {'Y2K': 'youth', 'J3': 'summit', 'JSlay': 'summit', 'C3': 'summit'}
+DIV = {'Y2K': r'^L2 Youth - Flex( - Small)?$', 'J3': r'^L3 Junior( - Small)?$', 'JSlay': r'^L4 Junior - Flex( - Medium)?$', 'C3': r'^L3 Senior Coed( - Small)?$', 'Blush': r'^L1 Junior( - Small)?$'}
+POOL = {'Y2K': 'youth', 'J3': 'summit', 'JSlay': 'summit', 'C3': 'summit', 'Blush': 'summit'}
 cfg = json.load(open(CFG)) if os.path.exists(CFG) else {'entries': []}
 have = {e['tab'] for e in cfg['entries']}
 titles = {}
@@ -26,11 +26,15 @@ for ln in open(RAW, encoding='utf-8'):
     except ValueError: pass
 for tab, rx in DIV.items():
     if tab in have: continue
+    # spread our tabs across different competitions where possible (Kerri, Dec 12, 2026: test several teams at different events the same weekend)
+    used = {e['eid'] for e in cfg['entries']}
     best = None
     for (eid, div), teams in d1.items():
-        if re.match(rx, div) and len(teams) >= 3 and (best is None or len(teams) > len(best[2])): best = (eid, div, teams)
+        if not re.match(rx, div) or len(teams) < 3: continue
+        cand = (eid not in used, len(teams))
+        if best is None or cand > best[3]: best = (eid, div, teams, cand)
     if not best: continue
-    eid, div, teams = best
+    eid, div, teams, _ = best
     teams.sort(reverse=True); ps, prog, team = teams[1]
     t, lab = titles.get(eid, ('Varsity event ' + eid, ''))
     cfg['entries'].append(dict(tab=tab, comp='CHAMPS', eid=eid, event=re.sub(r'^20\d\d ', '', t), dates=lab,

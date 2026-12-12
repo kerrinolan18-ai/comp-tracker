@@ -65,7 +65,9 @@ for ln in open(RAW, encoding='utf-8'):
     k = (eid, div, nz(prog), ncore(team))
     meta[k] = (prog, team)
     slot = 'd1' if rnd in DAY1 else ('d2' if rnd in DAY2 else 'other')
-    res[k][slot] = dict(ps=ps, ded=ded, es=es, rank=int(rk) if rk.isdigit() else None, round=rnd,
+    try: raw = float(p[9])
+    except (ValueError, IndexError): raw = None
+    res[k][slot] = dict(ps=ps, ded=ded, es=es, raw=raw, rank=int(rk) if rk.isdigit() else None, round=rnd,
                         video=('https://tv.varsity.com/events/%s/videos?playing=%s' % (eid, vid)) if vid else '')
 
 def two_day(eid, div):
@@ -82,6 +84,9 @@ def team_state(k):
             out['final'] = es if es and es >= 50 else round(W1 * r['d1']['ps'] + (1 - W1) * r['d2']['ps'], 4)
         elif 'd1' in r:
             out['partial'] = r['d1']['ps']
+        if 'd1' in r and 'd2' not in r:   # shown beside the Day 1 score; not used in any ranking (Kerri, Dec 12, 2026)
+            out['typical'] = round(min(r['d1']['ps'] + D2_BASE + D2_DED * r['d1']['ded'], 100.0), 2)
+        out['w1'] = W1
     else:
         one = r.get('d2') or r.get('other')
         if one: out['d2'] = one; out['final'] = one['es'] if one['es'] and one['es'] >= 50 else one['ps']
@@ -225,7 +230,7 @@ def race_live(e, field, S, alloc, ui, pool):
         d1 = None
         if 'd1' in st:
             x = st['d1']; div46 = f['lv'] == 'L1'
-            raw = (x['ps'] + x['ded']) * (0.46 if div46 else 0.5)
+            raw = x.get('raw') if x.get('raw') is not None else (x['ps'] + x['ded']) * (0.46 if div46 else 0.5)
             d1 = dict(ps=round(x['ps'], 2), ded=round(x['ded'], 2), raw=round(raw, 2), rank=x.get('rank'), video=x.get('video', ''))
         rf.append(dict(id=f['id'], ent=b.get('ent'), program=f['program'], team=f['team'], division=f['division'], lv=f['lv'], h=f['h'],
                        passing=bool(b.get('passing')), ours_tab=(e['tab'] if f['ours'] else None), show=show, how=how, n=0,
@@ -275,7 +280,7 @@ for e in cfg['entries']:
         row['teams'] = teams
         row['place'] = place
         if row['status'] == 'day1':
-            row['targets'] = place_targets(us, [t for t in teams if not t['ours']], place)
+            pass   # Day 2 targets on the division page dropped (Kerri, Dec 12, 2026); the Bid race keeps its Day 2 ladder
     bl = bid_live(e, us_k) if us_k else None
     if bl: row['bids'] = bl
     OUTROWS.append(row)

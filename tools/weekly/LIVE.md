@@ -1,7 +1,10 @@
 # Live comp-weekend scores
 
 Started Dec 8, 2026 (Kerri). During our teams' Varsity comp weekends the Competitions tab > This season updates as Varsity posts scores:
-Waiting for scores → Day 1 posted (Day 2 targets, live division order, live bid chances) → Final (final order, projected bids until the Monday 7:30 PM CT reveal).
+Waiting for scores → Day 1 posted → Final.
+
+- **Division (Kerri, Dec 12, 2026):** ranked by Day 1 performance score, then by event score once Day 2 posts. Each tile has the site's video icons (Day 1; then Day 1 and Day 2 side by side), the score-sheet icon (raw, deductions, performance for each day, and the event-score math after Day 2) and, after Day 1 only, the team's typical Day 2 (reference only, never used to rank). No Day 2 targets on the division page.
+- **Bid race:** the Dec 11, 2026 redesign in Day 1 mode (live.json `bids.race`), including its "What Day 2 score gets <team> a bid?" ladder.
 
 Live updates go to the **website only** (the Claude dashboard refuses data changes while it is public). The page loads `data/live.json`
 (or `test/live.json` on the test page) without caching and checks again every 2 minutes, so open phones update on their own.
@@ -34,7 +37,7 @@ From 2025-26 two-day Varsity events (Level 2-4, 2,279 team pairs): Day 2 perform
 beats the team in that place in 50% ("even chance") and 80% ("likely") of 10,000 simulations.
 
 ## Test weekend (Dec 12-13, 2026)
-`pick_test.py` picks, for each of our divisions, the two-day event with the most teams in a division like ours and uses its 2nd place team after Day 1
+`pick_test.py` picks, for each of our divisions (Y2K, J3, JSlay, C3, Blush), a two-day event with 3+ teams in a division like ours, using a different event for each tab where possible (Kerri: test several teams at different competitions the same weekend), and uses its 2nd place team after Day 1
 as a stand-in (locked in `test/config.json` once picked). Test page: https://kerrinolan18-ai.github.io/comp-tracker/test/ (not linked, noindex).
 
 ## Bid race on comp weekend (Dec 11, 2026)
