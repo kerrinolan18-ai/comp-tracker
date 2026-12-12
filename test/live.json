@@ -10,9 +10,10 @@
    "us_program": "Tech Cheer - Cedar Park",
    "us_team": "Bullseye",
    "test": true,
-   "updated": "2026-12-12T14:40:30Z",
+   "updated": "2026-12-12T15:04:17Z",
    "status": "day1",
    "division": "L2 Youth - Flex - Small",
+   "pdf": "https://vtv-integration-function-prod.azurewebsites.net/api/FileDownload?fileId=aHR0cHM6Ly92YXJzaXR5amVua2luc3N0b3JhZ2UuYmxvYi5jb3JlLndpbmRvd3MubmV0L3ZhcnNpdHl0dnByb2QvZGl2aXNpb24tYXZlcmFnZXMtcmVwb3J0cy83Mjk5LzI2ODY0LURpdmlzaW9uLUF2ZXJhZ2VzLnBkZg%3D%3D",
    "two_day": true,
    "teams": [
     {
@@ -1615,9 +1616,10 @@
    "us_program": "Platinum Athletics Cheer",
    "us_team": "IMPAC",
    "test": true,
-   "updated": "2026-12-12T14:40:30Z",
+   "updated": "2026-12-12T15:04:17Z",
    "status": "day1",
    "division": "L3 Junior",
+   "pdf": "https://vtv-integration-function-prod.azurewebsites.net/api/FileDownload?fileId=aHR0cHM6Ly92YXJzaXR5amVua2luc3N0b3JhZ2UuYmxvYi5jb3JlLndpbmRvd3MubmV0L3ZhcnNpdHl0dnByb2QvZGl2aXNpb24tYXZlcmFnZXMtcmVwb3J0cy83MTA5LzE0Mzg1LURpdmlzaW9uLUF2ZXJhZ2VzLnBkZg%3D%3D",
    "two_day": true,
    "teams": [
     {
@@ -3429,7 +3431,7 @@
   }
  ],
  "meta": {
-  "updated": "2026-12-12T14:40:30Z",
+  "updated": "2026-12-12T15:04:17Z",
   "model": {
    "w1": 0.25,
    "base": 0.24,

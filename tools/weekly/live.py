@@ -45,6 +45,14 @@ ALLOC = {('CHAMPS', 'summit'): ns['alloc_summit_gn'], ('CHAMPS', 'youth'): ns['a
          ('NCA', 'summit'): ns['alloc_nationals_div'], ('NCA', 'youth'): ns['alloc_nationals_div']}
 
 cfg = json.load(open(CFG))
+# scoring PDF per division, written beside RAW by extract_live.py (eid|division|url)
+PDFS = {}
+try:
+    import os
+    for ln in open(os.path.join(os.path.dirname(os.path.abspath(RAW)), 'pdfs.txt'), encoding='utf-8'):
+        q = ln.rstrip('\n').split('|', 2)
+        if len(q) == 3 and q[2].startswith('https://'): PDFS[(q[0], q[1])] = q[2]
+except OSError: pass
 COMP = jl('competitions.json'); BF = jl('bidfield.json'); BI = jl('bidinfo.json')
 
 # ---- posted results ----
@@ -265,6 +273,7 @@ for e in cfg['entries']:
             st = team_state(k); st['ours'] = (k == us_k); teams.append(st)
         us = next(t for t in teams if t['ours'])
         row['division'] = div
+        row['pdf'] = PDFS.get((us_k[0], div), '')
         row['two_day'] = two_day(us_k[0], div)
         if 'final' in us: row['status'] = 'final'
         elif 'd1' in us: row['status'] = 'day1'

@@ -33,12 +33,15 @@ window.lvCrawl=async function(eid){
           const vid=(row.action&&row.action.mergeParams&&row.action.mergeParams.playing)||'';
           out.push([eid,d.division,rr,rk,pg,tm,ded,ps,es,rs,vid,title].join('|')); } } } } }
   return out};
+// Scoring PDF per division (Varsity's results page, redesigned Dec 2026): {division title: pdf url}
+window.lvPdfs=async function(eid){const h=await fetch('https://tv.varsity.com/events/'+eid+'/results').then(r=>r.ok?r.text():'').catch(()=>'');
+  const t=h.replace(/\\\\"/g,'"').replace(/\\"/g,'"');const out={};const re=/"title":"([^"]+)","badgeLabel":"[^"]*","pdfUrl":"(https:[^"]+)"/g;let m;while((m=re.exec(t)))out[m[1]]=m[2];return out};
 window.liveStart=async function(mode){
   const pt=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Los_Angeles'}));const month=pt.getFullYear()+'-'+String(pt.getMonth()+1).padStart(2,'0')+'-01';
   const meta=await lvEvents(month);const now=Date.now();let ids;
   if(mode==='champs') ids=Object.keys(meta).filter(id=>/champs|all star championships/i.test(meta[id].title)&&/grand nationals/i.test(meta[id].title)&&/2026-12-(19|20)/.test(meta[id].start));
   else ids=Object.keys(meta).filter(id=>{const s=Date.parse(meta[id].start),e=Date.parse(meta[id].end);return meta[id].days>=2&&s-6*36e5<=now&&now<=e+6*36e5});
-  window._lv={done:false,ids,meta,lines:[]};
-  (async()=>{for(const id of ids){try{_lv.lines.push(...await lvCrawl(id))}catch(e){}}_lv.done=true})();
+  window._lv={done:false,ids,meta,lines:[],pdfs:[]};
+  (async()=>{for(const id of ids){try{_lv.lines.push(...await lvCrawl(id))}catch(e){}try{const p=await lvPdfs(id);for(const d in p)_lv.pdfs.push(id+'|'+d+'|'+p[d])}catch(e){}}_lv.done=true})();
   return ids.map(id=>id+' · '+meta[id].title+' · '+meta[id].start+' to '+meta[id].end)};
-window.liveDump=()=>'##RESULTS\n'+_lv.lines.join('\n')+'\n##EVENTS\n'+_lv.ids.map(id=>[id,_lv.meta[id].title,_lv.meta[id].start,_lv.meta[id].end].join('|')).join('\n')+'\n##END\n'+'#'.repeat(60000);
+window.liveDump=()=>'##RESULTS\n'+_lv.lines.join('\n')+'\n##EVENTS\n'+_lv.ids.map(id=>[id,_lv.meta[id].title,_lv.meta[id].start,_lv.meta[id].end].join('|')).join('\n')+'\n##PDFS\n'+_lv.pdfs.join('\n')+'\n##END\n'+'#'.repeat(60000);
