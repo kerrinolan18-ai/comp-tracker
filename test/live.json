@@ -10,7 +10,7 @@
    "us_program": "ATA Lake Norman",
    "us_team": "Blackout",
    "test": true,
-   "updated": "2026-12-13T03:36:22Z",
+   "updated": "2026-12-13T15:13:48Z",
    "status": "day1",
    "division": "L3 Junior",
    "pdf": "https://vtv-integration-function-prod.azurewebsites.net/api/FileDownload?fileId=aHR0cHM6Ly92YXJzaXR5amVua2luc3N0b3JhZ2UuYmxvYi5jb3JlLndpbmRvd3MubmV0L3ZhcnNpdHl0dnByb2QvZGl2aXNpb24tYXZlcmFnZXMtcmVwb3J0cy83MDY1LzE0Mzg1LURpdmlzaW9uLUF2ZXJhZ2VzLnBkZg%3D%3D",
@@ -1450,7 +1450,7 @@
    "us_program": "Cheer Extreme - Raleigh",
    "us_team": "Lulu",
    "test": true,
-   "updated": "2026-12-13T03:36:22Z",
+   "updated": "2026-12-13T15:13:48Z",
    "status": "day1",
    "division": "L2 Youth - Flex",
    "pdf": "https://vtv-integration-function-prod.azurewebsites.net/api/FileDownload?fileId=aHR0cHM6Ly92YXJzaXR5amVua2luc3N0b3JhZ2UuYmxvYi5jb3JlLndpbmRvd3MubmV0L3ZhcnNpdHl0dnByb2QvZGl2aXNpb24tYXZlcmFnZXMtcmVwb3J0cy83MDgwLzE0NDE5LURpdmlzaW9uLUF2ZXJhZ2VzLnBkZg%3D%3D",
@@ -1568,7 +1568,7 @@
       "score": 97.18,
       "how": "day1",
       "d1": 97.0,
-      "video": ""
+      "video": "https://tv.varsity.com/events/16156325/videos?playing=16601615"
      },
      {
       "program": "Cheer Athletics Rockwall",
@@ -1799,7 +1799,7 @@
       "score": 94.5,
       "how": "day1",
       "d1": 93.5333,
-      "video": ""
+      "video": "https://tv.varsity.com/events/16156325/videos?playing=16600655"
      },
      {
       "program": "Tribe Cheer",
@@ -2219,13 +2219,13 @@
        "holds": "",
        "passing": false,
        "ours_tab": null,
-       "video": "",
+       "video": "https://tv.varsity.com/events/16156325/videos?playing=16601615",
        "d1": {
         "ps": 97.0,
         "ded": 0.0,
         "raw": 48.5,
         "rank": 1,
-        "video": ""
+        "video": "https://tv.varsity.com/events/16156325/videos?playing=16601615"
        },
        "fp": 0.0,
        "pp": 0.299,
@@ -2300,13 +2300,13 @@
        "holds": "",
        "passing": false,
        "ours_tab": null,
-       "video": "",
+       "video": "https://tv.varsity.com/events/16156325/videos?playing=16600655",
        "d1": {
         "ps": 93.53,
         "ded": 1.0,
         "raw": 47.27,
         "rank": 4,
-        "video": ""
+        "video": "https://tv.varsity.com/events/16156325/videos?playing=16600655"
        },
        "fp": 0.0,
        "pp": 0.001,
@@ -2604,7 +2604,7 @@
    "us_program": "Hive Athletics",
    "us_team": "Blackout",
    "test": true,
-   "updated": "2026-12-13T03:36:22Z",
+   "updated": "2026-12-13T15:13:48Z",
    "status": "day1",
    "division": "L3 Senior Coed",
    "pdf": "https://vtv-integration-function-prod.azurewebsites.net/api/FileDownload?fileId=aHR0cHM6Ly92YXJzaXR5amVua2luc3N0b3JhZ2UuYmxvYi5jb3JlLndpbmRvd3MubmV0L3ZhcnNpdHl0dnByb2QvZGl2aXNpb24tYXZlcmFnZXMtcmVwb3J0cy83MDY1LzE0Mzg4LURpdmlzaW9uLUF2ZXJhZ2VzLnBkZg%3D%3D",
@@ -4024,7 +4024,7 @@
    "us_program": "Adirondack Athletics",
    "us_team": "Wildfire",
    "test": true,
-   "updated": "2026-12-13T03:36:22Z",
+   "updated": "2026-12-13T15:13:48Z",
    "status": "day1",
    "division": "L1 Junior",
    "pdf": "https://vtv-integration-function-prod.azurewebsites.net/api/FileDownload?fileId=aHR0cHM6Ly92YXJzaXR5amVua2luc3N0b3JhZ2UuYmxvYi5jb3JlLndpbmRvd3MubmV0L3ZhcnNpdHl0dnByb2QvZGl2aXNpb24tYXZlcmFnZXMtcmVwb3J0cy83MzE1LzE0MzgzLURpdmlzaW9uLUF2ZXJhZ2VzLnBkZg%3D%3D",
@@ -4300,7 +4300,7 @@
       "score": 95.1,
       "how": "day1",
       "d1": 94.8833,
-      "video": ""
+      "video": "https://tv.varsity.com/events/16156075/videos?playing=16608757"
      },
      {
       "program": "Primetime Allstars",
@@ -4811,13 +4811,13 @@
        "holds": "",
        "passing": false,
        "ours_tab": null,
-       "video": "",
+       "video": "https://tv.varsity.com/events/16156075/videos?playing=16608757",
        "d1": {
         "ps": 94.88,
         "ded": 0.05,
         "raw": 47.47,
         "rank": 4,
-        "video": ""
+        "video": "https://tv.varsity.com/events/16156075/videos?playing=16608757"
        },
        "fp": 0.004,
        "pp": 0.0,
@@ -5412,7 +5412,7 @@
    "us_program": "ATA",
    "us_team": "J-Force",
    "test": true,
-   "updated": "2026-12-13T03:36:22Z",
+   "updated": "2026-12-13T15:13:48Z",
    "status": "day1",
    "division": "L4 Junior - Flex - Medium",
    "pdf": "https://vtv-integration-function-prod.azurewebsites.net/api/FileDownload?fileId=aHR0cHM6Ly92YXJzaXR5amVua2luc3N0b3JhZ2UuYmxvYi5jb3JlLndpbmRvd3MubmV0L3ZhcnNpdHl0dnByb2QvZGl2aXNpb24tYXZlcmFnZXMtcmVwb3J0cy83MDgzLzI3NTkzLURpdmlzaW9uLUF2ZXJhZ2VzLnBkZg%3D%3D",
@@ -7818,7 +7818,7 @@
   }
  ],
  "meta": {
-  "updated": "2026-12-13T03:36:22Z",
+  "updated": "2026-12-13T15:13:48Z",
   "model": {
    "w1": 0.25,
    "base": 0.24,
