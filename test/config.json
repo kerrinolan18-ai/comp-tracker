@@ -47,6 +47,18 @@
    "bids": "summit",
    "field": "posted",
    "test": true
+  },
+  {
+   "tab": "JSlay",
+   "comp": "CHAMPS",
+   "eid": "16156114",
+   "event": "ASC Battle Under the Big Top Grand Nationals",
+   "dates": "Dec 12-13, 2026",
+   "program": "ATA",
+   "team": "J-Force",
+   "bids": "summit",
+   "field": "posted",
+   "test": true
   }
  ]
 }
