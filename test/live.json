@@ -10,8 +10,8 @@
    "us_program": "ATA Lake Norman",
    "us_team": "Blackout",
    "test": true,
-   "updated": "2026-12-13T16:11:44Z",
-   "status": "day1",
+   "updated": "2026-12-13T17:10:46Z",
+   "status": "final",
    "division": "L3 Junior",
    "pdf": "https://vtv-integration-function-prod.azurewebsites.net/api/FileDownload?fileId=aHR0cHM6Ly92YXJzaXR5amVua2luc3N0b3JhZ2UuYmxvYi5jb3JlLndpbmRvd3MubmV0L3ZhcnNpdHl0dnByb2QvZGl2aXNpb24tYXZlcmFnZXMtcmVwb3J0cy83MDY1LzE0Mzg1LURpdmlzaW9uLUF2ZXJhZ2VzLnBkZg%3D%3D",
    "two_day": true,
@@ -28,10 +28,18 @@
       "round": "Prelims",
       "video": "https://tv.varsity.com/events/16156043/videos?playing=16587658"
      },
-     "partial": 96.1833,
-     "typical": 96.58,
+     "d2": {
+      "ps": 96.8667,
+      "ded": 0.0,
+      "es": 96.6959,
+      "raw": 48.4333,
+      "rank": 1,
+      "round": "Finals",
+      "video": ""
+     },
+     "final": 96.6959,
      "w1": 0.25,
-     "video": "https://tv.varsity.com/events/16156043/videos?playing=16587658",
+     "video": "",
      "ours": false,
      "ent": "live:J3|ACX|JUNIOR MAFIA",
      "place": 1
@@ -48,10 +56,18 @@
       "round": "Prelims",
       "video": "https://tv.varsity.com/events/16156043/videos?playing=16587985"
      },
-     "partial": 94.6333,
-     "typical": 96.45,
+     "d2": {
+      "ps": 95.7833,
+      "ded": 0.75,
+      "es": 95.4958,
+      "raw": 48.2667,
+      "rank": 2,
+      "round": "Finals",
+      "video": "https://tv.varsity.com/events/16156043/videos?playing=16616787"
+     },
+     "final": 95.4958,
      "w1": 0.25,
-     "video": "https://tv.varsity.com/events/16156043/videos?playing=16587985",
+     "video": "https://tv.varsity.com/events/16156043/videos?playing=16616787",
      "ours": true,
      "ent": "live:J3|ATA Lake Norman|Blackout",
      "place": 2
@@ -68,8 +84,16 @@
       "round": "Prelims",
       "video": "https://tv.varsity.com/events/16156043/videos?playing=16587345"
      },
-     "partial": 92.8667,
-     "typical": 93.11,
+     "d2": {
+      "ps": 91.9667,
+      "ded": 1.5,
+      "es": 92.1917,
+      "raw": 46.7333,
+      "rank": 3,
+      "round": "Finals",
+      "video": "https://tv.varsity.com/events/16156043/videos?playing=16616722"
+     },
+     "final": 92.1917,
      "w1": 0.25,
      "video": "https://tv.varsity.com/events/16156043/videos?playing=16587345",
      "ours": false,
@@ -81,9 +105,8 @@
    "bids": {
     "pool": "summit",
     "probs": {
-     "At-Large": 0.271,
-     "Full Paid": 0.019,
-     "Any bid": 0.29
+     "At-Large": 0.001,
+     "Any bid": 0.001
     },
     "field": 28,
     "unposted": 0,
@@ -167,6 +190,17 @@
      },
      {
       "program": "ACX",
+      "team": "JUNIOR MAFIA",
+      "division": "L3 Junior",
+      "ours": false,
+      "holds": 0,
+      "score": 96.6959,
+      "how": "final",
+      "d1": 96.1833,
+      "video": ""
+     },
+     {
+      "program": "ACX",
       "team": "HALO KATS",
       "division": "L2 Junior - Flex - Small",
       "ours": false,
@@ -186,17 +220,6 @@
       "how": "day1",
       "d1": 96.3333,
       "video": "https://tv.varsity.com/events/16156043/videos?playing=16604493"
-     },
-     {
-      "program": "ACX",
-      "team": "JUNIOR MAFIA",
-      "division": "L3 Junior",
-      "ours": false,
-      "holds": 0,
-      "score": 96.48,
-      "how": "day1",
-      "d1": 96.1833,
-      "video": "https://tv.varsity.com/events/16156043/videos?playing=16587658"
      },
      {
       "program": "ATA Lake Norman",
@@ -254,17 +277,6 @@
       "video": "https://tv.varsity.com/events/16156043/videos?playing=16613895"
      },
      {
-      "program": "ATA Lake Norman",
-      "team": "Blackout",
-      "division": "L3 Junior",
-      "ours": true,
-      "holds": 0,
-      "score": 95.99,
-      "how": "day1",
-      "d1": 94.6333,
-      "video": "https://tv.varsity.com/events/16156043/videos?playing=16587985"
-     },
-     {
       "program": "Twisters",
       "team": "Crush",
       "division": "L2 Junior - Flex - Medium",
@@ -296,6 +308,17 @@
       "how": "day1",
       "d1": 95.0,
       "video": "https://tv.varsity.com/events/16156043/videos?playing=16606091"
+     },
+     {
+      "program": "ATA Lake Norman",
+      "team": "Blackout",
+      "division": "L3 Junior",
+      "ours": true,
+      "holds": 0,
+      "score": 95.4958,
+      "how": "final",
+      "d1": 94.6333,
+      "video": "https://tv.varsity.com/events/16156043/videos?playing=16616787"
      },
      {
       "program": "A-Towne Athletics Elite",
@@ -365,17 +388,6 @@
      },
      {
       "program": "FAME NC",
-      "team": "VIPs",
-      "division": "L3 Junior",
-      "ours": false,
-      "holds": 0,
-      "score": 93.05,
-      "how": "day1",
-      "d1": 92.8667,
-      "video": "https://tv.varsity.com/events/16156043/videos?playing=16587345"
-     },
-     {
-      "program": "FAME NC",
       "team": "Prodigy",
       "division": "L2 Senior",
       "ours": false,
@@ -384,6 +396,17 @@
       "how": "day1",
       "d1": 91.6167,
       "video": "https://tv.varsity.com/events/16156043/videos?playing=16604052"
+     },
+     {
+      "program": "FAME NC",
+      "team": "VIPs",
+      "division": "L3 Junior",
+      "ours": false,
+      "holds": 0,
+      "score": 92.1917,
+      "how": "final",
+      "d1": 92.8667,
+      "video": "https://tv.varsity.com/events/16156043/videos?playing=16587345"
      },
      {
       "program": "FAME NC",
@@ -454,20 +477,20 @@
      },
      {
       "program": "ACX",
+      "team": "JUNIOR MAFIA",
+      "division": "L3 Junior",
+      "ours": false,
+      "bid": "At-Large",
+      "score": 96.7,
+      "how": "final"
+     },
+     {
+      "program": "ACX",
       "team": "HALO KATS",
       "division": "L2 Junior - Flex - Small",
       "ours": false,
       "bid": "At-Large",
       "score": 96.61,
-      "how": "day1"
-     },
-     {
-      "program": "ACX",
-      "team": "JUNIOR MAFIA",
-      "division": "L3 Junior",
-      "ours": false,
-      "bid": "At-Large",
-      "score": 96.48,
       "how": "day1"
      },
      {
@@ -502,47 +525,16 @@
      "kind": "summit_gn",
      "our_id": "L3 Junior|atalakenorman|blackout",
      "our_lv": "L3",
-     "our_show": 94.63,
-     "our_how": "day1",
+     "our_show": 95.5,
+     "our_how": "final",
      "our_holds": "",
      "ours": {
-      "any": 0.29,
-      "fp": 0.019,
+      "any": 0.001,
+      "fp": 0.0,
       "pp": 0.0,
-      "al": 0.271
+      "al": 0.001
      },
-     "ladder": [
-      {
-       "score": 99,
-       "any": 0.974,
-       "paid": 0.38,
-       "day2": true
-      },
-      {
-       "score": 98,
-       "any": 0.787,
-       "paid": 0.039,
-       "day2": true
-      },
-      {
-       "score": 97,
-       "any": 0.383,
-       "paid": 0.001,
-       "day2": true
-      },
-      {
-       "score": 96,
-       "any": 0.076,
-       "paid": 0.0,
-       "day2": true
-      },
-      {
-       "score": 95,
-       "any": 0.006,
-       "paid": 0.0,
-       "day2": true
-      }
-     ],
+     "ladder": [],
      "teams": [
       {
        "id": "L1 Junior - Flex|atowneathleticselite|1ce",
@@ -566,9 +558,9 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16593436"
        },
-       "fp": 0.007,
+       "fp": 0.006,
        "pp": 0.0,
-       "al": 0.993,
+       "al": 0.994,
        "any": 1.0
       },
       {
@@ -620,9 +612,9 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16606213"
        },
-       "fp": 0.735,
+       "fp": 0.742,
        "pp": 0.0,
-       "al": 0.217,
+       "al": 0.21,
        "any": 0.953
       },
       {
@@ -649,7 +641,7 @@
        },
        "fp": 0.056,
        "pp": 0.0,
-       "al": 0.37,
+       "al": 0.369,
        "any": 0.426
       },
       {
@@ -674,9 +666,9 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16604350"
        },
-       "fp": 0.011,
+       "fp": 0.012,
        "pp": 0.0,
-       "al": 0.124,
+       "al": 0.123,
        "any": 0.135
       },
       {
@@ -701,9 +693,9 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16604648"
        },
-       "fp": 0.02,
+       "fp": 0.019,
        "pp": 0.0,
-       "al": 0.197,
+       "al": 0.198,
        "any": 0.217
       },
       {
@@ -728,9 +720,9 @@
         "rank": 3,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16605223"
        },
-       "fp": 0.031,
+       "fp": 0.032,
        "pp": 0.0,
-       "al": 0.239,
+       "al": 0.238,
        "any": 0.27
       },
       {
@@ -767,8 +759,8 @@
        "team": "JUNIOR MAFIA",
        "division": "L3 Junior",
        "lv": "L3",
-       "show": 96.18,
-       "how": "day1",
+       "show": 96.7,
+       "how": "final",
        "n": 0,
        "h": 0,
        "holds": "",
@@ -782,10 +774,10 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16587658"
        },
-       "fp": 0.063,
+       "fp": 0.004,
        "pp": 0.0,
-       "al": 0.491,
-       "any": 0.554
+       "al": 0.877,
+       "any": 0.881
       },
       {
        "id": "L3 Junior|atalakenorman|blackout",
@@ -794,8 +786,8 @@
        "team": "Blackout",
        "division": "L3 Junior",
        "lv": "L3",
-       "show": 94.63,
-       "how": "day1",
+       "show": 95.5,
+       "how": "final",
        "n": 0,
        "h": 0,
        "holds": "",
@@ -809,10 +801,10 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16587985"
        },
-       "fp": 0.019,
+       "fp": 0.0,
        "pp": 0.0,
-       "al": 0.271,
-       "any": 0.29
+       "al": 0.001,
+       "any": 0.001
       },
       {
        "id": "L3 Junior|famenc|vips",
@@ -821,8 +813,8 @@
        "team": "VIPs",
        "division": "L3 Junior",
        "lv": "L3",
-       "show": 92.87,
-       "how": "day1",
+       "show": 92.19,
+       "how": "final",
        "n": 0,
        "h": 0,
        "holds": "",
@@ -863,10 +855,10 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16588316"
        },
-       "fp": 0.613,
+       "fp": 0.653,
        "pp": 0.0,
-       "al": 0.341,
-       "any": 0.954
+       "al": 0.322,
+       "any": 0.975
       },
       {
        "id": "L3 Junior - Flex|famenc|bombshells",
@@ -917,10 +909,10 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16589380"
        },
-       "fp": 0.01,
+       "fp": 0.011,
        "pp": 0.0,
-       "al": 0.162,
-       "any": 0.171
+       "al": 0.115,
+       "any": 0.127
       },
       {
        "id": "L3 Senior Coed|hiveathletics|blackout",
@@ -944,10 +936,10 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16589729"
        },
-       "fp": 0.0,
+       "fp": 0.001,
        "pp": 0.0,
-       "al": 0.029,
-       "any": 0.029
+       "al": 0.016,
+       "any": 0.017
       },
       {
        "id": "L4 Junior - Flex - Small|premierathleticsknoxvillewest|juniorjaws",
@@ -971,10 +963,10 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16605807"
        },
-       "fp": 0.456,
+       "fp": 0.445,
        "pp": 0.0,
-       "al": 0.354,
-       "any": 0.81
+       "al": 0.372,
+       "any": 0.817
       },
       {
        "id": "L4 Junior - Flex - Small|thestingrayallstars|blackorchid",
@@ -998,10 +990,10 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16604493"
        },
-       "fp": 0.027,
+       "fp": 0.03,
        "pp": 0.0,
-       "al": 0.108,
-       "any": 0.135
+       "al": 0.109,
+       "any": 0.139
       },
       {
        "id": "L4 Junior - Flex - Small|cheervillealabama|vendetta",
@@ -1027,8 +1019,8 @@
        },
        "fp": 0.011,
        "pp": 0.0,
-       "al": 0.06,
-       "any": 0.071
+       "al": 0.056,
+       "any": 0.068
       },
       {
        "id": "L4 Junior - Flex - Small|twisters|boltz",
@@ -1052,10 +1044,10 @@
         "rank": 4,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16606091"
        },
-       "fp": 0.003,
+       "fp": 0.001,
        "pp": 0.0,
-       "al": 0.014,
-       "any": 0.016
+       "al": 0.013,
+       "any": 0.014
       },
       {
        "id": "L4 Junior - Flex - Medium|atalakenorman|solstice",
@@ -1079,10 +1071,10 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16604195"
        },
-       "fp": 0.042,
+       "fp": 0.043,
        "pp": 0.0,
-       "al": 0.156,
-       "any": 0.198
+       "al": 0.142,
+       "any": 0.185
       },
       {
        "id": "L4 Junior - Flex - Medium|cheerextremekernersville|junior4bombs",
@@ -1106,10 +1098,10 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16603915"
        },
-       "fp": 0.0,
+       "fp": 0.001,
        "pp": 0.0,
-       "al": 0.0,
-       "any": 0.0
+       "al": 0.001,
+       "any": 0.001
       },
       {
        "id": "L4 Senior|twisters|4cast",
@@ -1133,9 +1125,9 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16602833"
        },
-       "fp": 0.0,
+       "fp": 0.001,
        "pp": 0.0,
-       "al": 0.004,
+       "al": 0.003,
        "any": 0.004
       },
       {
@@ -1160,10 +1152,10 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16607006"
        },
-       "fp": 0.383,
+       "fp": 0.39,
        "pp": 0.0,
-       "al": 0.381,
-       "any": 0.765
+       "al": 0.382,
+       "any": 0.772
       },
       {
        "id": "L5 Senior|atalakenorman|vortex",
@@ -1187,10 +1179,10 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16613836"
        },
-       "fp": 0.286,
+       "fp": 0.309,
        "pp": 0.0,
-       "al": 0.596,
-       "any": 0.882
+       "al": 0.578,
+       "any": 0.887
       },
       {
        "id": "L5 Senior|premierathleticsknoxvillewest|greatwhitesharks",
@@ -1214,10 +1206,10 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16613895"
        },
-       "fp": 0.033,
+       "fp": 0.031,
        "pp": 0.0,
-       "al": 0.307,
-       "any": 0.34
+       "al": 0.303,
+       "any": 0.334
       },
       {
        "id": "L5 Senior|cheerextremekernersville|bombshells",
@@ -1241,10 +1233,10 @@
         "rank": 3,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16613754"
        },
-       "fp": 0.14,
+       "fp": 0.146,
        "pp": 0.0,
-       "al": 0.618,
-       "any": 0.758
+       "al": 0.614,
+       "any": 0.759
       },
       {
        "id": "L5 Senior Coed|acx|crazyjags",
@@ -1270,7 +1262,7 @@
        },
        "fp": 0.0,
        "pp": 0.0,
-       "al": 0.019,
+       "al": 0.02,
        "any": 0.02
       },
       {
@@ -1295,9 +1287,9 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16599505"
        },
-       "fp": 0.049,
+       "fp": 0.052,
        "pp": 0.0,
-       "al": 0.951,
+       "al": 0.948,
        "any": 1.0
       }
      ],
@@ -1305,7 +1297,7 @@
       {
        "lv": "L1",
        "n": 2,
-       "p_paid": 0.011,
+       "p_paid": 0.01,
        "p_two": 1.0,
        "top": {
         "team": "1CE",
@@ -1325,7 +1317,7 @@
       {
        "lv": "L2",
        "n": 6,
-       "p_paid": 0.852,
+       "p_paid": 0.861,
        "p_two": 1.0,
        "top": {
         "team": "Tulip",
@@ -1345,7 +1337,7 @@
       {
        "lv": "L3",
        "n": 7,
-       "p_paid": 0.706,
+       "p_paid": 0.669,
        "p_two": 1.0,
        "top": {
         "team": "SILK",
@@ -1358,7 +1350,7 @@
         "team": "JUNIOR MAFIA",
         "program": "ACX",
         "ent": "live:J3|ACX|JUNIOR MAFIA",
-        "score": 96.18,
+        "score": 96.7,
         "id": "L3 Junior|acx|juniormafia"
        }
       },
@@ -1385,7 +1377,7 @@
       {
        "lv": "L5",
        "n": 4,
-       "p_paid": 0.46,
+       "p_paid": 0.486,
        "p_two": 1.0,
        "top": {
         "team": "Vortex",
@@ -1405,7 +1397,7 @@
       {
        "lv": "L6",
        "n": 1,
-       "p_paid": 0.049,
+       "p_paid": 0.052,
        "p_two": 0.0,
        "top": {
         "team": "Crush",
@@ -1450,7 +1442,7 @@
    "us_program": "Cheer Extreme - Raleigh",
    "us_team": "Lulu",
    "test": true,
-   "updated": "2026-12-13T16:11:44Z",
+   "updated": "2026-12-13T17:10:46Z",
    "status": "day1",
    "division": "L2 Youth - Flex",
    "pdf": "https://vtv-integration-function-prod.azurewebsites.net/api/FileDownload?fileId=aHR0cHM6Ly92YXJzaXR5amVua2luc3N0b3JhZ2UuYmxvYi5jb3JlLndpbmRvd3MubmV0L3ZhcnNpdHl0dnByb2QvZGl2aXNpb24tYXZlcmFnZXMtcmVwb3J0cy83MDgwLzE0NDE5LURpdmlzaW9uLUF2ZXJhZ2VzLnBkZg%3D%3D",
@@ -1541,9 +1533,9 @@
    "bids": {
     "pool": "youth",
     "probs": {
-     "At-Large": 0.027,
-     "Partial-Paid": 0.002,
-     "Any bid": 0.028
+     "At-Large": 0.03,
+     "Partial-Paid": 0.001,
+     "Any bid": 0.031
     },
     "field": 25,
     "unposted": 0,
@@ -1554,10 +1546,10 @@
       "division": "L1 Youth",
       "ours": false,
       "holds": 0,
-      "score": 97.21,
-      "how": "day1",
+      "score": 97.5725,
+      "how": "final",
       "d1": 97.029,
-      "video": "https://tv.varsity.com/events/16156325/videos?playing=16589303"
+      "video": ""
      },
      {
       "program": "Cheer St Louis",
@@ -1587,10 +1579,10 @@
       "division": "L1 Youth",
       "ours": false,
       "holds": 0,
-      "score": 96.34,
-      "how": "day1",
+      "score": 96.3578,
+      "how": "final",
       "d1": 96.1594,
-      "video": "https://tv.varsity.com/events/16156325/videos?playing=16588703"
+      "video": ""
      },
      {
       "program": "Kansas City Athletic Cheer",
@@ -1649,6 +1641,17 @@
      },
      {
       "program": "Dakota Spirit",
+      "team": "Atomic",
+      "division": "L1 Youth",
+      "ours": false,
+      "holds": 0,
+      "score": 95.712,
+      "how": "final",
+      "d1": 94.4674,
+      "video": "https://tv.varsity.com/events/16156325/videos?playing=16617046"
+     },
+     {
+      "program": "Dakota Spirit",
       "team": "Blaze",
       "division": "L2 Youth",
       "ours": false,
@@ -1701,28 +1704,6 @@
       "how": "day1",
       "d1": 95.0725,
       "video": "https://tv.varsity.com/events/16156325/videos?playing=16592688"
-     },
-     {
-      "program": "Dakota Spirit",
-      "team": "Atomic",
-      "division": "L1 Youth",
-      "ours": false,
-      "holds": 0,
-      "score": 95.24,
-      "how": "day1",
-      "d1": 94.4674,
-      "video": "https://tv.varsity.com/events/16156325/videos?playing=16589682"
-     },
-     {
-      "program": "Helix Athletics",
-      "team": "Blush",
-      "division": "L1 Youth",
-      "ours": false,
-      "holds": 0,
-      "score": 95.2,
-      "how": "day1",
-      "d1": 94.8225,
-      "video": "https://tv.varsity.com/events/16156325/videos?playing=16588269"
      },
      {
       "program": "The Cheer Pitt KC",
@@ -1802,15 +1783,26 @@
       "video": "https://tv.varsity.com/events/16156325/videos?playing=16600655"
      },
      {
+      "program": "Helix Athletics",
+      "team": "Blush",
+      "division": "L1 Youth",
+      "ours": false,
+      "holds": 0,
+      "score": 93.5981,
+      "how": "final",
+      "d1": 94.8225,
+      "video": "https://tv.varsity.com/events/16156325/videos?playing=16588269"
+     },
+     {
       "program": "Tribe Cheer",
       "team": "Firebirds",
       "division": "L1 Youth",
       "ours": false,
       "holds": 0,
-      "score": 92.19,
-      "how": "day1",
+      "score": 92.0163,
+      "how": "final",
       "d1": 91.4239,
-      "video": "https://tv.varsity.com/events/16156325/videos?playing=16590469"
+      "video": ""
      },
      {
       "program": "Tribe Cheer",
@@ -1831,8 +1823,8 @@
       "division": "L1 Youth",
       "ours": false,
       "bid": "Partial-Paid",
-      "score": 97.21,
-      "how": "day1"
+      "score": 97.57,
+      "how": "final"
      },
      {
       "program": "Cheer St Louis",
@@ -1858,8 +1850,8 @@
       "division": "L1 Youth",
       "ours": false,
       "bid": "At-Large",
-      "score": 96.34,
-      "how": "day1"
+      "score": 96.36,
+      "how": "final"
      }
     ],
     "race": {
@@ -1870,27 +1862,27 @@
      "our_how": "day1",
      "our_holds": "",
      "ours": {
-      "any": 0.028,
+      "any": 0.031,
       "fp": 0.0,
-      "pp": 0.002,
-      "al": 0.027
+      "pp": 0.001,
+      "al": 0.03
      },
      "ladder": [
       {
        "score": 99,
-       "any": 0.999,
-       "paid": 0.527,
+       "any": 1.0,
+       "paid": 0.683,
        "day2": true
       },
       {
        "score": 98,
-       "any": 0.879,
-       "paid": 0.071,
+       "any": 0.859,
+       "paid": 0.0,
        "day2": true
       },
       {
        "score": 97,
-       "any": 0.115,
+       "any": 0.158,
        "paid": 0.0,
        "day2": true
       },
@@ -1915,8 +1907,8 @@
        "team": "Virtues",
        "division": "L1 Youth",
        "lv": "L1",
-       "show": 97.03,
-       "how": "day1",
+       "show": 97.57,
+       "how": "final",
        "n": 0,
        "h": 0,
        "holds": "",
@@ -1931,9 +1923,9 @@
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16589303"
        },
        "fp": 0.0,
-       "pp": 0.314,
-       "al": 0.417,
-       "any": 0.731
+       "pp": 0.47,
+       "al": 0.529,
+       "any": 0.999
       },
       {
        "id": "L1 Youth|iowaelitecheermn|vengeance",
@@ -1942,8 +1934,8 @@
        "team": "VENGEANCE",
        "division": "L1 Youth",
        "lv": "L1",
-       "show": 96.16,
-       "how": "day1",
+       "show": 96.36,
+       "how": "final",
        "n": 0,
        "h": 0,
        "holds": "",
@@ -1958,36 +1950,9 @@
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16588703"
        },
        "fp": 0.0,
-       "pp": 0.063,
-       "al": 0.265,
-       "any": 0.328
-      },
-      {
-       "id": "L1 Youth|helixathletics|blush",
-       "ent": "live:Y2K|Helix Athletics|Blush",
-       "program": "Helix Athletics",
-       "team": "Blush",
-       "division": "L1 Youth",
-       "lv": "L1",
-       "show": 94.82,
-       "how": "day1",
-       "n": 0,
-       "h": 0,
-       "holds": "",
-       "passing": false,
-       "ours_tab": null,
-       "video": "https://tv.varsity.com/events/16156325/videos?playing=16588269",
-       "d1": {
-        "ps": 94.82,
-        "ded": 0.25,
-        "raw": 43.73,
-        "rank": 3,
-        "video": "https://tv.varsity.com/events/16156325/videos?playing=16588269"
-       },
-       "fp": 0.0,
-       "pp": 0.003,
-       "al": 0.038,
-       "any": 0.041
+       "pp": 0.0,
+       "al": 0.121,
+       "any": 0.121
       },
       {
        "id": "L1 Youth|dakotaspirit|atomic",
@@ -1996,8 +1961,8 @@
        "team": "Atomic",
        "division": "L1 Youth",
        "lv": "L1",
-       "show": 94.47,
-       "how": "day1",
+       "show": 95.71,
+       "how": "final",
        "n": 0,
        "h": 0,
        "holds": "",
@@ -2012,9 +1977,36 @@
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16589682"
        },
        "fp": 0.0,
-       "pp": 0.004,
-       "al": 0.044,
-       "any": 0.049
+       "pp": 0.0,
+       "al": 0.0,
+       "any": 0.0
+      },
+      {
+       "id": "L1 Youth|helixathletics|blush",
+       "ent": "live:Y2K|Helix Athletics|Blush",
+       "program": "Helix Athletics",
+       "team": "Blush",
+       "division": "L1 Youth",
+       "lv": "L1",
+       "show": 93.6,
+       "how": "final",
+       "n": 0,
+       "h": 0,
+       "holds": "",
+       "passing": false,
+       "ours_tab": null,
+       "video": "https://tv.varsity.com/events/16156325/videos?playing=16588269",
+       "d1": {
+        "ps": 94.82,
+        "ded": 0.25,
+        "raw": 43.73,
+        "rank": 3,
+        "video": "https://tv.varsity.com/events/16156325/videos?playing=16588269"
+       },
+       "fp": 0.0,
+       "pp": 0.0,
+       "al": 0.0,
+       "any": 0.0
       },
       {
        "id": "L1 Youth|tribecheer|firebirds",
@@ -2023,8 +2015,8 @@
        "team": "Firebirds",
        "division": "L1 Youth",
        "lv": "L1",
-       "show": 91.42,
-       "how": "day1",
+       "show": 92.02,
+       "how": "final",
        "n": 0,
        "h": 0,
        "holds": "",
@@ -2066,9 +2058,9 @@
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16594289"
        },
        "fp": 0.0,
-       "pp": 0.034,
-       "al": 0.191,
-       "any": 0.225
+       "pp": 0.031,
+       "al": 0.203,
+       "any": 0.234
       },
       {
        "id": "L1 Youth - Flex|kansascityathleticcheer|diamonds",
@@ -2093,9 +2085,9 @@
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16593760"
        },
        "fp": 0.0,
-       "pp": 0.043,
-       "al": 0.208,
-       "any": 0.251
+       "pp": 0.031,
+       "al": 0.225,
+       "any": 0.256
       },
       {
        "id": "L1 Youth - Flex|cheerathleticsrockwall|highrollers",
@@ -2120,9 +2112,9 @@
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16591565"
        },
        "fp": 0.0,
-       "pp": 0.024,
-       "al": 0.147,
-       "any": 0.171
+       "pp": 0.018,
+       "al": 0.154,
+       "any": 0.172
       },
       {
        "id": "L1 Youth - Flex|summitathletix|purpose",
@@ -2147,9 +2139,9 @@
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16592688"
        },
        "fp": 0.0,
-       "pp": 0.006,
-       "al": 0.049,
-       "any": 0.055
+       "pp": 0.003,
+       "al": 0.05,
+       "any": 0.053
       },
       {
        "id": "L1 Youth - Flex|thecheerpittkc|mystic",
@@ -2174,9 +2166,9 @@
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16590979"
        },
        "fp": 0.0,
-       "pp": 0.002,
-       "al": 0.025,
-       "any": 0.028
+       "pp": 0.001,
+       "al": 0.021,
+       "any": 0.022
       },
       {
        "id": "L1 Youth - Flex|cheereclipse|starburst",
@@ -2201,9 +2193,9 @@
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16592126"
        },
        "fp": 0.0,
-       "pp": 0.002,
+       "pp": 0.001,
        "al": 0.021,
-       "any": 0.023
+       "any": 0.021
       },
       {
        "id": "L2 Youth|cheerstlouis|radiance",
@@ -2228,9 +2220,9 @@
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16601615"
        },
        "fp": 0.0,
-       "pp": 0.299,
-       "al": 0.415,
-       "any": 0.714
+       "pp": 0.287,
+       "al": 0.438,
+       "any": 0.725
       },
       {
        "id": "L2 Youth|dakotaspirit|blaze",
@@ -2255,9 +2247,9 @@
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16601165"
        },
        "fp": 0.0,
-       "pp": 0.013,
-       "al": 0.114,
-       "any": 0.128
+       "pp": 0.012,
+       "al": 0.115,
+       "any": 0.127
       },
       {
        "id": "L2 Youth|thecheerpittkc|twilight",
@@ -2282,9 +2274,9 @@
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16602821"
        },
        "fp": 0.0,
-       "pp": 0.003,
+       "pp": 0.002,
        "al": 0.041,
-       "any": 0.044
+       "any": 0.042
       },
       {
        "id": "L2 Youth|kccheer|fuel",
@@ -2309,9 +2301,9 @@
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16600655"
        },
        "fp": 0.0,
-       "pp": 0.001,
-       "al": 0.006,
-       "any": 0.006
+       "pp": 0.0,
+       "al": 0.007,
+       "any": 0.007
       },
       {
        "id": "L2 Youth - Flex|cheerathleticsrockwall|illusion",
@@ -2336,9 +2328,9 @@
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16598718"
        },
        "fp": 0.0,
-       "pp": 0.013,
-       "al": 0.107,
-       "any": 0.121
+       "pp": 0.01,
+       "al": 0.113,
+       "any": 0.123
       },
       {
        "id": "L2 Youth - Flex|cheerextremeraleigh|lulu",
@@ -2363,9 +2355,9 @@
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16599209"
        },
        "fp": 0.0,
-       "pp": 0.002,
-       "al": 0.027,
-       "any": 0.028
+       "pp": 0.001,
+       "al": 0.03,
+       "any": 0.031
       },
       {
        "id": "L2 Youth - Flex|kansascityathleticcheer|steel",
@@ -2390,9 +2382,9 @@
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16597360"
        },
        "fp": 0.0,
-       "pp": 0.001,
-       "al": 0.011,
-       "any": 0.012
+       "pp": 0.0,
+       "al": 0.015,
+       "any": 0.015
       },
       {
        "id": "L2 Youth - Flex|tribecheer|athena",
@@ -2444,9 +2436,9 @@
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16604424"
        },
        "fp": 0.0,
-       "pp": 0.042,
-       "al": 0.21,
-       "any": 0.252
+       "pp": 0.032,
+       "al": 0.221,
+       "any": 0.253
       },
       {
        "id": "L3 Youth - Flex|cheerathleticsrockwall|envy",
@@ -2471,9 +2463,9 @@
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16606431"
        },
        "fp": 0.0,
-       "pp": 0.078,
-       "al": 0.285,
-       "any": 0.363
+       "pp": 0.061,
+       "al": 0.304,
+       "any": 0.366
       },
       {
        "id": "L3 Youth - Flex|twistshouttulsa|judges",
@@ -2498,9 +2490,9 @@
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16605953"
        },
        "fp": 0.0,
-       "pp": 0.012,
-       "al": 0.106,
-       "any": 0.118
+       "pp": 0.011,
+       "al": 0.105,
+       "any": 0.115
       },
       {
        "id": "L3 Youth - Flex|tribecheer|moonlight",
@@ -2552,8 +2544,8 @@
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16605055"
        },
        "fp": 0.0,
-       "pp": 0.002,
-       "al": 0.023,
+       "pp": 0.001,
+       "al": 0.025,
        "any": 0.025
       },
       {
@@ -2579,9 +2571,9 @@
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16606893"
        },
        "fp": 0.0,
-       "pp": 0.035,
-       "al": 0.196,
-       "any": 0.231
+       "pp": 0.027,
+       "al": 0.209,
+       "any": 0.236
       }
      ],
      "levels": [],
@@ -2604,7 +2596,7 @@
    "us_program": "Hive Athletics",
    "us_team": "Blackout",
    "test": true,
-   "updated": "2026-12-13T16:11:44Z",
+   "updated": "2026-12-13T17:10:46Z",
    "status": "day1",
    "division": "L3 Senior Coed",
    "pdf": "https://vtv-integration-function-prod.azurewebsites.net/api/FileDownload?fileId=aHR0cHM6Ly92YXJzaXR5amVua2luc3N0b3JhZ2UuYmxvYi5jb3JlLndpbmRvd3MubmV0L3ZhcnNpdHl0dnByb2QvZGl2aXNpb24tYXZlcmFnZXMtcmVwb3J0cy83MDY1LzE0Mzg4LURpdmlzaW9uLUF2ZXJhZ2VzLnBkZg%3D%3D",
@@ -2655,9 +2647,9 @@
    "bids": {
     "pool": "summit",
     "probs": {
-     "At-Large": 0.03,
+     "At-Large": 0.017,
      "Full Paid": 0.001,
-     "Any bid": 0.031
+     "Any bid": 0.017
     },
     "field": 28,
     "unposted": 0,
@@ -2741,6 +2733,17 @@
      },
      {
       "program": "ACX",
+      "team": "JUNIOR MAFIA",
+      "division": "L3 Junior",
+      "ours": false,
+      "holds": 0,
+      "score": 96.6959,
+      "how": "final",
+      "d1": 96.1833,
+      "video": ""
+     },
+     {
+      "program": "ACX",
       "team": "HALO KATS",
       "division": "L2 Junior - Flex - Small",
       "ours": false,
@@ -2760,17 +2763,6 @@
       "how": "day1",
       "d1": 96.3333,
       "video": "https://tv.varsity.com/events/16156043/videos?playing=16604493"
-     },
-     {
-      "program": "ACX",
-      "team": "JUNIOR MAFIA",
-      "division": "L3 Junior",
-      "ours": false,
-      "holds": 0,
-      "score": 96.48,
-      "how": "day1",
-      "d1": 96.1833,
-      "video": "https://tv.varsity.com/events/16156043/videos?playing=16587658"
      },
      {
       "program": "ATA Lake Norman",
@@ -2828,17 +2820,6 @@
       "video": "https://tv.varsity.com/events/16156043/videos?playing=16613895"
      },
      {
-      "program": "ATA Lake Norman",
-      "team": "Blackout",
-      "division": "L3 Junior",
-      "ours": false,
-      "holds": 0,
-      "score": 95.99,
-      "how": "day1",
-      "d1": 94.6333,
-      "video": "https://tv.varsity.com/events/16156043/videos?playing=16587985"
-     },
-     {
       "program": "Twisters",
       "team": "Crush",
       "division": "L2 Junior - Flex - Medium",
@@ -2870,6 +2851,17 @@
       "how": "day1",
       "d1": 95.0,
       "video": "https://tv.varsity.com/events/16156043/videos?playing=16606091"
+     },
+     {
+      "program": "ATA Lake Norman",
+      "team": "Blackout",
+      "division": "L3 Junior",
+      "ours": false,
+      "holds": 0,
+      "score": 95.4958,
+      "how": "final",
+      "d1": 94.6333,
+      "video": "https://tv.varsity.com/events/16156043/videos?playing=16616787"
      },
      {
       "program": "A-Towne Athletics Elite",
@@ -2939,17 +2931,6 @@
      },
      {
       "program": "FAME NC",
-      "team": "VIPs",
-      "division": "L3 Junior",
-      "ours": false,
-      "holds": 0,
-      "score": 93.05,
-      "how": "day1",
-      "d1": 92.8667,
-      "video": "https://tv.varsity.com/events/16156043/videos?playing=16587345"
-     },
-     {
-      "program": "FAME NC",
       "team": "Prodigy",
       "division": "L2 Senior",
       "ours": false,
@@ -2958,6 +2939,17 @@
       "how": "day1",
       "d1": 91.6167,
       "video": "https://tv.varsity.com/events/16156043/videos?playing=16604052"
+     },
+     {
+      "program": "FAME NC",
+      "team": "VIPs",
+      "division": "L3 Junior",
+      "ours": false,
+      "holds": 0,
+      "score": 92.1917,
+      "how": "final",
+      "d1": 92.8667,
+      "video": "https://tv.varsity.com/events/16156043/videos?playing=16587345"
      },
      {
       "program": "FAME NC",
@@ -3028,20 +3020,20 @@
      },
      {
       "program": "ACX",
+      "team": "JUNIOR MAFIA",
+      "division": "L3 Junior",
+      "ours": false,
+      "bid": "At-Large",
+      "score": 96.7,
+      "how": "final"
+     },
+     {
+      "program": "ACX",
       "team": "HALO KATS",
       "division": "L2 Junior - Flex - Small",
       "ours": false,
       "bid": "At-Large",
       "score": 96.61,
-      "how": "day1"
-     },
-     {
-      "program": "ACX",
-      "team": "JUNIOR MAFIA",
-      "division": "L3 Junior",
-      "ours": false,
-      "bid": "At-Large",
-      "score": 96.48,
       "how": "day1"
      },
      {
@@ -3080,33 +3072,33 @@
      "our_how": "day1",
      "our_holds": "",
      "ours": {
-      "any": 0.031,
+      "any": 0.017,
       "fp": 0.001,
       "pp": 0.0,
-      "al": 0.03
+      "al": 0.017
      },
      "ladder": [
       {
        "score": 99,
-       "any": 0.895,
-       "paid": 0.178,
+       "any": 0.991,
+       "paid": 0.196,
        "day2": true
       },
       {
        "score": 98,
-       "any": 0.534,
-       "paid": 0.006,
+       "any": 0.922,
+       "paid": 0.009,
        "day2": true
       },
       {
        "score": 97,
-       "any": 0.127,
+       "any": 0.013,
        "paid": 0.0,
        "day2": true
       },
       {
        "score": 96,
-       "any": 0.006,
+       "any": 0.0,
        "paid": 0.0,
        "day2": true
       },
@@ -3140,9 +3132,9 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16593436"
        },
-       "fp": 0.007,
+       "fp": 0.006,
        "pp": 0.0,
-       "al": 0.993,
+       "al": 0.994,
        "any": 1.0
       },
       {
@@ -3169,7 +3161,7 @@
        },
        "fp": 0.004,
        "pp": 0.0,
-       "al": 0.997,
+       "al": 0.996,
        "any": 1.0
       },
       {
@@ -3194,10 +3186,10 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16606213"
        },
-       "fp": 0.738,
+       "fp": 0.743,
        "pp": 0.0,
-       "al": 0.215,
-       "any": 0.953
+       "al": 0.212,
+       "any": 0.955
       },
       {
        "id": "L2 Junior - Flex - Small|acx|halokats",
@@ -3221,10 +3213,10 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16605957"
        },
-       "fp": 0.054,
+       "fp": 0.059,
        "pp": 0.0,
-       "al": 0.354,
-       "any": 0.408
+       "al": 0.361,
+       "any": 0.42
       },
       {
        "id": "L2 Junior - Flex - Medium|twisters|crush",
@@ -3248,10 +3240,10 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16604350"
        },
-       "fp": 0.012,
+       "fp": 0.01,
        "pp": 0.0,
-       "al": 0.134,
-       "any": 0.146
+       "al": 0.129,
+       "any": 0.139
       },
       {
        "id": "L2 Junior - Flex - Medium|atowneathleticselite|thesapphires",
@@ -3275,10 +3267,10 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16604648"
        },
-       "fp": 0.017,
+       "fp": 0.019,
        "pp": 0.0,
-       "al": 0.194,
-       "any": 0.211
+       "al": 0.193,
+       "any": 0.212
       },
       {
        "id": "L2 Junior - Flex - Medium|atalakenorman|velocity",
@@ -3302,10 +3294,10 @@
         "rank": 3,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16605223"
        },
-       "fp": 0.03,
+       "fp": 0.028,
        "pp": 0.0,
-       "al": 0.252,
-       "any": 0.282
+       "al": 0.247,
+       "any": 0.275
       },
       {
        "id": "L2 Senior|famenc|prodigy",
@@ -3341,8 +3333,8 @@
        "team": "JUNIOR MAFIA",
        "division": "L3 Junior",
        "lv": "L3",
-       "show": 96.18,
-       "how": "day1",
+       "show": 96.7,
+       "how": "final",
        "n": 0,
        "h": 0,
        "holds": "",
@@ -3356,10 +3348,10 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16587658"
        },
-       "fp": 0.063,
+       "fp": 0.005,
        "pp": 0.0,
-       "al": 0.486,
-       "any": 0.549
+       "al": 0.877,
+       "any": 0.882
       },
       {
        "id": "L3 Junior|atalakenorman|blackout",
@@ -3368,8 +3360,8 @@
        "team": "Blackout",
        "division": "L3 Junior",
        "lv": "L3",
-       "show": 94.63,
-       "how": "day1",
+       "show": 95.5,
+       "how": "final",
        "n": 0,
        "h": 0,
        "holds": "",
@@ -3383,10 +3375,10 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16587985"
        },
-       "fp": 0.021,
+       "fp": 0.0,
        "pp": 0.0,
-       "al": 0.263,
-       "any": 0.284
+       "al": 0.001,
+       "any": 0.001
       },
       {
        "id": "L3 Junior|famenc|vips",
@@ -3395,8 +3387,8 @@
        "team": "VIPs",
        "division": "L3 Junior",
        "lv": "L3",
-       "show": 92.87,
-       "how": "day1",
+       "show": 92.19,
+       "how": "final",
        "n": 0,
        "h": 0,
        "holds": "",
@@ -3437,10 +3429,10 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16588316"
        },
-       "fp": 0.608,
+       "fp": 0.641,
        "pp": 0.0,
-       "al": 0.347,
-       "any": 0.956
+       "al": 0.329,
+       "any": 0.971
       },
       {
        "id": "L3 Junior - Flex|famenc|bombshells",
@@ -3493,8 +3485,8 @@
        },
        "fp": 0.01,
        "pp": 0.0,
-       "al": 0.171,
-       "any": 0.18
+       "al": 0.118,
+       "any": 0.129
       },
       {
        "id": "L3 Senior Coed|hiveathletics|blackout",
@@ -3520,8 +3512,8 @@
        },
        "fp": 0.001,
        "pp": 0.0,
-       "al": 0.03,
-       "any": 0.031
+       "al": 0.017,
+       "any": 0.017
       },
       {
        "id": "L4 Junior - Flex - Small|premierathleticsknoxvillewest|juniorjaws",
@@ -3545,9 +3537,9 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16605807"
        },
-       "fp": 0.459,
+       "fp": 0.461,
        "pp": 0.0,
-       "al": 0.357,
+       "al": 0.355,
        "any": 0.817
       },
       {
@@ -3572,10 +3564,10 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16604493"
        },
-       "fp": 0.029,
+       "fp": 0.026,
        "pp": 0.0,
-       "al": 0.112,
-       "any": 0.141
+       "al": 0.106,
+       "any": 0.132
       },
       {
        "id": "L4 Junior - Flex - Small|cheervillealabama|vendetta",
@@ -3599,10 +3591,10 @@
         "rank": 3,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16605030"
        },
-       "fp": 0.012,
+       "fp": 0.014,
        "pp": 0.0,
-       "al": 0.056,
-       "any": 0.068
+       "al": 0.06,
+       "any": 0.074
       },
       {
        "id": "L4 Junior - Flex - Small|twisters|boltz",
@@ -3653,10 +3645,10 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16604195"
        },
-       "fp": 0.045,
+       "fp": 0.043,
        "pp": 0.0,
-       "al": 0.141,
-       "any": 0.185
+       "al": 0.144,
+       "any": 0.186
       },
       {
        "id": "L4 Junior - Flex - Medium|cheerextremekernersville|junior4bombs",
@@ -3682,8 +3674,8 @@
        },
        "fp": 0.0,
        "pp": 0.0,
-       "al": 0.0,
-       "any": 0.0
+       "al": 0.001,
+       "any": 0.001
       },
       {
        "id": "L4 Senior|twisters|4cast",
@@ -3707,7 +3699,7 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16602833"
        },
-       "fp": 0.001,
+       "fp": 0.0,
        "pp": 0.0,
        "al": 0.004,
        "any": 0.005
@@ -3734,10 +3726,10 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16607006"
        },
-       "fp": 0.377,
+       "fp": 0.38,
        "pp": 0.0,
-       "al": 0.391,
-       "any": 0.768
+       "al": 0.389,
+       "any": 0.769
       },
       {
        "id": "L5 Senior|atalakenorman|vortex",
@@ -3761,10 +3753,10 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16613836"
        },
-       "fp": 0.295,
+       "fp": 0.307,
        "pp": 0.0,
-       "al": 0.589,
-       "any": 0.884
+       "al": 0.579,
+       "any": 0.886
       },
       {
        "id": "L5 Senior|premierathleticsknoxvillewest|greatwhitesharks",
@@ -3788,9 +3780,9 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16613895"
        },
-       "fp": 0.032,
+       "fp": 0.035,
        "pp": 0.0,
-       "al": 0.309,
+       "al": 0.306,
        "any": 0.341
       },
       {
@@ -3815,10 +3807,10 @@
         "rank": 3,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16613754"
        },
-       "fp": 0.135,
+       "fp": 0.149,
        "pp": 0.0,
-       "al": 0.622,
-       "any": 0.758
+       "al": 0.601,
+       "any": 0.751
       },
       {
        "id": "L5 Senior Coed|acx|crazyjags",
@@ -3844,8 +3836,8 @@
        },
        "fp": 0.0,
        "pp": 0.0,
-       "al": 0.018,
-       "any": 0.018
+       "al": 0.022,
+       "any": 0.023
       },
       {
        "id": "L6 Junior|cheerextremekernersville|crush",
@@ -3869,9 +3861,9 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16599505"
        },
-       "fp": 0.048,
+       "fp": 0.056,
        "pp": 0.0,
-       "al": 0.952,
+       "al": 0.944,
        "any": 1.0
       }
      ],
@@ -3879,7 +3871,7 @@
       {
        "lv": "L1",
        "n": 2,
-       "p_paid": 0.01,
+       "p_paid": 0.011,
        "p_two": 1.0,
        "top": {
         "team": "1CE",
@@ -3899,7 +3891,7 @@
       {
        "lv": "L2",
        "n": 6,
-       "p_paid": 0.852,
+       "p_paid": 0.859,
        "p_two": 1.0,
        "top": {
         "team": "Tulip",
@@ -3919,7 +3911,7 @@
       {
        "lv": "L3",
        "n": 7,
-       "p_paid": 0.703,
+       "p_paid": 0.658,
        "p_two": 1.0,
        "top": {
         "team": "SILK",
@@ -3932,14 +3924,14 @@
         "team": "JUNIOR MAFIA",
         "program": "ACX",
         "ent": "live:C3|ACX|JUNIOR MAFIA",
-        "score": 96.18,
+        "score": 96.7,
         "id": "L3 Junior|acx|juniormafia"
        }
       },
       {
        "lv": "L4",
        "n": 8,
-       "p_paid": 0.924,
+       "p_paid": 0.926,
        "p_two": 1.0,
        "top": {
         "team": "Junior Jaws",
@@ -3959,7 +3951,7 @@
       {
        "lv": "L5",
        "n": 4,
-       "p_paid": 0.462,
+       "p_paid": 0.491,
        "p_two": 1.0,
        "top": {
         "team": "Vortex",
@@ -3979,7 +3971,7 @@
       {
        "lv": "L6",
        "n": 1,
-       "p_paid": 0.048,
+       "p_paid": 0.056,
        "p_two": 0.0,
        "top": {
         "team": "Crush",
@@ -4024,7 +4016,7 @@
    "us_program": "Adirondack Athletics",
    "us_team": "Wildfire",
    "test": true,
-   "updated": "2026-12-13T16:11:44Z",
+   "updated": "2026-12-13T17:10:46Z",
    "status": "day1",
    "division": "L1 Junior",
    "pdf": "https://vtv-integration-function-prod.azurewebsites.net/api/FileDownload?fileId=aHR0cHM6Ly92YXJzaXR5amVua2luc3N0b3JhZ2UuYmxvYi5jb3JlLndpbmRvd3MubmV0L3ZhcnNpdHl0dnByb2QvZGl2aXNpb24tYXZlcmFnZXMtcmVwb3J0cy83MzE1LzE0MzgzLURpdmlzaW9uLUF2ZXJhZ2VzLnBkZg%3D%3D",
@@ -4075,9 +4067,9 @@
    "bids": {
     "pool": "summit",
     "probs": {
-     "At-Large": 0.013,
-     "Full Paid": 0.002,
-     "Any bid": 0.015
+     "At-Large": 0.011,
+     "Full Paid": 0.001,
+     "Any bid": 0.012
     },
     "field": 27,
     "unposted": 0,
@@ -4489,27 +4481,27 @@
      "our_how": "day1",
      "our_holds": "",
      "ours": {
-      "any": 0.015,
-      "fp": 0.002,
+      "any": 0.012,
+      "fp": 0.001,
       "pp": 0.0,
-      "al": 0.013
+      "al": 0.011
      },
      "ladder": [
       {
        "score": 99,
-       "any": 0.884,
-       "paid": 0.488,
+       "any": 0.893,
+       "paid": 0.49,
        "day2": true
       },
       {
        "score": 98,
-       "any": 0.437,
-       "paid": 0.052,
+       "any": 0.435,
+       "paid": 0.048,
        "day2": true
       },
       {
        "score": 97,
-       "any": 0.053,
+       "any": 0.05,
        "paid": 0.0,
        "day2": true
       },
@@ -4551,8 +4543,8 @@
        },
        "fp": 0.296,
        "pp": 0.0,
-       "al": 0.316,
-       "any": 0.612
+       "al": 0.327,
+       "any": 0.623
       },
       {
        "id": "L1 Junior|adirondackathletics|wildfire",
@@ -4576,10 +4568,10 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16593246"
        },
-       "fp": 0.002,
+       "fp": 0.001,
        "pp": 0.0,
-       "al": 0.013,
-       "any": 0.015
+       "al": 0.011,
+       "any": 0.012
       },
       {
        "id": "L1 Junior - Flex|alistathletics|shimmer",
@@ -4603,10 +4595,10 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16595187"
        },
-       "fp": 0.275,
+       "fp": 0.259,
        "pp": 0.0,
-       "al": 0.316,
-       "any": 0.59
+       "al": 0.321,
+       "any": 0.58
       },
       {
        "id": "L1 Junior - Flex|cheersportsharksnewengland|tealreefsharks",
@@ -4630,10 +4622,10 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16594586"
        },
-       "fp": 0.142,
+       "fp": 0.15,
        "pp": 0.0,
-       "al": 0.27,
-       "any": 0.412
+       "al": 0.265,
+       "any": 0.415
       },
       {
        "id": "L1 Junior - Flex|cheerathleticsmaine|moxiecats",
@@ -4684,10 +4676,10 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16595790"
        },
-       "fp": 0.126,
+       "fp": 0.128,
        "pp": 0.0,
-       "al": 0.246,
-       "any": 0.372
+       "al": 0.241,
+       "any": 0.369
       },
       {
        "id": "L2 Junior|cheerfactor|prodigy",
@@ -4711,10 +4703,10 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16608983"
        },
-       "fp": 0.191,
+       "fp": 0.198,
        "pp": 0.0,
-       "al": 0.369,
-       "any": 0.56
+       "al": 0.36,
+       "any": 0.558
       },
       {
        "id": "L2 Junior - Flex|primetimeallstars|midnightmayhem",
@@ -4738,10 +4730,10 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16608025"
        },
-       "fp": 0.118,
+       "fp": 0.116,
        "pp": 0.0,
-       "al": 0.3,
-       "any": 0.418
+       "al": 0.298,
+       "any": 0.415
       },
       {
        "id": "L2 Junior - Flex|alistathletics|bling",
@@ -4765,10 +4757,10 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16607706"
        },
-       "fp": 0.206,
+       "fp": 0.207,
        "pp": 0.0,
-       "al": 0.372,
-       "any": 0.579
+       "al": 0.373,
+       "any": 0.58
       },
       {
        "id": "L2 Junior - Flex|woodlandselitealbany|smoke",
@@ -4792,10 +4784,10 @@
         "rank": 3,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16607098"
        },
-       "fp": 0.112,
+       "fp": 0.113,
        "pp": 0.0,
-       "al": 0.293,
-       "any": 0.405
+       "al": 0.298,
+       "any": 0.411
       },
       {
        "id": "L2 Junior - Flex|adirondackathletics|nightfall",
@@ -4819,10 +4811,10 @@
         "rank": 4,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16608757"
        },
-       "fp": 0.004,
+       "fp": 0.003,
        "pp": 0.0,
-       "al": 0.032,
-       "any": 0.036
+       "al": 0.03,
+       "any": 0.033
       },
       {
        "id": "L2 Junior - Flex|alistathleticsma|celebrities",
@@ -4848,8 +4840,8 @@
        },
        "fp": 0.0,
        "pp": 0.0,
-       "al": 0.002,
-       "any": 0.002
+       "al": 0.003,
+       "any": 0.003
       },
       {
        "id": "L2 Senior|alistathleticsma|royalty",
@@ -4900,10 +4892,10 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16600485"
        },
-       "fp": 0.013,
+       "fp": 0.016,
        "pp": 0.0,
-       "al": 0.322,
-       "any": 0.335
+       "al": 0.323,
+       "any": 0.34
       },
       {
        "id": "L3 Junior - Flex|alistathletics|vanity",
@@ -4927,9 +4919,9 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16596726"
        },
-       "fp": 0.663,
+       "fp": 0.674,
        "pp": 0.0,
-       "al": 0.316,
+       "al": 0.305,
        "any": 0.979
       },
       {
@@ -4983,8 +4975,8 @@
        },
        "fp": 0.002,
        "pp": 0.0,
-       "al": 0.126,
-       "any": 0.127
+       "al": 0.128,
+       "any": 0.13
       },
       {
        "id": "L3 Senior Coed|cheerathleticsmaine|cadillaccats",
@@ -5008,10 +5000,10 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16598663"
        },
-       "fp": 0.037,
+       "fp": 0.033,
        "pp": 0.0,
-       "al": 0.521,
-       "any": 0.558
+       "al": 0.519,
+       "any": 0.551
       },
       {
        "id": "L4 Junior|cheersportsharksnewengland|savage",
@@ -5037,8 +5029,8 @@
        },
        "fp": 0.02,
        "pp": 0.0,
-       "al": 0.243,
-       "any": 0.263
+       "al": 0.25,
+       "any": 0.269
       },
       {
        "id": "L4 Junior - Flex|alistathletics|vogue",
@@ -5062,10 +5054,10 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16606650"
        },
-       "fp": 0.04,
+       "fp": 0.037,
        "pp": 0.0,
-       "al": 0.343,
-       "any": 0.383
+       "al": 0.34,
+       "any": 0.377
       },
       {
        "id": "L4 Junior - Flex|cheerfactor|enchanted",
@@ -5089,10 +5081,10 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16606915"
        },
-       "fp": 0.021,
+       "fp": 0.018,
        "pp": 0.0,
-       "al": 0.246,
-       "any": 0.267
+       "al": 0.234,
+       "any": 0.252
       },
       {
        "id": "L4 Senior|woodlandselitealbany|venom",
@@ -5116,10 +5108,10 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16603687"
        },
-       "fp": 0.166,
+       "fp": 0.156,
        "pp": 0.0,
-       "al": 0.527,
-       "any": 0.693
+       "al": 0.545,
+       "any": 0.702
       },
       {
        "id": "L4 Senior|cheerfactor|seniorx",
@@ -5143,10 +5135,10 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16604203"
        },
-       "fp": 0.045,
+       "fp": 0.043,
        "pp": 0.0,
-       "al": 0.349,
-       "any": 0.395
+       "al": 0.357,
+       "any": 0.401
       },
       {
        "id": "L5 Senior Coed|primetimeallstars|blackout",
@@ -5170,9 +5162,9 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16601051"
        },
-       "fp": 0.04,
+       "fp": 0.036,
        "pp": 0.0,
-       "al": 0.961,
+       "al": 0.964,
        "any": 1.0
       },
       {
@@ -5251,9 +5243,9 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16602642"
        },
-       "fp": 0.466,
+       "fp": 0.476,
        "pp": 0.0,
-       "al": 0.534,
+       "al": 0.524,
        "any": 1.0
       }
      ],
@@ -5261,7 +5253,7 @@
       {
        "lv": "L1",
        "n": 6,
-       "p_paid": 0.84,
+       "p_paid": 0.834,
        "p_two": 1.0,
        "top": {
         "team": "MYSTERY",
@@ -5281,7 +5273,7 @@
       {
        "lv": "L2",
        "n": 7,
-       "p_paid": 0.63,
+       "p_paid": 0.637,
        "p_two": 1.0,
        "top": {
         "team": "Midnight Mayhem",
@@ -5301,7 +5293,7 @@
       {
        "lv": "L3",
        "n": 5,
-       "p_paid": 0.716,
+       "p_paid": 0.725,
        "p_two": 1.0,
        "top": {
         "team": "Vanity",
@@ -5321,7 +5313,7 @@
       {
        "lv": "L4",
        "n": 5,
-       "p_paid": 0.292,
+       "p_paid": 0.274,
        "p_two": 1.0,
        "top": {
         "team": "Venom",
@@ -5341,7 +5333,7 @@
       {
        "lv": "L5",
        "n": 2,
-       "p_paid": 0.04,
+       "p_paid": 0.036,
        "p_two": 0.0,
        "top": {
         "team": "Blackout",
@@ -5361,7 +5353,7 @@
       {
        "lv": "L6",
        "n": 2,
-       "p_paid": 0.483,
+       "p_paid": 0.493,
        "p_two": 1.0,
        "top": {
         "team": "Lavish",
@@ -5412,7 +5404,7 @@
    "us_program": "ATA",
    "us_team": "J-Force",
    "test": true,
-   "updated": "2026-12-13T16:11:44Z",
+   "updated": "2026-12-13T17:10:46Z",
    "status": "day1",
    "division": "L4 Junior - Flex - Medium",
    "pdf": "https://vtv-integration-function-prod.azurewebsites.net/api/FileDownload?fileId=aHR0cHM6Ly92YXJzaXR5amVua2luc3N0b3JhZ2UuYmxvYi5jb3JlLndpbmRvd3MubmV0L3ZhcnNpdHl0dnByb2QvZGl2aXNpb24tYXZlcmFnZXMtcmVwb3J0cy83MDgzLzI3NTkzLURpdmlzaW9uLUF2ZXJhZ2VzLnBkZg%3D%3D",
@@ -5463,9 +5455,9 @@
    "bids": {
     "pool": "summit",
     "probs": {
-     "Full Paid": 0.009,
      "At-Large": 0.032,
-     "Any bid": 0.041
+     "Full Paid": 0.008,
+     "Any bid": 0.04
     },
     "field": 54,
     "unposted": 0,
@@ -6174,27 +6166,27 @@
      "our_how": "day1",
      "our_holds": "",
      "ours": {
-      "any": 0.041,
-      "fp": 0.009,
+      "any": 0.04,
+      "fp": 0.008,
       "pp": 0.0,
       "al": 0.032
      },
      "ladder": [
       {
        "score": 99,
-       "any": 0.697,
-       "paid": 0.229,
+       "any": 0.684,
+       "paid": 0.236,
        "day2": true
       },
       {
        "score": 98,
-       "any": 0.197,
+       "any": 0.189,
        "paid": 0.017,
        "day2": true
       },
       {
        "score": 97,
-       "any": 0.014,
+       "any": 0.011,
        "paid": 0.0,
        "day2": true
       },
@@ -6234,10 +6226,10 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16592440"
        },
-       "fp": 0.132,
+       "fp": 0.126,
        "pp": 0.0,
-       "al": 0.274,
-       "any": 0.406
+       "al": 0.291,
+       "any": 0.416
       },
       {
        "id": "L1 Junior|thestingrayallstars|mango",
@@ -6261,10 +6253,10 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16592030"
        },
-       "fp": 0.061,
+       "fp": 0.063,
        "pp": 0.0,
-       "al": 0.197,
-       "any": 0.258
+       "al": 0.187,
+       "any": 0.251
       },
       {
        "id": "L1 Junior|starathleticsatl|knockout",
@@ -6288,10 +6280,10 @@
         "rank": 3,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16593320"
        },
-       "fp": 0.027,
+       "fp": 0.029,
        "pp": 0.0,
-       "al": 0.114,
-       "any": 0.141
+       "al": 0.111,
+       "any": 0.14
       },
       {
        "id": "L1 Junior|memphispridecheer|juniordynasty",
@@ -6342,10 +6334,10 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16588514"
        },
-       "fp": 0.016,
+       "fp": 0.015,
        "pp": 0.0,
-       "al": 0.073,
-       "any": 0.089
+       "al": 0.078,
+       "any": 0.093
       },
       {
        "id": "L1 Junior - Flex|cheerathleticsemeraldcoast|baybenga1s",
@@ -6371,8 +6363,8 @@
        },
        "fp": 0.003,
        "pp": 0.0,
-       "al": 0.022,
-       "any": 0.025
+       "al": 0.028,
+       "any": 0.031
       },
       {
        "id": "L1 Senior|ata|ignite",
@@ -6398,8 +6390,8 @@
        },
        "fp": 0.484,
        "pp": 0.0,
-       "al": 0.303,
-       "any": 0.787
+       "al": 0.299,
+       "any": 0.782
       },
       {
        "id": "L1 Senior|thestingrayallstars|blush",
@@ -6423,10 +6415,10 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16594165"
        },
-       "fp": 0.075,
+       "fp": 0.073,
        "pp": 0.0,
-       "al": 0.214,
-       "any": 0.289
+       "al": 0.21,
+       "any": 0.284
       },
       {
        "id": "L2 Junior - Flex|showtimeeliteatlanta|tlc",
@@ -6450,10 +6442,10 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16597408"
        },
-       "fp": 0.024,
+       "fp": 0.022,
        "pp": 0.0,
-       "al": 0.318,
-       "any": 0.342
+       "al": 0.312,
+       "any": 0.334
       },
       {
        "id": "L2 Junior - Flex|louisianacheerforce|ice",
@@ -6477,10 +6469,10 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16596939"
        },
-       "fp": 0.001,
+       "fp": 0.002,
        "pp": 0.0,
-       "al": 0.075,
-       "any": 0.076
+       "al": 0.078,
+       "any": 0.08
       },
       {
        "id": "L2 Junior - Flex|thestingrayallstars|jade",
@@ -6506,8 +6498,8 @@
        },
        "fp": 0.001,
        "pp": 0.0,
-       "al": 0.039,
-       "any": 0.04
+       "al": 0.036,
+       "any": 0.037
       },
       {
        "id": "L2 Junior - Small|acecheercompanytuscaloosa|hotshots",
@@ -6531,10 +6523,10 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16599601"
        },
-       "fp": 0.002,
+       "fp": 0.001,
        "pp": 0.0,
-       "al": 0.066,
-       "any": 0.068
+       "al": 0.07,
+       "any": 0.071
       },
       {
        "id": "L2 Junior - Small|memphispridecheer|codered",
@@ -6585,10 +6577,10 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16598572"
        },
-       "fp": 0.061,
+       "fp": 0.059,
        "pp": 0.0,
-       "al": 0.473,
-       "any": 0.534
+       "al": 0.476,
+       "any": 0.535
       },
       {
        "id": "L2 Junior - Medium|thestingrayallstars|gray",
@@ -6612,10 +6604,10 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16598074"
        },
-       "fp": 0.036,
+       "fp": 0.037,
        "pp": 0.0,
-       "al": 0.372,
-       "any": 0.409
+       "al": 0.375,
+       "any": 0.412
       },
       {
        "id": "L2 Senior|louisianacheerforce|scarlet",
@@ -6639,10 +6631,10 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16600141"
        },
-       "fp": 0.037,
+       "fp": 0.044,
        "pp": 0.0,
-       "al": 0.42,
-       "any": 0.457
+       "al": 0.408,
+       "any": 0.453
       },
       {
        "id": "L3 Junior|starathleticsatl|aces",
@@ -6666,10 +6658,10 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16590260"
        },
-       "fp": 0.03,
+       "fp": 0.025,
        "pp": 0.0,
-       "al": 0.112,
-       "any": 0.143
+       "al": 0.119,
+       "any": 0.144
       },
       {
        "id": "L3 Junior|louisianacheerforce|pink",
@@ -6693,10 +6685,10 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16589964"
        },
-       "fp": 0.07,
+       "fp": 0.067,
        "pp": 0.0,
-       "al": 0.213,
-       "any": 0.283
+       "al": 0.204,
+       "any": 0.272
       },
       {
        "id": "L3 Junior|acecheercompanybirmingham|apaches",
@@ -6722,8 +6714,8 @@
        },
        "fp": 0.0,
        "pp": 0.0,
-       "al": 0.0,
-       "any": 0.0
+       "al": 0.001,
+       "any": 0.001
       },
       {
        "id": "L3 Junior - Flex|thestingrayallstars|gold",
@@ -6747,10 +6739,10 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16588437"
        },
-       "fp": 0.01,
+       "fp": 0.013,
        "pp": 0.0,
-       "al": 0.067,
-       "any": 0.077
+       "al": 0.062,
+       "any": 0.074
       },
       {
        "id": "L3 Junior - Flex|designerathletics|val3ntino",
@@ -6774,10 +6766,10 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16588753"
        },
-       "fp": 0.021,
+       "fp": 0.022,
        "pp": 0.0,
-       "al": 0.115,
-       "any": 0.136
+       "al": 0.107,
+       "any": 0.129
       },
       {
        "id": "L3 Junior - Flex|acecheercompanytuscaloosa|ignite",
@@ -6857,8 +6849,8 @@
        },
        "fp": 0.095,
        "pp": 0.0,
-       "al": 0.264,
-       "any": 0.358
+       "al": 0.267,
+       "any": 0.362
       },
       {
        "id": "L3 Senior - Small|thestingrayallstars|sapphire",
@@ -6909,10 +6901,10 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16595313"
        },
-       "fp": 0.666,
+       "fp": 0.667,
        "pp": 0.0,
-       "al": 0.206,
-       "any": 0.872
+       "al": 0.209,
+       "any": 0.876
       },
       {
        "id": "L3 Senior - Medium|starathleticsatl|majors",
@@ -6936,10 +6928,10 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16595932"
        },
-       "fp": 0.014,
+       "fp": 0.016,
        "pp": 0.0,
-       "al": 0.077,
-       "any": 0.091
+       "al": 0.081,
+       "any": 0.096
       },
       {
        "id": "L3 Senior - Medium|memphispridecheer|bombshells",
@@ -6965,8 +6957,8 @@
        },
        "fp": 0.006,
        "pp": 0.0,
-       "al": 0.032,
-       "any": 0.038
+       "al": 0.038,
+       "any": 0.044
       },
       {
        "id": "L4 Junior|thestingrayallstars|platinum",
@@ -6990,10 +6982,10 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16585479"
        },
-       "fp": 0.355,
+       "fp": 0.363,
        "pp": 0.0,
-       "al": 0.33,
-       "any": 0.685
+       "al": 0.327,
+       "any": 0.69
       },
       {
        "id": "L4 Junior - Flex - Small|starathleticsatl|crush",
@@ -7019,7 +7011,7 @@
        },
        "fp": 0.001,
        "pp": 0.0,
-       "al": 0.005,
+       "al": 0.004,
        "any": 0.005
       },
       {
@@ -7098,10 +7090,10 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16585082"
        },
-       "fp": 0.014,
+       "fp": 0.017,
        "pp": 0.0,
        "al": 0.055,
-       "any": 0.069
+       "any": 0.072
       },
       {
        "id": "L4 Junior - Flex - Medium|ata|jforce",
@@ -7125,10 +7117,10 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16585024"
        },
-       "fp": 0.009,
+       "fp": 0.008,
        "pp": 0.0,
        "al": 0.032,
-       "any": 0.041
+       "any": 0.04
       },
       {
        "id": "L4 Senior|thestingrayallstars|sugar",
@@ -7152,9 +7144,9 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16585852"
        },
-       "fp": 0.172,
+       "fp": 0.165,
        "pp": 0.0,
-       "al": 0.267,
+       "al": 0.273,
        "any": 0.438
       },
       {
@@ -7179,9 +7171,9 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16585585"
        },
-       "fp": 0.001,
+       "fp": 0.0,
        "pp": 0.0,
-       "al": 0.003,
+       "al": 0.004,
        "any": 0.004
       },
       {
@@ -7233,10 +7225,10 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16586097"
        },
-       "fp": 0.428,
+       "fp": 0.424,
        "pp": 0.0,
-       "al": 0.315,
-       "any": 0.743
+       "al": 0.316,
+       "any": 0.74
       },
       {
        "id": "L4 Senior Coed|acecheercompanybirmingham|braves",
@@ -7262,8 +7254,8 @@
        },
        "fp": 0.002,
        "pp": 0.0,
-       "al": 0.013,
-       "any": 0.015
+       "al": 0.01,
+       "any": 0.011
       },
       {
        "id": "L4 Senior Coed|starathleticsatl|smoke",
@@ -7314,10 +7306,10 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16586842"
        },
-       "fp": 0.004,
+       "fp": 0.003,
        "pp": 0.0,
-       "al": 0.253,
-       "any": 0.257
+       "al": 0.251,
+       "any": 0.254
       },
       {
        "id": "L5 Senior Coed|memphispridecheer|inferno",
@@ -7343,8 +7335,8 @@
        },
        "fp": 0.0,
        "pp": 0.0,
-       "al": 0.064,
-       "any": 0.064
+       "al": 0.06,
+       "any": 0.06
       },
       {
        "id": "L5 Senior Coed|designerathletics|guccigang",
@@ -7370,8 +7362,8 @@
        },
        "fp": 0.0,
        "pp": 0.0,
-       "al": 0.011,
-       "any": 0.011
+       "al": 0.007,
+       "any": 0.007
       },
       {
        "id": "L5 Senior Coed|louisianacheerforce|neon",
@@ -7422,10 +7414,10 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16590428"
        },
-       "fp": 0.008,
+       "fp": 0.011,
        "pp": 0.0,
-       "al": 0.387,
-       "any": 0.395
+       "al": 0.386,
+       "any": 0.397
       },
       {
        "id": "L5 Senior - Small|acecheercompanytuscaloosa|phoenix",
@@ -7449,9 +7441,9 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16587181"
        },
-       "fp": 0.001,
+       "fp": 0.0,
        "pp": 0.0,
-       "al": 0.041,
+       "al": 0.042,
        "any": 0.042
       },
       {
@@ -7503,10 +7495,10 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16588170"
        },
-       "fp": 0.027,
+       "fp": 0.026,
        "pp": 0.0,
-       "al": 0.57,
-       "any": 0.597
+       "al": 0.581,
+       "any": 0.607
       },
       {
        "id": "L5 Senior - Large|ata|fusion",
@@ -7584,10 +7576,10 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16590788"
        },
-       "fp": 0.056,
+       "fp": 0.053,
        "pp": 0.0,
-       "al": 0.644,
-       "any": 0.7
+       "al": 0.653,
+       "any": 0.706
       },
       {
        "id": "L6 Senior Coed - Small|acecheercompanybirmingham|warriors",
@@ -7611,10 +7603,10 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16598353"
        },
-       "fp": 0.005,
+       "fp": 0.004,
        "pp": 0.0,
        "al": 0.244,
-       "any": 0.249
+       "any": 0.248
       },
       {
        "id": "L6 Senior Coed - XSmall|ata|atomic",
@@ -7665,17 +7657,17 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16598877"
        },
-       "fp": 0.046,
+       "fp": 0.052,
        "pp": 0.0,
-       "al": 0.646,
-       "any": 0.693
+       "al": 0.637,
+       "any": 0.689
       }
      ],
      "levels": [
       {
        "lv": "L1",
        "n": 8,
-       "p_paid": 0.799,
+       "p_paid": 0.793,
        "p_two": 0.997,
        "top": {
         "team": "Ignite",
@@ -7695,8 +7687,8 @@
       {
        "lv": "L2",
        "n": 8,
-       "p_paid": 0.162,
-       "p_two": 0.927,
+       "p_paid": 0.167,
+       "p_two": 0.923,
        "top": {
         "team": "Hype",
         "program": "Star Athletics ATL",
@@ -7715,8 +7707,8 @@
       {
        "lv": "L3",
        "n": 12,
-       "p_paid": 0.912,
-       "p_two": 0.999,
+       "p_paid": 0.91,
+       "p_two": 1.0,
        "top": {
         "team": "Lime",
         "program": "The Stingray Allstars",
@@ -7735,7 +7727,7 @@
       {
        "lv": "L4",
        "n": 12,
-       "p_paid": 0.981,
+       "p_paid": 0.979,
        "p_two": 1.0,
        "top": {
         "team": "Platinum",
@@ -7755,8 +7747,8 @@
       {
        "lv": "L5",
        "n": 10,
-       "p_paid": 0.039,
-       "p_two": 0.41,
+       "p_paid": 0.041,
+       "p_two": 0.412,
        "top": {
         "team": "Shadow",
         "program": "The Stingray Allstars",
@@ -7775,7 +7767,7 @@
       {
        "lv": "L6",
        "n": 4,
-       "p_paid": 0.107,
+       "p_paid": 0.11,
        "p_two": 0.668,
        "top": {
         "team": "Steel*",
@@ -7818,7 +7810,7 @@
   }
  ],
  "meta": {
-  "updated": "2026-12-13T16:11:44Z",
+  "updated": "2026-12-13T17:10:46Z",
   "model": {
    "w1": 0.25,
    "base": 0.24,
