@@ -54,6 +54,17 @@ try:
         if len(q) == 3 and q[2].startswith('https://'): PDFS[(q[0], q[1])] = q[2]
 except OSError: pass
 COMP = jl('competitions.json'); BF = jl('bidfield.json'); BI = jl('bidinfo.json')
+# team cards: profiles.json key by program + team (any season). Teams with no card get a "live:" key and a short card built from this weekend's scores.
+PIDX = {}
+for _r in jl('profiles.json'):
+    _ss = _r.get('seasons')
+    if isinstance(_ss, str):
+        try: _ss = json.loads(_ss)
+        except ValueError: _ss = []
+    for _x in _ss or []:
+        PIDX.setdefault((nz(_x.get('program')), ncore(_x.get('team'))), str(_r['key']))
+def card_key(tab, program, team):
+    return PIDX.get((nz(program), ncore(team))) or 'live:%s|%s|%s' % (tab, program, team)
 
 # ---- posted results ----
 res = collections.defaultdict(dict)        # (eid, division, nprog, nteam) -> {'d1':..., 'd2':..., 'single':...}
@@ -240,7 +251,7 @@ def race_live(e, field, S, alloc, ui, pool):
             x = st['d1']; div46 = f['lv'] == 'L1'
             raw = x.get('raw') if x.get('raw') is not None else (x['ps'] + x['ded']) * (0.46 if div46 else 0.5)
             d1 = dict(ps=round(x['ps'], 2), ded=round(x['ded'], 2), raw=round(raw, 2), rank=x.get('rank'), video=x.get('video', ''))
-        rf.append(dict(id=f['id'], ent=b.get('ent'), program=f['program'], team=f['team'], division=f['division'], lv=f['lv'], h=f['h'],
+        rf.append(dict(id=f['id'], ent=b.get('ent') or card_key(e['tab'], f['program'], f['team']), program=f['program'], team=f['team'], division=f['division'], lv=f['lv'], h=f['h'],
                        passing=bool(b.get('passing')), ours_tab=(e['tab'] if f['ours'] else None), show=show, how=how, n=0,
                        video=(d1 or {}).get('video') or st.get('video', ''), d1=d1))
     per, lvp, lv2, _ = RL.counts(rf, S, alloc)
@@ -270,7 +281,7 @@ for e in cfg['entries']:
         ks = [k for k in res if k[0] == us_k[0] and k[1] == div]
         teams = []
         for k in ks:
-            st = team_state(k); st['ours'] = (k == us_k); teams.append(st)
+            st = team_state(k); st['ours'] = (k == us_k); st['ent'] = card_key(e['tab'], st['program'], st['team']); teams.append(st)
         us = next(t for t in teams if t['ours'])
         row['division'] = div
         row['pdf'] = PDFS.get((us_k[0], div), '')

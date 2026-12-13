@@ -514,6 +514,7 @@ function lastCompView(e,tab,comp,mode,sec){
 function passReason(id){for(const ds of ['bidfield','teams','competitions','last_season']){const d=dash.data(ds);if(d.status!=='ok')continue;const r=d.data.find(x=>x.passing&&String(x.ent!=null?x.ent:entOf(x.key))===String(id));if(r)return r.passing}return ''}
 dash.draw('profile',e=>{
   const id=(pid&&pid.value)||'';e.replaceChildren();if(!id)return;
+  if(id.startsWith('live:')){liveCard(e,id);return}
   const PR=dash.data('profiles');if(PR.status!=='ok'){e.append(el('p','cs-sub','—'));return}
   const p=PR.data.find(x=>String(x.key)===String(id));
   if(!p){e.append(el('p','cs-sub','No scores are loaded for this team yet.'));return}
@@ -682,6 +683,22 @@ function liveBanner(e,r){const b=el('div','cs-live cs-live-'+r.status);
   else if(r.status==='predicted')b.append(el('div','cs-sub','Predictions below. Actual scores replace them as Varsity posts '+r.tab+'’s division.'));
   e.append(b)}
 function tgtVal(x){if(x==null)return '—';if(x>100)return 'Not possible';if(x<80)return 'Any score';return f2(x)}
+// Team card for a team seen only on a live comp weekend (no season history on the site): this weekend's scores only.
+function liveCard(e,id){const [tab,program,team]=id.slice(5).split('|');const L=dash.data('live');const rows=L&&L.status==='ok'&&Array.isArray(L.data)?L.data:[];
+  const nk=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');const same=t=>nk(t.program)===nk(program)&&nk(t.team)===nk(team);
+  let r=rows.find(x=>x.tab===tab)||rows[0];let t=null,div='',ev=r?r.event:'',dt=r?r.dates:'';
+  for(const x of rows){const a=(x.teams||[]).find(same);if(a){r=x;t=a;div=x.division;ev=x.event;dt=x.dates;break}}
+  if(!t)for(const x of rows){const a=(((x.bids||{}).race||{}).teams||[]).find(same);if(a){r=x;t=a;div=a.division;ev=x.event;dt=x.dates;break}}
+  e.append(el('h2','cs-modal-h',program+' · '+team));
+  if(div)e.append(el('div','cs-sub',div));
+  const box=el('div','cs-card');box.append(el('div','cs-h0',ev+(dt?' · '+dt:'')));
+  if(t){const d1=t.d1,d2=t.d2;const g=el('div','cs-lv-grid');g.append(el('span'),el('span','cs-lv-hd','Raw'),el('span','cs-lv-hd','Deductions'),el('span','cs-lv-hd','Performance'));
+    if(d1)lvRow(g,'Day 1',d1);if(d2)lvRow(g,d1?'Day 2':'Score',d2);if(d1||d2)box.append(g);
+    if(t.final!=null)box.append(rhtml('cs-lv-ev','Event score <b>'+f2(t.final)+'</b>'+(t.place?' · '+ord(t.place):'')));
+    else if(t.place)box.append(rhtml('cs-lv-ev',ord(t.place)+' after Day 1'+(t.typical!=null?' · Typical Day 2 <b>'+f2(t.typical)+'</b>':'')));
+    const Ls=el('div','cs-links cs-lv-links');const v1=d1?lvVid(d1.video,'Day 1',team):null;const v2=d2?lvVid(d2.video,d1?'Day 2':'Video',team):null;
+    if(!v1&&!v2&&t.video){const v=lvVid(t.video,'Day 1',team);if(v)Ls.append(v)}if(v1)Ls.append(v1);if(v2)Ls.append(v2);if(Ls.childNodes.length)box.append(Ls)}
+  e.append(box);e.append(el('p','cs-sub','No season history for this team on the site yet.'))}
 // Division on a comp weekend (Kerri, Dec 12, 2026): ranked by Day 1 performance score, then by event score once Day 2 posts.
 // Each tile: the site's video icons (Day 1, then Day 1 and Day 2), the score-sheet icon with the breakdown, and, after Day 1 only, the team's typical Day 2 (shown, never used to rank).
 const LVS={};
@@ -698,7 +715,7 @@ function liveDivision(e,tab,r){
   {const u=safeUrl(r.pdf);if(u){const a=el('a','cs-lv-pdf');a.href=u;a.target='_blank';a.rel='noopener';a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5h8l4.5 4.5v14.5H6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 2.5V7h4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span>Scoring PDF</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m-4.5-4.5L12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     a.title='Varsity score breakdown for the division ('+(fin?'Day 1 and Day 2':'Day 1')+')';a.setAttribute('aria-label','Open the Varsity scoring PDF for '+(r.division||'the division'));e.append(a)}}
   for(const t of T){const id=t.program+'|'+t.team;const c=el('div','cs-card'+(t.ours?' cs-ours':''));const row=el('div','cs-row');row.append(el('div','cs-rank',t.place?String(t.place):'·'));
-    const m=el('div','cs-main');m.append(nameEl(t.program+' · '+t.team,null));
+    const m=el('div','cs-main');m.append(nameEl(t.program+' · '+t.team,t.ent));
     if(!fin&&t.typical!=null)m.append(rhtml('cs-sub cs-lv-typ','Typical Day 2 <b>'+f2(t.typical)+'</b>'));
     const L=el('div','cs-links cs-lv-links');
     const v1=t.d1?lvVid(t.d1.video,'Day 1',t.team):null;const v2=t.d2?lvVid(t.d2.video,t.d1?'Day 2':'Video',t.team):null;if(v1)L.append(v1);if(v2)L.append(v2);
