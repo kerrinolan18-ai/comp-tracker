@@ -392,3 +392,8 @@ details.cs-sheetjoined{margin-top:0}details.cs-sheetjoined>summary.cs-sheetsum{d
 .cs{display:flex;flex-direction:column;min-height:calc(100vh - 8px);min-height:calc(100dvh - 8px);box-sizing:border-box}
 .cs>*{flex:0 0 auto;min-width:0}
 .cs>.cs-tabbar{margin-top:auto!important}
+
+/* score sheets inside cards (Dec 14): short headers and tighter numbers when the sheet is narrow */
+.cs-evt .cs-lv-sheet{container-type:inline-size}
+.cs-hd-s{display:none}
+@container (max-width:330px){.cs-hd-f{display:none}.cs-hd-s{display:inline}.cs-lv-grid{gap:3px 6px;font-size:11.5px}}

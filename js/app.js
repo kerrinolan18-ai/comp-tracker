@@ -58,10 +58,13 @@ function link(href,text,src,field,key){const u=safeUrl(href);if(!u)return null;c
   if(/^▶/.test(t)){const lab=t.replace(/^▶\s*/,'');icoLink(a,'vid',/^Watch /.test(lab)?lab:'Watch video'+(lab&&lab!=='Video'?' · '+lab:''))}
   else if(t==='Instagram')icoLink(a,'ig','Instagram');
   else a.textContent=t;
+  if(/^▶/.test(t)&&isLastUrl(u))lastSzn(a);
   if(src)mark(a,src,field,key);return a}
 // last season's video shown where this season's would be: grey icon with a 25-26 badge (position unchanged)
+// a Varsity TV video from a 2025-26 event (event ids below 16,000,000; 2026-27 events start at 16,155,998)
+function isLastUrl(u){const m=String(u||'').match(/tv\.varsity\.com\/events\/(\d+)/);return !!(m&&+m[1]<16000000)}
 function isLastLab(l){return /\(last season\)|^\s*2025-26/i.test(String(l||''))}
-function lastSzn(a){if(a){a.classList.add('cs-ico-last');const t='Last season’s video (2025-26)'+(a.title?' · '+a.title.replace(/^Watch video · /,'').replace(/\s*\(last season\)/i,''):'');a.title=t;a.setAttribute('aria-label',t)}return a}
+function lastSzn(a){if(a&&!a.classList.contains('cs-ico-last')){a.classList.add('cs-ico-last');const t='Last season’s video (2025-26)'+(a.title?' · '+a.title.replace(/^Watch video · /,'').replace(/\s*\(last season\)/i,''):'');a.title=t;a.setAttribute('aria-label',t)}return a}
 function evLinks(url,fb,src,field,key){const L=el('div','cs-links');const a=link(url,'▶ Watch Video',src,field,key);
   if(a)L.append(a);else{const b=fb&&link(fb.url,'▶ Watch Highest Score Performance');const note='No video from this event available'+(b&&fb.label?'; link is the season’s highest-scoring performance ('+fb.label+')':'')+'.';
     if(b){b.classList.add('cs-ico-star');b.title=note;b.setAttribute('aria-label','Watch Highest Score Performance. '+note);L.append(b)}else L.append(el('span','cs-sub cs-novid','No video'))}
@@ -254,17 +257,21 @@ function links(m,r,src){const L=el('div','cs-links');
   const ig=link(r.instagram,'Instagram',src,'instagram',r.key);if(ig)L.append(ig);
   if(L.childNodes.length)m.append(L)}
 function rdLine(x){return f2(x.ps)+(x.ded?' (−'+f2(x.ded)+' deductions)':' (no deductions)')+(x.rank?' · '+ord(x.rank):'')}
+// Score sheet in every scoresheet drop-down (Kerri, Dec 14, 2026): the stacked layout from the comp-weekend view, one row per round
+// (Raw, Deductions, Performance, Event). Event = that round's performance score, and the event score on the last round.
 function evtBlock(name,date,place,brk,es,rd,src,key){
-  rd=JA(rd);
-  const b=el('div','cs-evt');b.append(el('div','cs-evt-name',name));const kv=el('dl','cs-kv');
-  const add=(k,v,f)=>{const dd=el('dd',null,v);if(src&&f)mark(dd,src,f,key);kv.append(el('dt',null,k),dd)};
-  add('Date',date,'date');add('Place',place?ord(place)+(brk?' (break '+brk+')':''):'—','rank');add('Event score',f2(es),'es');
-  const fin=rd.filter(x=>x.round==='Finals'||x.round==='Day 2');const pre=rd.filter(x=>!(x.round==='Finals'||x.round==='Day 2'));
-  if(fin.length)add(fin[0].round==='Day 2'?'Day 2 score':'Finals score',rdLine(fin[0]));
-  for(const x of pre)add(x.round==='Day 1'?'Day 1 score':(x.round+' score'),rdLine(x));
-  if(!pre.length&&fin.length)add('Prelims score','— (one-round event)');
-  if(!fin.length&&!pre.length)add('Scores','—');
-  b.append(kv);return b}
+  rd=JA(rd).slice();const RO={'Wild Card':0,'Prelims':1,'Round 1':1,'Day 1':1,'Semi-Finals':2,'Round 2':3,'Finals':4,'Day 2':4};
+  rd.sort((a,b)=>(RO[a.round]??2)-(RO[b.round]??2));
+  const L1=/^Blush\|/.test(String(key||''))||/L1 /.test(String(name||''));
+  const b=el('div','cs-evt');b.append(el('div','cs-evt-name',name));
+  const sub=el('div','cs-sub cs-small');sub.append(document.createTextNode([date,place?ord(place)+(brk?' (break '+brk+')':''):''].filter(Boolean).join(' · ')));if(src)mark(sub,src,'rank',key);b.append(sub);
+  if(!rd.length){const sh=el('div','cs-lv-sheet');sh.append(rhtml(null,'Event score <b>'+f2(es)+'</b>'));b.append(sh);return b}
+  const sh=el('div','cs-lv-sheet');const g=el('div','cs-lv-grid');
+  const hd=(f,sh)=>{const x=el('span','cs-lv-hd');x.append(el('span','cs-hd-f',f),el('span','cs-hd-s',sh));return x};
+  g.append(el('span'),hd('Raw','Raw'),hd('Deductions','Ded.'),hd('Performance','Perf.'),hd('Event','Event'));
+  rd.forEach((x,k)=>{const raw=x.raw!=null?x.raw:(x.ps!=null?(L1?(x.ps+(x.ded||0))*0.46:(x.ps+(x.ded||0))/2):null);
+    const last=k===rd.length-1;const lab=rd.length===1?'Score':x.round;lvRow(g,lab,{raw,ded:x.ded,ps:x.ps},last?es:x.ps)});
+  sh.append(g);b.append(sh);return b}
 function teamCard(r,x,P){
   const s=x.s;const c=el('div','cs-card'+(r.ours?' cs-ours':'')+(r.passing?' cs-pass':''));c.id=cardId('team',r.key);
   const row=el('div','cs-row');row.append(el('div','cs-rank',String(x.rank)));
@@ -274,7 +281,7 @@ function teamCard(r,x,P){
   links(m,r,'teams');
   if(s.ev.length||s.manual.length){const d=el('details','cs-detail');d.append(sheetSum(s.n+' event'+(s.n>1?'s':'')+' this season'));
     for(const p of s.ev)d.append(evtBlock(p.event,p.date,p.rank,p.brk,p.es,p.rd||[],'results_2627',p.key));
-    for(const mr of s.manual){const rd=mr.ps2!=null?[{round:'Day 1',ps:mr.ps1,ded:mr.ded1||0},{round:'Day 2',ps:mr.ps2,ded:mr.ded2||0}]:[{round:'Finals',ps:mr.ps1,ded:mr.ded1||0}];
+    for(const mr of s.manual){const rd=mr.ps2!=null?[{round:'Day 1',raw:mr.raw1,ps:mr.ps1,ded:mr.ded1||0},{round:'Day 2',raw:mr.raw2,ps:mr.ps2,ded:mr.ded2||0}]:[{round:'Finals',raw:mr.raw1,ps:mr.ps1,ded:mr.ded1||0}];
       d.append(evtBlock((COMPN[mr.comp]||mr.comp)+' (non-Varsity)',COMPD[mr.comp]||'',mr.place,'',mr.es,rd,null,null))}
     m.append(d)}
   row.append(m);
@@ -337,7 +344,7 @@ function seasonSheet(ent,program,team,comp){const ot=ourTab(program,team);let ev
   const n=ev.length+man.length;if(!n)return null;
   const d=el('details','cs-detail');d.append(sheetSum(n+' event'+(n>1?'s':'')+(comp&&compDone(ent,comp,ot)?' at this competition':' this season')));
   for(const p of ev)d.append(evtBlock(p.event,p.date,p.rank,p.brk,p.es,p.rd||[],'results_2627',p.key));
-  for(const mr of man){const rd=mr.ps2!=null?[{round:'Day 1',ps:mr.ps1,ded:mr.ded1||0},{round:'Day 2',ps:mr.ps2,ded:mr.ded2||0}]:[{round:'Finals',ps:mr.ps1,ded:mr.ded1||0}];
+  for(const mr of man){const rd=mr.ps2!=null?[{round:'Day 1',raw:mr.raw1,ps:mr.ps1,ded:mr.ded1||0},{round:'Day 2',raw:mr.raw2,ps:mr.ps2,ded:mr.ded2||0}]:[{round:'Finals',raw:mr.raw1,ps:mr.ps1,ded:mr.ded1||0}];
     d.append(evtBlock((COMPN[mr.comp]||mr.comp)+' (non-Varsity)',COMPD[mr.comp]||'',mr.place,'',mr.es,rd,null,null))}
   return d}
 // tag for a team with no 2025-26 record in this division: a new team, or one whose program had a different team here last season
@@ -598,12 +605,10 @@ dash.draw('season',e=>{
     }else if(mr){
       sc.append(markId(el('div','cs-big',f2(mr.es)),'es',mr.id));
       const det=el('details','cs-detail');det.append(sheetSum('Score breakdown'));
-      const kv=el('dl','cs-kv');
-      const add=(k,v,f)=>{kv.append(el('dt',null,k),markId(el('dd',null,v),f,mr.id))};
-      add('Day 1 raw',f2(mr.raw1),'raw1');add('Day 1 deductions',f2(mr.ded1),'ded1');add('Day 1 performance',f2(mr.ps1),'ps1');
-      if(mr.raw2!=null){add('Day 2 raw',f2(mr.raw2),'raw2');add('Day 2 deductions',f2(mr.ded2),'ded2');add('Day 2 performance',f2(mr.ps2),'ps2');add('Weighting',Math.round(mr.w1)+'% / '+(100-Math.round(mr.w1))+'%','w1')}
-      add('Event score',f2(mr.es),'es');if(mr.place)add('Place',String(mr.place),'place');
-      det.append(kv);m.append(det);
+      {const rd=mr.ps2!=null?[{round:'Day 1',raw:mr.raw1,ps:mr.ps1,ded:mr.ded1||0},{round:'Day 2',raw:mr.raw2,ps:mr.ps2,ded:mr.ded2||0}]:[{round:'Finals',raw:mr.raw1,ps:mr.ps1,ded:mr.ded1||0}];
+        det.append(evtBlock(s.name,s.label,mr.place,'',mr.es,rd,null,tab+'|'));
+        if(mr.raw2!=null)det.append(el('div','cs-sub cs-small','Weighting: Day 1 '+Math.round(mr.w1)+'% / Day 2 '+(100-Math.round(mr.w1))+'%'))}
+      m.append(det);
     }else if(s.status==='completed'&&!s.varsity){sc.append(el('div','cs-sub','Score not entered yet'))}
     else if(s.status==='completed'){sc.append(el('div','cs-sub','No Varsity score found'))}
     else sc.append(val('div','cs-sub',s.list_status==='shared'?'Team list shared':(s.varsity?'Team list coming soon':'Upcoming'),'season','list_status',s.key));
