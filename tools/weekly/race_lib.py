@@ -62,7 +62,7 @@ def team_rows(field, per, nsim):
         rows.append(dict(id=f['id'], ent=f.get('ent'), program=f['program'], team=f['team'], division=f['division'], lv=f['lv'],
                          show=None if f.get('show') is None else round(f['show'], 2), how=f.get('how', 'none'), n=f.get('n', 0),
                          h=f['h'], holds=HOLDNAME.get(f['h'], ''), passing=bool(f.get('passing')), ours_tab=f.get('ours_tab'),
-                         video=f.get('video') or '', d1=f.get('d1'),
+                         video=f.get('video') or '', d1=f.get('d1'), d2=f.get('d2'), final=f.get('final'), w1=f.get('w1'),
                          fp=round(c['Full Paid'] / nsim, 3), pp=round(c['Partial-Paid'] / nsim, 3), al=round(c['At-Large'] / nsim, 3),
                          any=round(sum(c.values()) / nsim, 3)))
     return rows

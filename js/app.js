@@ -676,11 +676,11 @@ document.querySelectorAll('form.cs-form').forEach(f=>{
 function liveFor(tab,comp){const L=dash.data('live');if(!L||L.status!=='ok'||!Array.isArray(L.data))return null;return L.data.find(r=>r.tab===tab&&r.comp===comp)||null}
 function liveTime(iso){const d=new Date(iso);if(isNaN(d))return '';return d.toLocaleString('en-US',{weekday:'short',hour:'numeric',minute:'2-digit',timeZone:'America/Los_Angeles'})+' PT'}
 const LVSTAT={predicted:'Predicted',day1:'Day 1 posted',final:'Final'};
-function liveBanner(e,r){const b=el('div','cs-live cs-live-'+r.status);
-  const t=el('div','cs-live-top');t.append(el('span','cs-live-dot'),el('span','cs-live-st',r.status==='predicted'?'Waiting for scores':LVSTAT[r.status]));
+function liveBanner(e,r,over){const stt=over||r.status;const b=el('div','cs-live cs-live-'+(stt==='day2'?'day1':stt));
+  const t=el('div','cs-live-top');t.append(el('span','cs-live-dot'),el('span','cs-live-st',stt==='predicted'?'Waiting for scores':(stt==='day2'?'Day 2 posting':LVSTAT[stt])));
   t.append(el('span','cs-sub cs-live-upd','Updated '+liveTime(r.updated)));b.append(t);
   if(r.test)b.append(el('div','cs-sub cs-live-test','Test: '+r.event+' ('+r.dates+'), with '+r.us_program+' · '+r.us_team+' standing in for '+r.tab+'.'));
-  else if(r.status==='predicted')b.append(el('div','cs-sub','Predictions below. Actual scores replace them as Varsity posts '+r.tab+'’s division.'));
+  else if(stt==='predicted')b.append(el('div','cs-sub','Predictions below. Actual scores replace them as Varsity posts '+r.tab+'’s division.'));
   e.append(b)}
 function tgtVal(x){if(x==null)return '—';if(x>100)return 'Not possible';if(x<80)return 'Any score';return f2(x)}
 // Team card for a team seen only on a live comp weekend (no season history on the site): this weekend's scores only.
@@ -692,8 +692,7 @@ function liveCard(e,id){const [tab,program,team]=id.slice(5).split('|');const L=
   e.append(el('h2','cs-modal-h',program+' · '+team));
   if(div)e.append(el('div','cs-sub',div));
   const box=el('div','cs-card');box.append(el('div','cs-h0',ev+(dt?' · '+dt:'')));
-  if(t){const d1=t.d1,d2=t.d2;const g=el('div','cs-lv-grid');g.append(el('span'),el('span','cs-lv-hd','Raw'),el('span','cs-lv-hd','Deductions'),el('span','cs-lv-hd','Performance'));
-    if(d1)lvRow(g,'Day 1',d1);if(d2)lvRow(g,d1?'Day 2':'Score',d2);if(d1||d2)box.append(g);
+  if(t){const d1=t.d1,d2=t.d2;if(d1||d2)box.append(lvSheet(t));
     if(t.final!=null)box.append(rhtml('cs-lv-ev','Event score <b>'+f2(t.final)+'</b>'+(t.place?' · '+ord(t.place):'')));
     else if(t.place)box.append(rhtml('cs-lv-ev',ord(t.place)+' after Day 1'+(t.typical!=null?' · Typical Day 2 <b>'+f2(t.typical)+'</b>':'')));
     const Ls=el('div','cs-links cs-lv-links');const v1=d1?lvVid(d1.video,'Day 1',team):null;const v2=d2?lvVid(d2.video,d1?'Day 2':'Video',team):null;
@@ -704,7 +703,11 @@ function liveCard(e,id){const [tab,program,team]=id.slice(5).split('|');const L=
 const LVS={};
 function lvVid(u,lab,team){const h=safeUrl(u);if(!h)return null;const a=el('a','cs-ico cs-ico-vid cs-lv-vid');a.href=h;a.target='_blank';a.rel='noopener';a.innerHTML=ICO.vid;a.title='Watch Video · '+lab;a.setAttribute('aria-label','Watch '+team+'’s '+lab+' video');
   const w=el('span','cs-lv-vl');w.append(a,el('span','cs-lv-vt',lab));return w}
-function lvRow(g,lab,d){g.append(el('span','cs-lv-shl',lab),el('b',null,d.raw!=null?f2(d.raw):'—'),el('b',null,f2(d.ded||0)),el('b',null,f2(d.ps)))}
+function lvRow(g,lab,d,ev){g.append(el('span','cs-lv-shl',lab),el('b',null,d.raw!=null?f2(d.raw):'—'),el('b',null,f2(d.ded||0)),el('b',null,f2(d.ps)),el('b','cs-lv-evc',ev!=null?f2(ev):'—'))}
+// Score sheet (Kerri, Dec 13, 2026): one row per day; Event column = Day 1 performance on the Day 1 row, the event score on the Day 2 row.
+function lvSheet(t){const sh=el('div','cs-lv-sheet');const g=el('div','cs-lv-grid');
+  g.append(el('span'),el('span','cs-lv-hd','Raw'),el('span','cs-lv-hd','Deductions'),el('span','cs-lv-hd','Performance'),el('span','cs-lv-hd','Event'));
+  if(t.d1)lvRow(g,'Day 1',t.d1,t.d1.ps);if(t.d2)lvRow(g,t.d1?'Day 2':'Score',t.d2,t.final!=null?t.final:t.d2.ps);sh.append(g);return sh}
 function liveDivision(e,tab,r){
   const T=r.teams||[];const fin=r.status==='final';const key=tab+'|'+r.comp;const redo=()=>drawComp(e);
   const hr=el('div','cs-ov-hrow');hr.append(el('div','cs-h',(r.division||'Division')+' · '+T.length+' · '+(fin?'ranked by event score':'ranked by Day 1 score')));
@@ -722,14 +725,10 @@ function liveDivision(e,tab,r){
     if(t.d1||t.d2){const b=el('button','cs-ico cs-ico-sheet');b.type='button';b.innerHTML=ICO.sheet;const lab=fin?'Score sheet':'Day 1 score sheet';b.title=lab;b.setAttribute('aria-label','Show '+t.team+'’s '+lab.toLowerCase());
       b.setAttribute('aria-expanded',LVS[key]===id?'true':'false');b.onclick=()=>{LVS[key]=LVS[key]===id?null:id;redo()};L.append(b)}
     m.append(L);
-    if(LVS[key]===id){const sh=el('div','cs-lv-sheet');const g=el('div','cs-lv-grid');g.append(el('span'),el('span','cs-lv-hd','Raw'),el('span','cs-lv-hd','Deductions'),el('span','cs-lv-hd','Performance'));
-      if(t.d1)lvRow(g,'Day 1',t.d1);if(t.d2)lvRow(g,t.d1?'Day 2':'Score',t.d2);sh.append(g);
-      if(t.d1&&t.d2&&t.final!=null){const w1=t.w1!=null?t.w1:0.25;sh.append(rhtml('cs-lv-ev','Event score '+Math.round(w1*100)+'% × '+f2(t.d1.ps)+' + '+Math.round((1-w1)*100)+'% × '+f2(t.d2.ps)+' = <b>'+f2(t.final)+'</b>'))}
-      m.append(sh)}
     row.append(m);const sc=el('div','cs-score');
     if(fin&&t.final!=null)sc.append(el('div','cs-big',f2(t.final)),el('div','cs-sub','event score'));
     else if(t.d1)sc.append(el('div','cs-big',f2(t.d1.ps)),el('div','cs-sub','Day 1'));
-    row.append(sc);c.append(row);e.append(c);
+    row.append(sc);c.append(row);if(LVS[key]===id)c.append(lvSheet(t));e.append(c);
     if(t.ours&&t.place)pinUs(e,tab,ord(t.place)+' of '+T.length,f2(fin&&t.final!=null?t.final:t.d1.ps),fin?'event score':'Day 1')}
 }
 function liveBids(e,tab,r,sec){const B=r.bids;if(!B){e.append(el('div','cs-soon','Live bid chances appear once '+tab+'’s Day 1 posts.'));return}
@@ -758,7 +757,9 @@ function liveBids(e,tab,r,sec){const B=r.bids;if(!B){e.append(el('div','cs-soon'
   e.append(det);
   if(k>=0)pinUs(e,tab,ord(k+1)+' of '+R.length,f2(R[k].score),R[k].how==='final'?'final':'projected')
 }
-function liveView(e,tab,mode,sec,r){liveBanner(e,r);if(r.status==='predicted')return false;
+function liveView(e,tab,mode,sec,r){
+  const RC=mode!=='division'&&r.bids&&r.bids.race?rstatus(rparse(r.bids.race.teams,[])):null;
+  liveBanner(e,r,RC?(RC.final&&!RC.day1&&!RC.wait?'final':(RC.final?'day2':(RC.day1?'day1':'predicted'))):null);if(r.status==='predicted')return false;
   if(mode==='division')liveDivision(e,tab,r);else if(r.bids&&r.bids.race)raceView(e,tab,r.comp,r.bids.race,r);else liveBids(e,tab,r,sec);return true}
 // ---- Bid race (Kerri's redesign, Dec 11, 2026). Data: data/race.json (tools/weekly/race.py); on comp weekends live.json bids.race (tools/weekly/live.py) ----
 const RS={};const rst=(tab,comp)=>RS[tab+'|'+comp]||(RS[tab+'|'+comp]={lap:0,sel:null,cm:'any',add:{},open:false,info:false,lp:false,rb:false,ps:false,sheet:null,grp:false,dd:false});
@@ -786,17 +787,27 @@ function rchanceDD(st,opts,redo){const w=el('div','cs-rc-dd');w.append(el('span'
 function rpick(t,cm){return cm==='fp'?t.fp:cm==='pp'?t.pp:cm==='al'?t.al:t.any}
 function rholds(t){if(!t.holds||t.holds==='Full Paid')return null;const w=el('span','cs-rc-hold');w.append(el('span','cs-rc-holdp','Holds '+t.holds),el('span','cs-rc-holdn','Full Paid only'));return w}
 function rhow(t,live){if(t.show==null)return 'no score yet';if(t.how==='final')return f2(t.show)+' final';if(t.how==='day1')return 'Day 1 '+f2(t.show);if(t.how==='tsn')return f2(t.show)+' TSN';return f2(t.show)+' avg'}
-// Day 1: the dashboard's own video and score-sheet icons, then the sheet (raw, deductions, performance)
-function rd1icons(t,st,redo){const w=el('span','cs-rc-icons');
-  const u=safeUrl(t.d1&&t.d1.video);if(u){const a=el('a','cs-ico');a.href=u;a.target='_blank';a.rel='noopener';a.innerHTML=ICO.vid;a.title='Watch Video · Day 1';a.setAttribute('aria-label','Watch '+t.team+'’s Day 1 video');w.append(a)}
-  const b=el('button','cs-ico cs-ico-sheet');b.type='button';b.innerHTML=ICO.sheet;b.title='Day 1 score sheet';b.setAttribute('aria-label','Show '+t.team+'’s Day 1 score sheet');b.setAttribute('aria-expanded',st.sheet===t.id?'true':'false');
+// Race rows (Kerri, Dec 13, 2026): every score says what it is (Final = event score, Day 1, Avg = 2026-27 season average),
+// then the Day 1 and Day 2 video icons and the score-sheet icon once posted; the sheet is the same one the division view uses.
+const RLAB={final:['Final','cs-sl-fin'],day1:['Day 1','cs-sl-d1'],avg:['Avg','cs-sl-avg'],tsn:['TSN','cs-sl-avg']};
+function rscore(t){const w=el('span','cs-rc-tsub cs-rc-sline');if(t.show==null){w.append(el('span','cs-sl cs-sl-none','No score yet'));return w}
+  const L=RLAB[t.how]||RLAB.avg;w.append(el('span','cs-sl '+L[1],L[0]),el('b','cs-sl-v',f2(t.show)));return w}
+function ricons(t,st,redo){if(!t.d1&&!t.d2)return null;const w=el('span','cs-links cs-lv-links cs-rc-icons');
+  const v1=t.d1?lvVid(t.d1.video,'Day 1',t.team):null;const v2=t.d2?lvVid(t.d2.video,t.d1?'Day 2':'Video',t.team):null;if(v1)w.append(v1);if(v2)w.append(v2);
+  const b=el('button','cs-ico cs-ico-sheet');b.type='button';b.innerHTML=ICO.sheet;b.title='Score sheet';b.setAttribute('aria-label','Show '+t.team+'’s score sheet');b.setAttribute('aria-expanded',st.sheet===t.id?'true':'false');
   b.onclick=ev=>{ev.stopPropagation();st.sheet=st.sheet===t.id?null:t.id;redo()};w.append(b);return w}
-function rsheet(t){const s=el('div','cs-rc-sheet');s.append(rhtml(null,'Raw <b>'+f2(t.d1.raw)+'</b>'),rhtml(null,'Deductions <b>'+f2(t.d1.ded)+'</b>'),rhtml(null,'Performance <b>'+f2(t.d1.ps)+'</b>'));return s}
+function rsheet(t){const s=lvSheet(t);s.classList.add('cs-rc-sheet');return s}
+// Live race status: counts across the whole race, not just our division
+function rstatus(T){const c={final:0,day1:0,wait:0};for(const t of T){if(t.how==='final')c.final++;else if(t.how==='day1')c.day1++;else c.wait++}return c}
 
 function raceView(e,tab,comp,R,live){
   const st=rst(tab,comp);const redo=()=>drawComp(e);
-  const kind=R.kind;const day1=R.our_how==='day1'||(R.teams||[]).some(t=>t.how==='day1');const fin=live&&live.status==='final';
-  if(fin){const w=el('div','cs-lv-warn');w.append(el('b',null,'Predicted bids, not official. '),document.createTextNode('Estimated from posted scores and the published bid rules. Only the event producer awards bids.'));e.append(w)}
+  const kind=R.kind;const day1=R.our_how==='day1'||(R.teams||[]).some(t=>t.how==='day1');
+  const RS=live?rstatus(R.teams||[]):null;const fin=!!(RS&&RS.final&&!RS.day1&&!RS.wait);
+  if(RS&&RS.final){const w=el('div','cs-lv-warn');w.append(el('b',null,'Predicted bids, not official. '),document.createTextNode('Estimated from posted scores and the published bid rules. Only the event producer awards bids.'));e.append(w)}
+  if(RS){const k=el('div','cs-rc-stat');k.append(el('span','cs-rc-statt',fin?'All bid-race scores are final':'Bid-race scores so far'));
+    const add=(n,cls,lab)=>{if(n){const x=el('span','cs-rc-statc');x.append(el('span','cs-sl '+cls,lab),el('b',null,String(n)));k.append(x)}};
+    add(RS.final,'cs-sl-fin','Final');add(RS.day1,'cs-sl-d1','Day 1');add(RS.wait,'cs-sl-avg','Avg · not posted');e.append(k)}
   // likely-to-pass teams added back: swap in that run's chances
   const addIds=Object.keys(st.add).filter(k=>st.add[k]).sort();const ab=addIds.length&&R.addback?R.addback[addIds.join('+')]:null;
   const P=R.passing||[];
@@ -849,7 +860,7 @@ function raceView(e,tab,comp,R,live){
   // 3. path drop-down with the score ladder
   if(held!=='Full Paid'&&R.our_show!=null){const ps=el('section','cs-rc-path');const b=el('button','cs-rc-droph');b.type='button';b.setAttribute('aria-expanded',st.open?'true':'false');
     b.append(el('span','cs-rc-dropt',tab+'’s path to a bid'),rhtml('cs-rc-chev'+(st.open?' cs-rc-up':''),RCHEV));b.onclick=()=>{st.open=!st.open;redo()};ps.append(b);
-    if(st.open){const w=el('div','cs-rc-dropb');const tx=el('div','cs-rc-ptxt');tx.innerHTML=day1?rpathDay1(tab,R,T):(R.path||'');w.append(tx);
+    if(st.open){const w=el('div','cs-rc-dropb');const tx=el('div','cs-rc-ptxt');tx.innerHTML=R.our_how==='final'?rpathFinal(tab,R,T):(day1?rpathDay1(tab,R,T):(R.path||''));w.append(tx);
       const lad=R.ladder||[];
       if(lad.length&&!held){const d2=lad[0].day2;w.append(el('div','cs-rc-lt',d2?'What Day 2 score gets '+tab+' a bid?':'What score gets '+tab+' a bid?'),el('div','cs-rc-ls',d2?tab+'’s chance if its Day 2 score is exactly this, with its Day 1 score locked in.':tab+'’s chance if its '+COMPN[comp]+' event score is exactly this.'));
         const lg=el('div','cs-rc-leg');lg.append(rhtml(null,'<i class="cs-rc-sw1"></i>'+paidL),rhtml(null,'<i class="cs-rc-sw2"></i>At-Large'));w.append(lg);
@@ -866,6 +877,12 @@ function rpathDay1(tab,R,T){const lv=R.our_lv;const L=T.filter(t=>(R.kind!=='sum
   let s=tab+' is '+ord(i+1)+' in '+grp+' after Day 1: <b>'+f2(me.show)+'</b>';
   if(a)s+=', '+f2(a.show-me.show)+' behind <b>'+esc(a.team)+' ('+f2(a.show)+')</b>';if(b)s+=(a?' and ':', ')+f2(me.show-b.show)+' ahead of <b>'+esc(b.team)+' ('+f2(b.show)+')</b>';
   return s+'. Day 2 counts for 75% of the event score.'}
+function rpathFinal(tab,R,T){const o=R.ours||{};const RS=rstatus(T);const pend=RS.day1+RS.wait;
+  let s=tab+'’s final event score: <b>'+f2(R.our_show)+'</b>. ';
+  const typ=o.fp>=0.995?'Full Paid':o.pp>=0.995?'Partial-Paid':o.al>=0.995?'At-Large':null;
+  if(!pend)s+=typ?'Predicted bid: <b>'+typ+'</b>.':(o.any<=0.005?'Not in a predicted bid spot.':'Chance of any bid: <b>'+rpc(o.any)+'</b>.');
+  else s+=pend+' team'+(pend===1?'':'s')+' in the race '+(pend===1?'is':'are')+' still waiting on Day 2. Chance of any bid for now: <b>'+rpc(o.any||0)+'</b>.';
+  return s+' Predicted only; the event producer awards bids.'}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 
 function raceSummit(e,tab,comp,R,T,levels,st,redo,isUs,day1,P){
@@ -880,12 +897,13 @@ function raceSummit(e,tab,comp,R,T,levels,st,redo,isUs,day1,P){
   const lap=st.lap;const lst=lap?ord2:ord1;
   const out2=ord2.length>nAL2?ord2[ord2.length-1]:null;
   box.append(el('div','cs-rc-boxsub',lap?nAL2+' bids for '+n+' levels'+(out2?' · Most likely to miss out: '+out2:''):'Every level gets a bid'));
-  const ch=el('div','cs-rc-colh');ch.append(el('span',null,'Medal = level’s '+(lap?'2nd-best ':'top ')+(R.our_how==='final'?'event score':(day1?'Day 1 score':'average'))),el('span',null,lap?'Level’s chance of 2nd bid':'Level’s chance of Paid'));box.append(ch);
+  const ch=el('div','cs-rc-colh');ch.append(el('span',null,'Medal = level’s '+(lap?'2nd-best ':'top ')+'score'),el('span',null,lap?'Level’s chance of 2nd bid':'Level’s chance of Paid'));box.append(ch);
   lst.forEach((lv,i)=>{const L=byLv[lv];const m=lap?L.second:L.top;const p=lap?L.p_two:L.p_paid;const slot=lap?slot2(i):slot1(i);
     const mine=lv===R.our_lv;const row=el('div','cs-rc-lvrow'+(mine?' cs-rc-mine':'')+(st.sel===lv?' cs-rc-sel':'')+(slot==='Out'?' cs-rc-out':''));row.tabIndex=0;row.setAttribute('role','button');row.setAttribute('aria-label','See the Level '+lv.slice(1)+' heat');
     row.onclick=ev=>{if(ev.target.closest('.cs-tlink'))return;st.sel=lv;redo()};row.onkeydown=ev=>{if((ev.key==='Enter'||ev.key===' ')&&!ev.target.closest('.cs-tlink')){ev.preventDefault();st.sel=lv;redo()}};
     const pill=el('span','cs-rc-pill'+(slot.startsWith('Paid')?' cs-rc-paid':slot==='Out'?' cs-rc-outp':''));pill.innerHTML=esc(slot).replace('At-Large ','At-Large<br>');
     const nm=el('span','cs-rc-lvn');nm.append(el('span','cs-rc-lv',lv));nm.append(m?nameEl(m.team,m.ent):el('span','cs-rc-none','No scores'));
+    {const tm=m&&T.find(x=>x.id===m.id);if(tm&&tm.how&&tm.how!=='none'){const L=RLAB[tm.how]||RLAB.avg;nm.append(el('span','cs-sl cs-sl-sm '+L[1],L[0]))}}
     const tr=rtrack();tr.append(rpiece(rmedal(m?f2(m.score):'?',mine?'cs-rc-mmine':(m?'':'cs-rc-mghost')),p,14,78));
     row.append(pill,nm,tr,el('span','cs-rc-pct',rpc(p)));box.append(row)});
   // swipe between laps
@@ -916,12 +934,12 @@ function raceSummit(e,tab,comp,R,T,levels,st,redo,isUs,day1,P){
 }
 function rheatRow(t,st,redo,mine){
   const r=el('div','cs-rc-trow'+(mine?' cs-rc-mine':'')+(t.passing?' cs-rc-passrow':''));
-  const a=el('span','cs-rc-tn');a.append(nameEl(t.team,t.ent));
+  const a=el('span','cs-rc-tn');a.append(nameEl(t.team,t.ent),el('span','cs-rc-tsub',t.division));
   const hp=rholds(t);if(hp)a.append(hp);if(t.passing)a.append(chip('Likely to pass','cs-passchip'));
-  const sub=el('span','cs-rc-tsub cs-rc-scl');sub.append(el('span',null,rhow(t)));if(t.how==='day1'&&t.d1)sub.append(rd1icons(t,st,redo));a.append(sub);
+  a.append(rscore(t));const ic=ricons(t,st,redo);
   const tr=rtrack();tr.append(rpiece(rhtml('cs-rc-mega',RMEGA(mine?'var(--cs-accent-text)':(t.passing?'#b07a1e':'#3a3f46'))),rpick(t,st.cm),6,86));
-  r.append(a,tr,el('span','cs-rc-pct',rpc(rpick(t,st.cm))));
-  const out=[r];if(st.sheet===t.id&&t.d1)out.push(rsheet(t));return out}
+  r.append(a,tr,el('span','cs-rc-pct',rpc(rpick(t,st.cm))));if(ic){ic.classList.add('cs-rc-icrow');r.append(ic)}
+  const out=[r];if(st.sheet===t.id&&(t.d1||t.d2))out.push(rsheet(t));return out}
 function raceBottom(e,st,redo,lp,rb,R){
   const w=el('div','cs-rc-bottom');
   const lpb=[];if(lp.length){lpb.push(el('div','cs-rc-ls','Left out of the race and the chances. Add one back to see the race with it.'));
@@ -948,9 +966,9 @@ function raceList(e,tab,comp,R,T,st,redo,isUs,day1,P,names,kind){
     const pill=el('span','cs-rc-pill'+(slot.startsWith('Partial')?' cs-rc-paid':slot==='Out'||!slot?' cs-rc-dimp':''));pill.textContent=slot||(youth?'Paid\nonly':'Holds\nbid');
     const a=el('span','cs-rc-tn');a.append(nameEl(t.team,t.ent));if(names[t.team]>1)a.append(el('span','cs-rc-tsub',t.program));a.append(el('span','cs-rc-tsub',t.division));
     const hp=rholds(t);if(hp)a.append(hp);if(t.passing)a.append(chip('Likely to pass','cs-passchip'));
-    if(t.how==='day1'&&t.d1){const sub=el('span','cs-rc-tsub cs-rc-scl');sub.append(rd1icons(t,st,redo));a.append(sub)}
+    a.append(rscore(t));const ic=ricons(t,st,redo);
     const tr=rtrack();tr.append(rpiece(rmedal(f2(t.show),mine?'cs-rc-mmine':(t.passing?'cs-rc-mpass':'')),rpick(t,st.cm),12,80));
-    r.append(pill,a,tr,el('span','cs-rc-pct',rpc(rpick(t,st.cm))));s.append(r);if(st.sheet===t.id&&t.d1)s.append(rsheet(t))});
+    r.append(pill,a,tr,el('span','cs-rc-pct',rpc(rpick(t,st.cm))));if(ic){ic.classList.add('cs-rc-icrow');r.append(ic)}s.append(r);if(st.sheet===t.id&&(t.d1||t.d2))s.append(rsheet(t))});
   if(un.length){const left=Math.max(0,slots.length-k);
     if(left)s.append(rhtml('cs-rc-divd','<i></i><span>'+(youth?(left===1?'At-Large 3':left===slots.length?'All 4 bids':'At-Large '+(4-left)+'-3'):'The bid')+': '+un.length+' teams, no score yet</span><i></i>'));
     else s.append(el('div','cs-rc-hsub',un.length+' teams with no score yet'));
@@ -1022,10 +1040,10 @@ function raceAwarded(e,tab,comp,R){const A=R.awarded||[];
 '.cs-rc-yrow{grid-template-columns:50px minmax(0,1.1fr) minmax(0,1fr) 38px;gap:6px}.cs-rc-yrow .cs-rc-pill{font-size:11px}',
 '.cs-rc-trow.cs-rc-mine,.cs-rc-yrow.cs-rc-mine{border:2px solid var(--rc-hi);background:var(--rc-tint)}.cs-rc-ghost{background:#fff;border-style:dashed}.cs-rc-passrow{background:#fef6e6;border-color:#d9a441}',
 '.cs-rc-tn{display:flex;flex-direction:column;gap:1px;min-width:0}.cs-rc-tn .cs-name{font-size:13.5px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}',
-'.cs-rc-tsub{font-size:11px;color:#565b61;line-height:1.3}.cs-rc-scl{display:flex;align-items:center;flex-wrap:wrap}.cs-rc-icons{display:inline-flex;align-items:center;margin-left:4px}',
+'.cs-rc-tsub{font-size:11px;color:#565b61;line-height:1.3}.cs-rc-scl{display:flex;align-items:center;flex-wrap:wrap}.cs-rc-icons{display:flex;align-items:center;margin:0}.cs-rc-icrow{grid-column:1/-1;gap:12px;margin:-4px 0 2px}.cs-rc-yrow .cs-rc-icrow{padding-left:56px}',
 '.cs-rc-icons .cs-ico{color:var(--rc-hi);border:0;background:none;padding:0}',
 '.cs-rc-hold{display:flex;flex-wrap:wrap;align-items:center;gap:2px 5px;margin-top:2px}.cs-rc-holdp{background:var(--rc-lo);color:#1f1f1f;border-radius:999px;padding:1px 8px;font-size:10.5px;font-weight:700;line-height:1.4;white-space:nowrap}.cs-rc-holdn{font-size:10.5px;color:#565b61;white-space:nowrap}',
-'.cs-rc-sheet{border:1px solid #c3c8cf;background:#fff;border-radius:10px;padding:8px 12px;margin:-2px 0 2px;font-size:12.5px;color:#3c4148;display:flex;gap:14px;flex-wrap:wrap}',
+'.cs-rc-sheet{margin:-2px 0 2px}',
 '.cs-rc-grp{border:1px dashed #aab0b8;border-radius:10px;background:#fff}.cs-rc-grph{display:grid;grid-template-columns:132px minmax(0,1fr) 40px;align-items:center;gap:8px;min-height:50px;width:100%;border:0;background:transparent;padding:4px 8px;font:inherit;text-align:left;color:#1f1f1f;cursor:pointer}',
 '.cs-rc-grph b{font-size:13.5px}.cs-rc-grpl{display:flex;flex-direction:column;padding:0 8px 6px}.cs-rc-unrow,.cs-rc-lprow{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;border-top:1px solid #dfe2e6;padding:4px}',
 '.cs-rc-lprow{border:1px solid #d9a441;background:#fef6e6;border-radius:10px;padding:4px 10px}.cs-rc-drop .cs-rc-lprow .cs-chip{white-space:nowrap}',
@@ -1044,5 +1062,6 @@ function raceAwarded(e,tab,comp,R){const A=R.awarded||[];
 '.cs-tg-goal{font-weight:600}.cs-live-days{display:flex;gap:10px;flex-wrap:wrap}.cs-lv-typ{display:block;margin-top:2px}.cs-lv-typ b{font-weight:700;color:var(--cs-accent-text)}.cs-lv-links{gap:10px;margin-top:2px}.cs-lv-vl{display:inline-flex;align-items:center;gap:1px}.cs-lv-vt{font-size:11px;color:#565b61;font-weight:600}'+
 '.cs-lv-pdf{display:inline-flex;align-items:center;gap:5px;margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--cs-accent-text);text-decoration:none;text-transform:uppercase}.cs-lv-pdf svg{width:20px;height:20px}'+
 '.cs-lv-warn{background:#fef3c7;color:#78350f;border:1px solid #f59e0b;border-radius:10px;padding:8px 12px;margin:0 0 10px;font-size:13px;line-height:1.4}'+
-'.cs-lv-sheet{border:1px solid #c3c8cf;background:#fff;border-radius:10px;padding:6px 10px;margin-top:4px;font-size:12.5px;color:#3c4148}.cs-lv-grid{display:grid;grid-template-columns:auto 1fr 1fr 1fr;gap:3px 10px;align-items:baseline;font-variant-numeric:tabular-nums}.cs-lv-grid b{text-align:right;font-weight:700}.cs-lv-hd{font-size:11px;color:#6b7280;text-align:right}.cs-lv-shl{font-weight:600;white-space:nowrap}.cs-lv-ev{display:block;border-top:1px solid #e5e7eb;margin-top:5px;padding-top:4px;font-variant-numeric:tabular-nums}';document.head.append(st)})();
+'.cs-lv-sheet{border:1px solid #c3c8cf;background:#fff;border-radius:10px;padding:6px 10px;margin-top:6px;font-size:12.5px;color:#3c4148;overflow-x:auto}.cs-lv-grid{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:3px 8px;align-items:baseline;font-variant-numeric:tabular-nums;white-space:nowrap}.cs-lv-evc{color:var(--cs-accent-text)}'+
+'.cs-sl{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.02em;border-radius:5px;padding:1px 6px;margin-right:5px;text-transform:uppercase}.cs-sl-fin{background:#dcfce7;color:#166534}.cs-sl-d1{background:#dbeafe;color:#1e40af}.cs-sl-avg{background:#eef0f3;color:#4b5563}.cs-sl-sm{font-size:9.5px;padding:0 5px;margin:1px 0 0;width:max-content}.cs-sl-none{background:transparent;color:#6b7280;text-transform:none;padding:0}.cs-rc-sline{display:flex;align-items:center;margin-top:2px}.cs-sl-v{font-size:13px;color:#1f2328}.cs-rc-stat{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 12px;font-size:12.5px}.cs-rc-statt{font-weight:700;width:100%}.cs-rc-statc{display:inline-flex;align-items:center}.cs-rc-statc b{font-size:13px}.cs-lv-grid b{text-align:right;font-weight:700}.cs-lv-hd{font-size:11px;color:#6b7280;text-align:right}.cs-lv-shl{font-weight:600;white-space:nowrap}.cs-lv-ev{display:block;border-top:1px solid #e5e7eb;margin-top:5px;padding-top:4px;font-variant-numeric:tabular-nums}';document.head.append(st)})();
 })();

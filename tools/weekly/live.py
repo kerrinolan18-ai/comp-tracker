@@ -246,14 +246,15 @@ def race_live(e, field, S, alloc, ui, pool):
         elif 'd1' in st: show, how = st['d1']['ps'], 'day1'   # Kerri, Dec 11: once Day 1 posts, the race shows Day 1 scores
         elif st.get('proj') is not None: show, how = st['proj'], 'avg'
         else: show, how = None, 'none'
-        d1 = None
-        if 'd1' in st:
-            x = st['d1']; div46 = f['lv'] == 'L1'
+        div46 = f['lv'] == 'L1'
+        def sheet(x):
+            if not x: return None
             raw = x.get('raw') if x.get('raw') is not None else (x['ps'] + x['ded']) * (0.46 if div46 else 0.5)
-            d1 = dict(ps=round(x['ps'], 2), ded=round(x['ded'], 2), raw=round(raw, 2), rank=x.get('rank'), video=x.get('video', ''))
+            return dict(ps=round(x['ps'], 2), ded=round(x['ded'], 2), raw=round(raw, 2), rank=x.get('rank'), video=x.get('video', ''))
+        d1 = sheet(st.get('d1')); d2 = sheet(st.get('d2'))   # Day 2 too (Kerri, Dec 13, 2026: Day 2 scores, videos and score sheets in the race)
         rf.append(dict(id=f['id'], ent=b.get('ent') or card_key(e['tab'], f['program'], f['team']), program=f['program'], team=f['team'], division=f['division'], lv=f['lv'], h=f['h'],
                        passing=bool(b.get('passing')), ours_tab=(e['tab'] if f['ours'] else None), show=show, how=how, n=0,
-                       video=(d1 or {}).get('video') or st.get('video', ''), d1=d1))
+                       video=(d1 or {}).get('video') or st.get('video', ''), d1=d1, d2=d2, final=st.get('final'), w1=W1))
     per, lvp, lv2, _ = RL.counts(rf, S, alloc)
     teams = RL.team_rows(rf, per, S.shape[1])
     kind = 'youth_gn' if pool == 'youth' else ('summit_gn' if e['comp'] != 'NCA' else 'nat')

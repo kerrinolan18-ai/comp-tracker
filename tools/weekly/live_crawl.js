@@ -17,7 +17,7 @@ window.lvEvents=async function(month){const meta={};
     walk(j); if(!n) break; }
   return meta};
 window.lvCrawl=async function(eid){
-  const top=await fetch(API+eid+'/results?isEventHubBracketsEnabled=false&version=1.33.2').then(r=>r.json());
+  let top=null; for(let a=0;a<3&&!top;a++){ try{ top=await fetch(API+eid+'/results?isEventHubBracketsEnabled=false&version=1.33.2').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}) }catch(e){ await new Promise(r=>setTimeout(r,800*(a+1))) } } if(!top) return [];
   const f=(top.data&&top.data.sections||[]).find(s=>s.id==='filters'); if(!f) return [];
   const getOpts=id=>{const it=f.items.find(i=>i.id===id); return it?it.options.map(o=>JSON.parse(o.facets)):[]};
   const divs=getOpts('filter-division'); let rounds=getOpts('filter-roundName').map(o=>o.roundName); if(!rounds.length) rounds=[null];
@@ -25,7 +25,7 @@ window.lvCrawl=async function(eid){
   for(const d of divs){ if(BAD.test(d.division)) continue;
     for(const rn of rounds){
       const fo={class:d.class,division:d.division}; if(rn) fo.roundName=rn;
-      let j; try{ j=await fetch(API+eid+`/results/list?facets=${encodeURIComponent(JSON.stringify(fo))}&version=1.33.2&limit=200&offset=0`).then(r=>r.json()); }catch(e){continue}
+      let j=null; for(let a=0;a<3&&!j;a++){ try{ j=await fetch(API+eid+`/results/list?facets=${encodeURIComponent(JSON.stringify(fo))}&version=1.33.2&limit=200&offset=0`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}); }catch(e){ await new Promise(r=>setTimeout(r,800*(a+1))) } } if(!j){window._lvMiss=(window._lvMiss||0)+1;continue}   // Varsity sometimes drops a request: retry twice (Dec 13, 2026)
       for(const sec of (j.data&&j.data.sections)||[]){ for(const tb of sec.items||[]){ if(tb.type!=='table') continue;
         const title=sec.title||''; const rr=rn||((title.match(/(Finals|Prelims|Semi-Finals|Day 1|Day 2|Wild Card)$/)||[])[1])||'Finals';
         for(const row of tb.rows||[]){ const [rk]=cellText(row,'rank'); const [pg,tm]=cellText(row,'program-team'); const [rs]=cellText(row,'raw-score');

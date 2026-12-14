@@ -10,7 +10,7 @@
    "us_program": "ATA Lake Norman",
    "us_team": "Blackout",
    "test": true,
-   "updated": "2026-12-14T04:12:32Z",
+   "updated": "2026-12-14T04:15:30Z",
    "status": "final",
    "division": "L3 Junior",
    "pdf": "https://vtv-integration-function-prod.azurewebsites.net/api/FileDownload?fileId=aHR0cHM6Ly92YXJzaXR5amVua2luc3N0b3JhZ2UuYmxvYi5jb3JlLndpbmRvd3MubmV0L3ZhcnNpdHl0dnByb2QvZGl2aXNpb24tYXZlcmFnZXMtcmVwb3J0cy83MDY1LzE0Mzg1LURpdmlzaW9uLUF2ZXJhZ2VzLnBkZg%3D%3D",
@@ -557,6 +557,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16593436"
        },
+       "d2": {
+        "ps": 96.59,
+        "ded": 0.0,
+        "raw": 44.43,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16617561"
+       },
+       "final": 96.2056,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 1.0,
@@ -584,6 +593,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16593815"
        },
+       "d2": {
+        "ps": 95.29,
+        "ded": 0.0,
+        "raw": 43.83,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16617635"
+       },
+       "final": 95.2106,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 1.0,
@@ -611,6 +629,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16606213"
        },
+       "d2": {
+        "ps": 98.13,
+        "ded": 0.0,
+        "raw": 49.07,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16619936"
+       },
+       "final": 98.1166,
+       "w1": 0.25,
        "fp": 1.0,
        "pp": 0.0,
        "al": 0.0,
@@ -638,6 +665,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16605957"
        },
+       "d2": {
+        "ps": 97.0,
+        "ded": 0.0,
+        "raw": 48.5,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16619875"
+       },
+       "final": 96.7,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 1.0,
@@ -665,6 +701,15 @@
         "rank": 3,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16605223"
        },
+       "d2": {
+        "ps": 96.93,
+        "ded": 0.0,
+        "raw": 48.47,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16619677"
+       },
+       "final": 96.4875,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -692,6 +737,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16604350"
        },
+       "d2": {
+        "ps": 95.45,
+        "ded": 0.75,
+        "raw": 48.1,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16619551"
+       },
+       "final": 95.475,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -719,6 +773,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16604648"
        },
+       "d2": {
+        "ps": 95.35,
+        "ded": 1.25,
+        "raw": 48.3,
+        "rank": 3,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16619619"
+       },
+       "final": 95.3583,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -746,6 +809,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16604052"
        },
+       "d2": {
+        "ps": 91.82,
+        "ded": 0.25,
+        "raw": 46.03,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16619449"
+       },
+       "final": 91.7667,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -773,6 +845,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16587658"
        },
+       "d2": {
+        "ps": 96.87,
+        "ded": 0.0,
+        "raw": 48.43,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16616756"
+       },
+       "final": 96.6959,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 1.0,
@@ -800,6 +881,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16587985"
        },
+       "d2": {
+        "ps": 95.78,
+        "ded": 0.75,
+        "raw": 48.27,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16616787"
+       },
+       "final": 95.4958,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -827,6 +917,15 @@
         "rank": 3,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16587345"
        },
+       "d2": {
+        "ps": 91.97,
+        "ded": 1.5,
+        "raw": 46.73,
+        "rank": 3,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16616722"
+       },
+       "final": 92.1917,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -854,6 +953,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16588316"
        },
+       "d2": {
+        "ps": 98.12,
+        "ded": 0.15,
+        "raw": 49.13,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16616827"
+       },
+       "final": 97.8667,
+       "w1": 0.25,
        "fp": 1.0,
        "pp": 0.0,
        "al": 0.0,
@@ -881,6 +989,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16588957"
        },
+       "d2": {
+        "ps": 91.55,
+        "ded": 0.25,
+        "raw": 45.9,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16616916"
+       },
+       "final": 91.4583,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -908,6 +1025,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16589729"
        },
+       "d2": {
+        "ps": 95.2,
+        "ded": 0.0,
+        "raw": 47.6,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16616994"
+       },
+       "final": 94.7208,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -935,6 +1061,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16589380"
        },
+       "d2": {
+        "ps": 92.95,
+        "ded": 2.25,
+        "raw": 47.6,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16616952"
+       },
+       "final": 93.5333,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -962,6 +1097,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16604493"
        },
+       "d2": {
+        "ps": 97.4,
+        "ded": 0.0,
+        "raw": 48.7,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16619586"
+       },
+       "final": 97.1333,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 1.0,
@@ -989,6 +1133,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16605807"
        },
+       "d2": {
+        "ps": 96.3,
+        "ded": 1.5,
+        "raw": 48.9,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16619834"
+       },
+       "final": 96.6917,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -1016,6 +1169,15 @@
         "rank": 3,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16605030"
        },
+       "d2": {
+        "ps": 96.55,
+        "ded": 0.25,
+        "raw": 48.4,
+        "rank": 3,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16619647"
+       },
+       "final": 96.3042,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -1043,6 +1205,15 @@
         "rank": 4,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16606091"
        },
+       "d2": {
+        "ps": 93.42,
+        "ded": 0.25,
+        "raw": 46.83,
+        "rank": 4,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16619908"
+       },
+       "final": 93.8125,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -1070,6 +1241,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16604195"
        },
+       "d2": {
+        "ps": 97.82,
+        "ded": 0.25,
+        "raw": 49.03,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16619497"
+       },
+       "final": 97.05,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -1097,6 +1277,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16603915"
        },
+       "d2": {
+        "ps": 94.97,
+        "ded": 0.5,
+        "raw": 47.73,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16619421"
+       },
+       "final": 94.2542,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -1124,6 +1313,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16602833"
        },
+       "d2": {
+        "ps": 96.15,
+        "ded": 0.25,
+        "raw": 48.2,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16619212"
+       },
+       "final": 95.5833,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -1151,6 +1349,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16607006"
        },
+       "d2": {
+        "ps": 98.53,
+        "ded": 0.0,
+        "raw": 49.27,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16620061"
+       },
+       "final": 98.3333,
+       "w1": 0.25,
        "fp": 1.0,
        "pp": 0.0,
        "al": 0.0,
@@ -1178,6 +1385,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16613836"
        },
+       "d2": {
+        "ps": 97.27,
+        "ded": 0.0,
+        "raw": 48.63,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16621099"
+       },
+       "final": 97.1709,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 1.0,
@@ -1205,6 +1421,15 @@
         "rank": 3,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16613754"
        },
+       "d2": {
+        "ps": 97.47,
+        "ded": 0.0,
+        "raw": 48.73,
+        "rank": 2,
+        "video": ""
+       },
+       "final": 96.9125,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 1.0,
@@ -1232,6 +1457,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16613895"
        },
+       "d2": {
+        "ps": 95.7,
+        "ded": 0.5,
+        "raw": 48.1,
+        "rank": 3,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16621134"
+       },
+       "final": 95.6958,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -1259,6 +1493,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16614049"
        },
+       "d2": {
+        "ps": 95.12,
+        "ded": 0.75,
+        "raw": 47.93,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16621196"
+       },
+       "final": 94.7584,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -1286,6 +1529,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16599505"
        },
+       "d2": {
+        "ps": 95.93,
+        "ded": 1.0,
+        "raw": 48.47,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16618588"
+       },
+       "final": 95.7208,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 1.0,
@@ -1441,7 +1693,7 @@
    "us_program": "Cheer Extreme - Raleigh",
    "us_team": "Lulu",
    "test": true,
-   "updated": "2026-12-14T04:12:32Z",
+   "updated": "2026-12-14T04:15:30Z",
    "status": "final",
    "division": "L2 Youth - Flex",
    "pdf": "https://vtv-integration-function-prod.azurewebsites.net/api/FileDownload?fileId=aHR0cHM6Ly92YXJzaXR5amVua2luc3N0b3JhZ2UuYmxvYi5jb3JlLndpbmRvd3MubmV0L3ZhcnNpdHl0dnByb2QvZGl2aXNpb24tYXZlcmFnZXMtcmVwb3J0cy83MDgwLzE0NDE5LURpdmlzaW9uLUF2ZXJhZ2VzLnBkZg%3D%3D",
@@ -1920,6 +2172,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16589303"
        },
+       "d2": {
+        "ps": 97.75,
+        "ded": 0.0,
+        "raw": 44.97,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156325/videos?playing=16617092"
+       },
+       "final": 97.5725,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 1.0,
@@ -1947,6 +2208,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16588703"
        },
+       "d2": {
+        "ps": 96.42,
+        "ded": 0.75,
+        "raw": 44.7,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156325/videos?playing=16616946"
+       },
+       "final": 96.3578,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -1974,6 +2244,15 @@
         "rank": 4,
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16589682"
        },
+       "d2": {
+        "ps": 96.13,
+        "ded": 0.25,
+        "raw": 44.33,
+        "rank": 3,
+        "video": "https://tv.varsity.com/events/16156325/videos?playing=16617046"
+       },
+       "final": 95.712,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -2001,6 +2280,15 @@
         "rank": 3,
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16588269"
        },
+       "d2": {
+        "ps": 93.19,
+        "ded": 2.1,
+        "raw": 43.83,
+        "rank": 4,
+        "video": "https://tv.varsity.com/events/16156325/videos?playing=16616901"
+       },
+       "final": 93.5981,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -2028,6 +2316,15 @@
         "rank": 5,
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16590469"
        },
+       "d2": {
+        "ps": 92.21,
+        "ded": 0.25,
+        "raw": 42.53,
+        "rank": 5,
+        "video": "https://tv.varsity.com/events/16156325/videos?playing=16616845"
+       },
+       "final": 92.0163,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -2055,6 +2352,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16594289"
        },
+       "d2": {
+        "ps": 97.61,
+        "ded": 0.0,
+        "raw": 44.9,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156325/videos?playing=16617678"
+       },
+       "final": 97.1739,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 1.0,
@@ -2082,6 +2388,15 @@
         "rank": 3,
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16591565"
        },
+       "d2": {
+        "ps": 95.8,
+        "ded": 0.0,
+        "raw": 44.07,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156325/videos?playing=16617585"
+       },
+       "final": 95.6721,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -2109,6 +2424,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16593760"
        },
+       "d2": {
+        "ps": 95.55,
+        "ded": 0.75,
+        "raw": 44.3,
+        "rank": 3,
+        "video": "https://tv.varsity.com/events/16156325/videos?playing=16617266"
+       },
+       "final": 95.5,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -2136,6 +2460,15 @@
         "rank": 6,
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16592126"
        },
+       "d2": {
+        "ps": 95.65,
+        "ded": 0.0,
+        "raw": 44.0,
+        "rank": 4,
+        "video": "https://tv.varsity.com/events/16156325/videos?playing=16617497"
+       },
+       "final": 95.4098,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -2163,6 +2496,15 @@
         "rank": 5,
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16590979"
        },
+       "d2": {
+        "ps": 95.36,
+        "ded": 0.0,
+        "raw": 43.87,
+        "rank": 5,
+        "video": "https://tv.varsity.com/events/16156325/videos?playing=16617168"
+       },
+       "final": 95.2174,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -2190,6 +2532,15 @@
         "rank": 4,
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16592688"
        },
+       "d2": {
+        "ps": 95.18,
+        "ded": 0.25,
+        "raw": 43.9,
+        "rank": 6,
+        "video": "https://tv.varsity.com/events/16156325/videos?playing=16617401"
+       },
+       "final": 95.1567,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -2217,6 +2568,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16601615"
        },
+       "d2": {
+        "ps": 96.87,
+        "ded": 0.0,
+        "raw": 48.43,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156325/videos?playing=16618616"
+       },
+       "final": 96.9,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 1.0,
@@ -2244,6 +2604,15 @@
         "rank": 3,
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16602821"
        },
+       "d2": {
+        "ps": 95.93,
+        "ded": 0.0,
+        "raw": 47.97,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156325/videos?playing=16618529"
+       },
+       "final": 95.7,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -2271,6 +2640,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16601165"
        },
+       "d2": {
+        "ps": 95.35,
+        "ded": 0.25,
+        "raw": 47.8,
+        "rank": 3,
+        "video": "https://tv.varsity.com/events/16156325/videos?playing=16618802"
+       },
+       "final": 95.3958,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -2298,6 +2676,15 @@
         "rank": 4,
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16600655"
        },
+       "d2": {
+        "ps": 95.4,
+        "ded": 0.0,
+        "raw": 47.7,
+        "rank": 4,
+        "video": "https://tv.varsity.com/events/16156325/videos?playing=16618706"
+       },
+       "final": 94.9333,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -2325,6 +2712,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16598718"
        },
+       "d2": {
+        "ps": 95.13,
+        "ded": 1.0,
+        "raw": 48.07,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156325/videos?playing=16618217"
+       },
+       "final": 95.1708,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -2352,6 +2748,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16599209"
        },
+       "d2": {
+        "ps": 95.35,
+        "ded": 0.25,
+        "raw": 47.8,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156325/videos?playing=16618138"
+       },
+       "final": 95.1667,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -2379,6 +2784,15 @@
         "rank": 3,
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16597360"
        },
+       "d2": {
+        "ps": 94.9,
+        "ded": 0.5,
+        "raw": 47.7,
+        "rank": 3,
+        "video": "https://tv.varsity.com/events/16156325/videos?playing=16618059"
+       },
+       "final": 94.8083,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -2406,6 +2820,15 @@
         "rank": 4,
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16598229"
        },
+       "d2": {
+        "ps": 93.57,
+        "ded": 0.5,
+        "raw": 47.03,
+        "rank": 4,
+        "video": "https://tv.varsity.com/events/16156325/videos?playing=16617950"
+       },
+       "final": 92.9,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -2433,6 +2856,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16604424"
        },
+       "d2": {
+        "ps": 97.07,
+        "ded": 0.0,
+        "raw": 48.53,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156325/videos?playing=16619572"
+       },
+       "final": 96.7834,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -2460,6 +2892,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16606431"
        },
+       "d2": {
+        "ps": 98.2,
+        "ded": 0.0,
+        "raw": 49.1,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156325/videos?playing=16619939"
+       },
+       "final": 97.7,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 1.0,
        "al": 0.0,
@@ -2487,6 +2928,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16605953"
        },
+       "d2": {
+        "ps": 95.07,
+        "ded": 0.4,
+        "raw": 47.73,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156325/videos?playing=16619750"
+       },
+       "final": 95.1209,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -2514,6 +2964,15 @@
         "rank": 4,
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16605055"
        },
+       "d2": {
+        "ps": 94.92,
+        "ded": 0.75,
+        "raw": 47.83,
+        "rank": 3,
+        "video": "https://tv.varsity.com/events/16156325/videos?playing=16619653"
+       },
+       "final": 94.7334,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -2541,6 +3000,15 @@
         "rank": 3,
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16605596"
        },
+       "d2": {
+        "ps": 93.98,
+        "ded": 0.75,
+        "raw": 47.37,
+        "rank": 4,
+        "video": "https://tv.varsity.com/events/16156325/videos?playing=16619852"
+       },
+       "final": 94.2708,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -2568,6 +3036,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156325/videos?playing=16606893"
        },
+       "d2": {
+        "ps": 96.75,
+        "ded": 0.25,
+        "raw": 48.5,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156325/videos?playing=16620053"
+       },
+       "final": 96.5292,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -2594,7 +3071,7 @@
    "us_program": "Hive Athletics",
    "us_team": "Blackout",
    "test": true,
-   "updated": "2026-12-14T04:12:32Z",
+   "updated": "2026-12-14T04:15:30Z",
    "status": "final",
    "division": "L3 Senior Coed",
    "pdf": "https://vtv-integration-function-prod.azurewebsites.net/api/FileDownload?fileId=aHR0cHM6Ly92YXJzaXR5amVua2luc3N0b3JhZ2UuYmxvYi5jb3JlLndpbmRvd3MubmV0L3ZhcnNpdHl0dnByb2QvZGl2aXNpb24tYXZlcmFnZXMtcmVwb3J0cy83MDY1LzE0Mzg4LURpdmlzaW9uLUF2ZXJhZ2VzLnBkZg%3D%3D",
@@ -3113,6 +3590,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16593436"
        },
+       "d2": {
+        "ps": 96.59,
+        "ded": 0.0,
+        "raw": 44.43,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16617561"
+       },
+       "final": 96.2056,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 1.0,
@@ -3140,6 +3626,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16593815"
        },
+       "d2": {
+        "ps": 95.29,
+        "ded": 0.0,
+        "raw": 43.83,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16617635"
+       },
+       "final": 95.2106,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 1.0,
@@ -3167,6 +3662,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16606213"
        },
+       "d2": {
+        "ps": 98.13,
+        "ded": 0.0,
+        "raw": 49.07,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16619936"
+       },
+       "final": 98.1166,
+       "w1": 0.25,
        "fp": 1.0,
        "pp": 0.0,
        "al": 0.0,
@@ -3194,6 +3698,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16605957"
        },
+       "d2": {
+        "ps": 97.0,
+        "ded": 0.0,
+        "raw": 48.5,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16619875"
+       },
+       "final": 96.7,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 1.0,
@@ -3221,6 +3734,15 @@
         "rank": 3,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16605223"
        },
+       "d2": {
+        "ps": 96.93,
+        "ded": 0.0,
+        "raw": 48.47,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16619677"
+       },
+       "final": 96.4875,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -3248,6 +3770,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16604350"
        },
+       "d2": {
+        "ps": 95.45,
+        "ded": 0.75,
+        "raw": 48.1,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16619551"
+       },
+       "final": 95.475,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -3275,6 +3806,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16604648"
        },
+       "d2": {
+        "ps": 95.35,
+        "ded": 1.25,
+        "raw": 48.3,
+        "rank": 3,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16619619"
+       },
+       "final": 95.3583,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -3302,6 +3842,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16604052"
        },
+       "d2": {
+        "ps": 91.82,
+        "ded": 0.25,
+        "raw": 46.03,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16619449"
+       },
+       "final": 91.7667,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -3329,6 +3878,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16587658"
        },
+       "d2": {
+        "ps": 96.87,
+        "ded": 0.0,
+        "raw": 48.43,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16616756"
+       },
+       "final": 96.6959,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 1.0,
@@ -3356,6 +3914,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16587985"
        },
+       "d2": {
+        "ps": 95.78,
+        "ded": 0.75,
+        "raw": 48.27,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16616787"
+       },
+       "final": 95.4958,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -3383,6 +3950,15 @@
         "rank": 3,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16587345"
        },
+       "d2": {
+        "ps": 91.97,
+        "ded": 1.5,
+        "raw": 46.73,
+        "rank": 3,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16616722"
+       },
+       "final": 92.1917,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -3410,6 +3986,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16588316"
        },
+       "d2": {
+        "ps": 98.12,
+        "ded": 0.15,
+        "raw": 49.13,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16616827"
+       },
+       "final": 97.8667,
+       "w1": 0.25,
        "fp": 1.0,
        "pp": 0.0,
        "al": 0.0,
@@ -3437,6 +4022,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16588957"
        },
+       "d2": {
+        "ps": 91.55,
+        "ded": 0.25,
+        "raw": 45.9,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16616916"
+       },
+       "final": 91.4583,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -3464,6 +4058,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16589729"
        },
+       "d2": {
+        "ps": 95.2,
+        "ded": 0.0,
+        "raw": 47.6,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16616994"
+       },
+       "final": 94.7208,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -3491,6 +4094,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16589380"
        },
+       "d2": {
+        "ps": 92.95,
+        "ded": 2.25,
+        "raw": 47.6,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16616952"
+       },
+       "final": 93.5333,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -3518,6 +4130,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16604493"
        },
+       "d2": {
+        "ps": 97.4,
+        "ded": 0.0,
+        "raw": 48.7,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16619586"
+       },
+       "final": 97.1333,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 1.0,
@@ -3545,6 +4166,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16605807"
        },
+       "d2": {
+        "ps": 96.3,
+        "ded": 1.5,
+        "raw": 48.9,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16619834"
+       },
+       "final": 96.6917,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -3572,6 +4202,15 @@
         "rank": 3,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16605030"
        },
+       "d2": {
+        "ps": 96.55,
+        "ded": 0.25,
+        "raw": 48.4,
+        "rank": 3,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16619647"
+       },
+       "final": 96.3042,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -3599,6 +4238,15 @@
         "rank": 4,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16606091"
        },
+       "d2": {
+        "ps": 93.42,
+        "ded": 0.25,
+        "raw": 46.83,
+        "rank": 4,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16619908"
+       },
+       "final": 93.8125,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -3626,6 +4274,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16604195"
        },
+       "d2": {
+        "ps": 97.82,
+        "ded": 0.25,
+        "raw": 49.03,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16619497"
+       },
+       "final": 97.05,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -3653,6 +4310,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16603915"
        },
+       "d2": {
+        "ps": 94.97,
+        "ded": 0.5,
+        "raw": 47.73,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16619421"
+       },
+       "final": 94.2542,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -3680,6 +4346,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16602833"
        },
+       "d2": {
+        "ps": 96.15,
+        "ded": 0.25,
+        "raw": 48.2,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16619212"
+       },
+       "final": 95.5833,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -3707,6 +4382,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16607006"
        },
+       "d2": {
+        "ps": 98.53,
+        "ded": 0.0,
+        "raw": 49.27,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16620061"
+       },
+       "final": 98.3333,
+       "w1": 0.25,
        "fp": 1.0,
        "pp": 0.0,
        "al": 0.0,
@@ -3734,6 +4418,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16613836"
        },
+       "d2": {
+        "ps": 97.27,
+        "ded": 0.0,
+        "raw": 48.63,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16621099"
+       },
+       "final": 97.1709,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 1.0,
@@ -3761,6 +4454,15 @@
         "rank": 3,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16613754"
        },
+       "d2": {
+        "ps": 97.47,
+        "ded": 0.0,
+        "raw": 48.73,
+        "rank": 2,
+        "video": ""
+       },
+       "final": 96.9125,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 1.0,
@@ -3788,6 +4490,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16613895"
        },
+       "d2": {
+        "ps": 95.7,
+        "ded": 0.5,
+        "raw": 48.1,
+        "rank": 3,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16621134"
+       },
+       "final": 95.6958,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -3815,6 +4526,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16614049"
        },
+       "d2": {
+        "ps": 95.12,
+        "ded": 0.75,
+        "raw": 47.93,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16621196"
+       },
+       "final": 94.7584,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -3842,6 +4562,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156043/videos?playing=16599505"
        },
+       "d2": {
+        "ps": 95.93,
+        "ded": 1.0,
+        "raw": 48.47,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156043/videos?playing=16618588"
+       },
+       "final": 95.7208,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 1.0,
@@ -3997,7 +4726,7 @@
    "us_program": "Adirondack Athletics",
    "us_team": "Wildfire",
    "test": true,
-   "updated": "2026-12-14T04:12:32Z",
+   "updated": "2026-12-14T04:15:30Z",
    "status": "final",
    "division": "L1 Junior",
    "pdf": "https://vtv-integration-function-prod.azurewebsites.net/api/FileDownload?fileId=aHR0cHM6Ly92YXJzaXR5amVua2luc3N0b3JhZ2UuYmxvYi5jb3JlLndpbmRvd3MubmV0L3ZhcnNpdHl0dnByb2QvZGl2aXNpb24tYXZlcmFnZXMtcmVwb3J0cy83MzE1LzE0MzgzLURpdmlzaW9uLUF2ZXJhZ2VzLnBkZg%3D%3D",
@@ -4505,6 +5234,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16593699"
        },
+       "d2": {
+        "ps": 96.59,
+        "ded": 0.0,
+        "raw": 44.43,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156075/videos?playing=16616710"
+       },
+       "final": 96.721,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 1.0,
@@ -4532,6 +5270,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16593246"
        },
+       "d2": {
+        "ps": 94.86,
+        "ded": 0.0,
+        "raw": 43.63,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156075/videos?playing=16617152"
+       },
+       "final": 94.8551,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -4559,6 +5306,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16595187"
        },
+       "d2": {
+        "ps": 96.52,
+        "ded": 0.0,
+        "raw": 44.4,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156075/videos?playing=16617548"
+       },
+       "final": 96.6485,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -4586,6 +5342,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16594586"
        },
+       "d2": {
+        "ps": 96.45,
+        "ded": 0.0,
+        "raw": 44.37,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156075/videos?playing=16617367"
+       },
+       "final": 96.2636,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -4613,6 +5378,15 @@
         "rank": 3,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16594151"
        },
+       "d2": {
+        "ps": 93.59,
+        "ded": 0.25,
+        "raw": 43.17,
+        "rank": 3,
+        "video": "https://tv.varsity.com/events/16156075/videos?playing=16617469"
+       },
+       "final": 93.4656,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -4640,6 +5414,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16595790"
        },
+       "d2": {
+        "ps": 97.03,
+        "ded": 0.0,
+        "raw": 44.63,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156075/videos?playing=16617284"
+       },
+       "final": 96.9203,
+       "w1": 0.25,
        "fp": 1.0,
        "pp": 0.0,
        "al": 0.0,
@@ -4667,6 +5450,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16608983"
        },
+       "d2": {
+        "ps": 97.53,
+        "ded": 0.0,
+        "raw": 48.77,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156075/videos?playing=16619974"
+       },
+       "final": 97.1625,
+       "w1": 0.25,
        "fp": 1.0,
        "pp": 0.0,
        "al": 0.0,
@@ -4694,6 +5486,15 @@
         "rank": 3,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16607098"
        },
+       "d2": {
+        "ps": 97.73,
+        "ded": 0.0,
+        "raw": 48.87,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156075/videos?playing=16619558"
+       },
+       "final": 97.1375,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 1.0,
@@ -4721,6 +5522,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16607706"
        },
+       "d2": {
+        "ps": 96.6,
+        "ded": 0.0,
+        "raw": 48.3,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156075/videos?playing=16619454"
+       },
+       "final": 96.3708,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -4748,6 +5558,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16608025"
        },
+       "d2": {
+        "ps": 96.33,
+        "ded": 0.0,
+        "raw": 48.17,
+        "rank": 3,
+        "video": "https://tv.varsity.com/events/16156075/videos?playing=16619739"
+       },
+       "final": 96.3333,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -4775,6 +5594,15 @@
         "rank": 4,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16608757"
        },
+       "d2": {
+        "ps": 92.98,
+        "ded": 0.75,
+        "raw": 46.87,
+        "rank": 4,
+        "video": "https://tv.varsity.com/events/16156075/videos?playing=16619821"
+       },
+       "final": 93.4583,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -4802,6 +5630,15 @@
         "rank": 5,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16607421"
        },
+       "d2": {
+        "ps": 91.93,
+        "ded": 0.0,
+        "raw": 45.97,
+        "rank": 5,
+        "video": "https://tv.varsity.com/events/16156075/videos?playing=16619659"
+       },
+       "final": 92.4333,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -4829,6 +5666,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16604538"
        },
+       "d2": {
+        "ps": 93.8,
+        "ded": 0.0,
+        "raw": 46.9,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156075/videos?playing=16619232"
+       },
+       "final": 93.6125,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -4856,6 +5702,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16600485"
        },
+       "d2": {
+        "ps": 94.35,
+        "ded": 1.25,
+        "raw": 47.8,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156075/videos?playing=16618571"
+       },
+       "final": 94.5833,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 1.0,
@@ -4883,6 +5738,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16596726"
        },
+       "d2": {
+        "ps": 97.6,
+        "ded": 0.0,
+        "raw": 48.8,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156075/videos?playing=16617716"
+       },
+       "final": 97.6,
+       "w1": 0.25,
        "fp": 1.0,
        "pp": 0.0,
        "al": 0.0,
@@ -4910,6 +5774,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16597161"
        },
+       "d2": {
+        "ps": 92.7,
+        "ded": 0.5,
+        "raw": 46.6,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156075/videos?playing=16617807"
+       },
+       "final": 92.1083,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -4937,6 +5810,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16597649"
        },
+       "d2": {
+        "ps": 93.62,
+        "ded": 1.65,
+        "raw": 47.63,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156075/videos?playing=16617890"
+       },
+       "final": 93.1459,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -4964,6 +5846,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16598663"
        },
+       "d2": {
+        "ps": 93.58,
+        "ded": 0.75,
+        "raw": 47.17,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156075/videos?playing=16618256"
+       },
+       "final": 94.1083,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -4991,6 +5882,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16604671"
        },
+       "d2": {
+        "ps": 94.47,
+        "ded": 1.4,
+        "raw": 47.93,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156075/videos?playing=16619343"
+       },
+       "final": 94.5167,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -5018,6 +5918,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16606650"
        },
+       "d2": {
+        "ps": 97.0,
+        "ded": 0.0,
+        "raw": 48.5,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156075/videos?playing=16619480"
+       },
+       "final": 96.7333,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 1.0,
@@ -5045,6 +5954,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16606915"
        },
+       "d2": {
+        "ps": 95.87,
+        "ded": 0.0,
+        "raw": 47.93,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156075/videos?playing=16619403"
+       },
+       "final": 95.6125,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -5072,6 +5990,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16603687"
        },
+       "d2": {
+        "ps": 97.0,
+        "ded": 0.0,
+        "raw": 48.5,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156075/videos?playing=16619261"
+       },
+       "final": 96.65,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 1.0,
@@ -5099,6 +6026,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16604203"
        },
+       "d2": {
+        "ps": 96.33,
+        "ded": 0.4,
+        "raw": 48.37,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156075/videos?playing=16619163"
+       },
+       "final": 95.9625,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -5126,6 +6062,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16601051"
        },
+       "d2": {
+        "ps": 93.97,
+        "ded": 1.5,
+        "raw": 47.73,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156075/videos?playing=16618788"
+       },
+       "final": 94.1,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 1.0,
@@ -5153,6 +6098,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16601502"
        },
+       "d2": {
+        "ps": 86.43,
+        "ded": 2.9,
+        "raw": 44.67,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156075/videos?playing=16618873"
+       },
+       "final": 86.3416,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -5180,6 +6134,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16600026"
        },
+       "d2": {
+        "ps": 94.63,
+        "ded": 1.5,
+        "raw": 48.07,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156075/videos?playing=16618338"
+       },
+       "final": 94.6417,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 1.0,
@@ -5207,6 +6170,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156075/videos?playing=16602642"
        },
+       "d2": {
+        "ps": 96.43,
+        "ded": 0.5,
+        "raw": 48.47,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156075/videos?playing=16618406"
+       },
+       "final": 96.5167,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 1.0,
@@ -5368,7 +6340,7 @@
    "us_program": "ATA",
    "us_team": "J-Force",
    "test": true,
-   "updated": "2026-12-14T04:12:32Z",
+   "updated": "2026-12-14T04:15:30Z",
    "status": "final",
    "division": "L4 Junior - Flex - Medium",
    "pdf": "https://vtv-integration-function-prod.azurewebsites.net/api/FileDownload?fileId=aHR0cHM6Ly92YXJzaXR5amVua2luc3N0b3JhZ2UuYmxvYi5jb3JlLndpbmRvd3MubmV0L3ZhcnNpdHl0dnByb2QvZGl2aXNpb24tYXZlcmFnZXMtcmVwb3J0cy83MDgzLzI3NTkzLURpdmlzaW9uLUF2ZXJhZ2VzLnBkZg%3D%3D",
@@ -6173,6 +7145,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16592030"
        },
+       "d2": {
+        "ps": 96.23,
+        "ded": 0.0,
+        "raw": 44.27,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16617249"
+       },
+       "final": 96.1594,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 1.0,
@@ -6200,6 +7181,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16592440"
        },
+       "d2": {
+        "ps": 95.84,
+        "ded": 0.75,
+        "raw": 44.43,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16617381"
+       },
+       "final": 95.9592,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -6227,6 +7217,15 @@
         "rank": 3,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16593320"
        },
+       "d2": {
+        "ps": 94.25,
+        "ded": 0.75,
+        "raw": 43.7,
+        "rank": 3,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16617542"
+       },
+       "final": 94.5824,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -6254,6 +7253,15 @@
         "rank": 4,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16592827"
        },
+       "d2": {
+        "ps": 92.94,
+        "ded": 0.1,
+        "raw": 42.8,
+        "rank": 4,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16617474"
+       },
+       "final": 93.0634,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -6281,6 +7289,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16588152"
        },
+       "d2": {
+        "ps": 94.5,
+        "ded": 0.5,
+        "raw": 43.7,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16617771"
+       },
+       "final": 94.5707,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -6308,6 +7325,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16588514"
        },
+       "d2": {
+        "ps": 93.86,
+        "ded": 1.5,
+        "raw": 43.87,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16617705"
+       },
+       "final": 94.2123,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -6335,6 +7361,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16594542"
        },
+       "d2": {
+        "ps": 97.54,
+        "ded": 0.0,
+        "raw": 44.87,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16617856"
+       },
+       "final": 97.3387,
+       "w1": 0.25,
        "fp": 1.0,
        "pp": 0.0,
        "al": 0.0,
@@ -6362,6 +7397,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16594165"
        },
+       "d2": {
+        "ps": 95.42,
+        "ded": 1.1,
+        "raw": 44.4,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16617928"
+       },
+       "final": 95.5699,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -6389,6 +7433,15 @@
         "rank": 3,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16596478"
        },
+       "d2": {
+        "ps": 94.67,
+        "ded": 0.0,
+        "raw": 47.33,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16619234"
+       },
+       "final": 94.55,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -6416,6 +7469,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16596939"
        },
+       "d2": {
+        "ps": 94.48,
+        "ded": 0.25,
+        "raw": 47.37,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16619323"
+       },
+       "final": 94.45,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -6443,6 +7505,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16597408"
        },
+       "d2": {
+        "ps": 93.53,
+        "ded": 2.0,
+        "raw": 47.77,
+        "rank": 3,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16619408"
+       },
+       "final": 93.9542,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -6470,6 +7541,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16599601"
        },
+       "d2": {
+        "ps": 94.67,
+        "ded": 0.0,
+        "raw": 47.33,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16619774"
+       },
+       "final": 94.525,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -6497,6 +7577,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16599068"
        },
+       "d2": {
+        "ps": 91.58,
+        "ded": 0.75,
+        "raw": 46.17,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16619674"
+       },
+       "final": 91.45,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -6524,6 +7613,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16598572"
        },
+       "d2": {
+        "ps": 96.53,
+        "ded": 0.0,
+        "raw": 48.27,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16619506"
+       },
+       "final": 96.3041,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 1.0,
@@ -6551,6 +7649,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16598074"
        },
+       "d2": {
+        "ps": 95.65,
+        "ded": 0.15,
+        "raw": 47.9,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16619612"
+       },
+       "final": 95.4833,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 1.0,
@@ -6578,6 +7685,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16600141"
        },
+       "d2": {
+        "ps": 93.43,
+        "ded": 1.5,
+        "raw": 47.47,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16619835"
+       },
+       "final": 93.8375,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -6605,6 +7721,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16589964"
        },
+       "d2": {
+        "ps": 96.4,
+        "ded": 0.0,
+        "raw": 48.2,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16618090"
+       },
+       "final": 96.1875,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -6632,6 +7757,15 @@
         "rank": 3,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16590612"
        },
+       "d2": {
+        "ps": 93.72,
+        "ded": 0.75,
+        "raw": 47.23,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16618233"
+       },
+       "final": 93.425,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -6659,6 +7793,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16590260"
        },
+       "d2": {
+        "ps": 92.48,
+        "ded": 3.25,
+        "raw": 47.87,
+        "rank": 3,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16618155"
+       },
+       "final": 93.3125,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -6686,6 +7829,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16588753"
        },
+       "d2": {
+        "ps": 95.88,
+        "ded": 0.25,
+        "raw": 48.07,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16617822"
+       },
+       "final": 95.6958,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -6713,6 +7865,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16588437"
        },
+       "d2": {
+        "ps": 95.12,
+        "ded": 0.75,
+        "raw": 47.93,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16617747"
+       },
+       "final": 95.2042,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -6740,6 +7901,15 @@
         "rank": 3,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16589153"
        },
+       "d2": {
+        "ps": 94.8,
+        "ded": 0.0,
+        "raw": 47.4,
+        "rank": 3,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16617951"
+       },
+       "final": 94.5,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -6767,6 +7937,15 @@
         "rank": 4,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16589577"
        },
+       "d2": {
+        "ps": 94.33,
+        "ded": 0.0,
+        "raw": 47.17,
+        "rank": 4,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16618021"
+       },
+       "final": 94.0083,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -6794,6 +7973,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16594287"
        },
+       "d2": {
+        "ps": 96.15,
+        "ded": 0.25,
+        "raw": 48.2,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16619125"
+       },
+       "final": 96.2125,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 1.0,
@@ -6821,6 +8009,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16593827"
        },
+       "d2": {
+        "ps": 94.75,
+        "ded": 0.25,
+        "raw": 47.5,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16619052"
+       },
+       "final": 94.2583,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -6848,6 +8045,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16595313"
        },
+       "d2": {
+        "ps": 97.03,
+        "ded": 0.5,
+        "raw": 48.77,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16618899"
+       },
+       "final": 97.1917,
+       "w1": 0.25,
        "fp": 1.0,
        "pp": 0.0,
        "al": 0.0,
@@ -6875,6 +8081,15 @@
         "rank": 3,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16594742"
        },
+       "d2": {
+        "ps": 96.53,
+        "ded": 0.0,
+        "raw": 48.27,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16618972"
+       },
+       "final": 96.0,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -6902,6 +8117,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16595932"
        },
+       "d2": {
+        "ps": 94.92,
+        "ded": 0.75,
+        "raw": 47.83,
+        "rank": 3,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16618813"
+       },
+       "final": 95.0875,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -6929,6 +8153,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16585479"
        },
+       "d2": {
+        "ps": 97.67,
+        "ded": 0.0,
+        "raw": 48.83,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16616962"
+       },
+       "final": 97.65,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 1.0,
@@ -6956,6 +8189,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16585155"
        },
+       "d2": {
+        "ps": 95.12,
+        "ded": 0.75,
+        "raw": 47.93,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16616796"
+       },
+       "final": 95.0084,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -6983,6 +8225,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16585121"
        },
+       "d2": {
+        "ps": 93.58,
+        "ded": 0.75,
+        "raw": 47.17,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16616833"
+       },
+       "final": 92.9666,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -7010,6 +8261,15 @@
         "rank": 3,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16585357"
        },
+       "d2": {
+        "ps": 91.63,
+        "ded": 2.5,
+        "raw": 47.07,
+        "rank": 3,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16616928"
+       },
+       "final": 90.9042,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -7037,6 +8297,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16585024"
        },
+       "d2": {
+        "ps": 96.55,
+        "ded": 0.25,
+        "raw": 48.4,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16616764"
+       },
+       "final": 96.1458,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -7064,6 +8333,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16585082"
        },
+       "d2": {
+        "ps": 95.55,
+        "ded": 1.25,
+        "raw": 48.4,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16616687"
+       },
+       "final": 95.5333,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -7091,6 +8369,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16585852"
        },
+       "d2": {
+        "ps": 98.08,
+        "ded": 0.25,
+        "raw": 49.17,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16617068"
+       },
+       "final": 97.8458,
+       "w1": 0.25,
        "fp": 1.0,
        "pp": 0.0,
        "al": 0.0,
@@ -7118,6 +8405,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16585585"
        },
+       "d2": {
+        "ps": 95.27,
+        "ded": 0.0,
+        "raw": 47.63,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16617000"
+       },
+       "final": 94.95,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -7145,6 +8441,15 @@
         "rank": 3,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16585713"
        },
+       "d2": {
+        "ps": 93.78,
+        "ded": 0.15,
+        "raw": 46.97,
+        "rank": 3,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16617039"
+       },
+       "final": 93.325,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -7172,6 +8477,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16586097"
        },
+       "d2": {
+        "ps": 97.98,
+        "ded": 0.75,
+        "raw": 49.37,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16617180"
+       },
+       "final": 97.6292,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -7199,6 +8513,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16586464"
        },
+       "d2": {
+        "ps": 96.13,
+        "ded": 0.0,
+        "raw": 48.07,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16617308"
+       },
+       "final": 95.9167,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -7226,6 +8549,15 @@
         "rank": 3,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16587318"
        },
+       "d2": {
+        "ps": 93.78,
+        "ded": 1.15,
+        "raw": 47.47,
+        "rank": 3,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16617245"
+       },
+       "final": 93.5833,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -7253,6 +8585,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16586842"
        },
+       "d2": {
+        "ps": 92.93,
+        "ded": 1.0,
+        "raw": 46.97,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16617429"
+       },
+       "final": 93.1833,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -7280,6 +8621,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16589410"
        },
+       "d2": {
+        "ps": 92.65,
+        "ded": 0.75,
+        "raw": 46.7,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16617982"
+       },
+       "final": 92.6792,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -7307,6 +8657,15 @@
         "rank": 3,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16589775"
        },
+       "d2": {
+        "ps": 93.73,
+        "ded": 0.0,
+        "raw": 46.87,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16618058"
+       },
+       "final": 92.4125,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -7334,6 +8693,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16590119"
        },
+       "d2": {
+        "ps": 80.1,
+        "ded": 4.5,
+        "raw": 42.3,
+        "rank": 3,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16618126"
+       },
+       "final": 83.2208,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -7361,6 +8729,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16590428"
        },
+       "d2": {
+        "ps": 95.33,
+        "ded": 0.0,
+        "raw": 47.67,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16618193"
+       },
+       "final": 95.1125,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 1.0,
@@ -7388,6 +8765,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16587181"
        },
+       "d2": {
+        "ps": 93.38,
+        "ded": 0.75,
+        "raw": 47.07,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16617504"
+       },
+       "final": 93.425,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -7415,6 +8801,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16587856"
        },
+       "d2": {
+        "ps": 83.7,
+        "ded": 1.9,
+        "raw": 42.8,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16617629"
+       },
+       "final": 85.1292,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -7442,6 +8837,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16588170"
        },
+       "d2": {
+        "ps": 96.93,
+        "ded": 0.0,
+        "raw": 48.47,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16617713"
+       },
+       "final": 96.1666,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 1.0,
@@ -7469,6 +8873,15 @@
         "rank": 2,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16593209"
        },
+       "d2": {
+        "ps": 92.05,
+        "ded": 0.75,
+        "raw": 46.4,
+        "rank": 2,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16617782"
+       },
+       "final": 92.3833,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -7496,6 +8909,15 @@
         "rank": 3,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16588895"
        },
+       "d2": {
+        "ps": 90.63,
+        "ded": 1.5,
+        "raw": 46.07,
+        "rank": 3,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16617855"
+       },
+       "final": 89.5708,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -7523,6 +8945,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16590788"
        },
+       "d2": {
+        "ps": 92.88,
+        "ded": 1.65,
+        "raw": 47.27,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16618269"
+       },
+       "final": 93.4333,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -7550,6 +8981,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16598353"
        },
+       "d2": {
+        "ps": 94.55,
+        "ded": 0.25,
+        "raw": 47.4,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16619561"
+       },
+       "final": 94.5208,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -7577,6 +9017,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16597715"
        },
+       "d2": {
+        "ps": 93.52,
+        "ded": 0.75,
+        "raw": 47.13,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16619459"
+       },
+       "final": 93.1084,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 0.0,
@@ -7604,6 +9053,15 @@
         "rank": 1,
         "video": "https://tv.varsity.com/events/16156114/videos?playing=16598877"
        },
+       "d2": {
+        "ps": 95.7,
+        "ded": 0.3,
+        "raw": 48.0,
+        "rank": 1,
+        "video": "https://tv.varsity.com/events/16156114/videos?playing=16619639"
+       },
+       "final": 95.65,
+       "w1": 0.25,
        "fp": 0.0,
        "pp": 0.0,
        "al": 1.0,
@@ -7757,7 +9215,7 @@
   }
  ],
  "meta": {
-  "updated": "2026-12-14T04:12:32Z",
+  "updated": "2026-12-14T04:15:30Z",
   "model": {
    "w1": 0.25,
    "base": 0.24,
