@@ -137,6 +137,8 @@ for k,zs in SZ.items():
     tab,ent=k; cur=TSIZE.get(k,'Unknown')
     if OURSZ[tab] in zs: continue
     if cur==OURSZ[tab]: print('NOTE: listed',cur,'but competed as',zs,k,NAMES.get(k)); continue
+    # Kerri, Dec 14, 2026: a team already on the list keeps its size until she confirms a change (sizecheck.py calls it out first)
+    if k in TSIZE and str(cur).rstrip('*')=='Unknown': print('HOLD (Size Unknown on the list, Varsity shows',sorted(zs),'): kept until Kerri confirms',k,NAMES.get(k)); continue
     OTHER.add(k)
 for k in sorted(OTHER): print('OTHER SIZE (left out of Full Division):',k,NAMES.get(k) or [n[1:3] for n in newteams if (n[0],n[3])==k],sorted(SZ[k]))
 added=[a for a in added if (a['tab'],a['ent']) not in OTHER]
@@ -153,7 +155,7 @@ for x in trows:
     if (x['tab'],nz(x['program']),nz(x['team'])) in SIZE_FIX: x['size']=SIZE_FIX[(x['tab'],nz(x['program']),nz(x['team']))]; x['size_source']='confirmed size'
 for x in trows:
     k=(x['tab'],int(x['key'].split('|')[1]))
-    if x['size']=='Unknown' and OURSZ[x['tab']] in SZ.get(k,()): x['size']=OURSZ[x['tab']]; x['size_source']='Varsity division (2026-27)'
+    # Kerri, Dec 14, 2026: no automatic size changes for teams on the list; sizes change only through SIZE_FIX / CONF after sizecheck.py
 have={(x['tab'],int(x['key'].split('|')[1])) for x in trows}
 for x in trows:
     xs=S.get((x['tab'],int(x['key'].split('|')[1])))

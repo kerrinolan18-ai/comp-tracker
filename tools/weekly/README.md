@@ -57,3 +57,9 @@ Dec 11, 2026: added Blush teams PowerHouse Godspeed (At-Large), Top Gun MAVA Chi
 - A team with only a Day 1 score posted is added with its Day 1 performance score (noted "Day 1 only") instead of being skipped (Cheer Extreme Florida Suns, UCA Sevierville Showdown, Dec 5-6, 2026).
 - TNT Cheer Legacy is D2. Gold Rush Girls and Top Gun Rapture are Medium (out of Y2K's division). Same teams: Cheer Factor MYSTERY, A-List Athletics Vogue, KC Athletic Cheer STEEL (Steel/Slate), Cheer Florida All Stars Hydra and Medusa, East Celebrity Elite - Hingham JEMS (all in `SAME`).
 - passing.py rule (a): a bid is tied only to an event that ended on or before its reveal date (Stingray Gold's Dec 7 Cartersville bid had been tied to ASC Battle Under the Big Top, Dec 12-13, which wrongly flagged Louisiana Cheer Force Pink).
+
+## Size check before updating (Kerri, Dec 14, 2026)
+After the crawl is merged into work/all_2627.txt and BEFORE update.py, run `python3 tools/weekly/sizecheck.py` and send Kerri its report:
+1. Size Unknown teams that now have a 2026-27 video (with the link), so she can watch and confirm the size.
+2. Every team whose Varsity division this season shows a size different from the dashboard (listed size vs competed size, Size Unknown vs a sized division, or left out as another size but competed in ours). Teams can be miscategorized or change divisions: change nothing until she answers.
+Her answers go into SIZE_FIX in update.py. update.py no longer changes a listed team's size on its own: a Size Unknown team that competed in another size stays listed (HOLD) until she confirms.
