@@ -388,3 +388,7 @@ details.cs-sheetjoined{margin-top:0}details.cs-sheetjoined>summary.cs-sheetsum{d
 .cs-ico-last::before{content:'25-26';position:absolute;top:-6px;right:-5px;font:700 9px/13px var(--cs-hf);letter-spacing:0;background:#64748b;color:#fff;border-radius:6px;padding:0 3px;white-space:nowrap;pointer-events:none;z-index:1}
 
 .cs-szunk,.cs-chip.cs-szunk{display:inline-block;font-size:11px;font-weight:700;line-height:1.4;padding:1px 8px;border-radius:999px;background:#efe8ff;color:#4b22a8;border:1px solid #9b7be0}
+/* Dec 14: the tab bar sits at the bottom of the screen even on a short page (the page fills the screen; the bar is pushed to its end) */
+.cs{display:flex;flex-direction:column;min-height:calc(100vh - 8px);min-height:calc(100dvh - 8px);box-sizing:border-box}
+.cs>*{flex:0 0 auto;min-width:0}
+.cs>.cs-tabbar{margin-top:auto!important}
