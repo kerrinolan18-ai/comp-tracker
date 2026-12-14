@@ -51,3 +51,9 @@ Dec 11, 2026: added Blush teams PowerHouse Godspeed (At-Large), Top Gun MAVA Chi
 - When a bid list leaves something unclear (which "Grand Nationals", D1 or D2, size), check the event's Varsity results page first (Kerri, Dec 11, 2026).
 - Rankings use the plain average of event scores everywhere (Kerri, Dec 12-13, 2026; replaces the weighted average). Top 3 says "Ranked by average".
 - Team cards also list the bid from teams.json when the profile lacks it (Hail 26 case).
+
+## Dec 14, 2026 (Kerri)
+- `card27.py` (repo root, after update.py's output is in data/): refreshes each team card's "This season" section from the loaded results; touches nothing else.
+- A team with only a Day 1 score posted is added with its Day 1 performance score (noted "Day 1 only") instead of being skipped (Cheer Extreme Florida Suns, UCA Sevierville Showdown, Dec 5-6, 2026).
+- TNT Cheer Legacy is D2. Gold Rush Girls and Top Gun Rapture are Medium (out of Y2K's division). Same teams: Cheer Factor MYSTERY, A-List Athletics Vogue, KC Athletic Cheer STEEL (Steel/Slate), Cheer Florida All Stars Hydra and Medusa, East Celebrity Elite - Hingham JEMS (all in `SAME`).
+- passing.py rule (a): a bid is tied only to an event that ended on or before its reveal date (Stingray Gold's Dec 7 Cartersville bid had been tied to ASC Battle Under the Big Top, Dec 12-13, which wrongly flagged Louisiana Cheer Force Pink).
