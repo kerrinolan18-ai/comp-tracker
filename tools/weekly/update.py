@@ -107,14 +107,15 @@ def make_row(tab,eid,recs):
                 program=last['prog'],team=last['team'],rank=last['rank'],es=last['es'],best_ps=best['ps'],rounds=rstr,video=vid,rd=rd,brk=brk)
 
 old={(x['tab'],x['date'],nz(x['program']),nz(x['team'])):x for x in R['rows']}
-CUT=dt.date(2026,11,23)   # events through Nov 22 are already published
+CUT=dt.date(2026,11,23)   # events through Nov 22 are already published; later rows already in results_2627 are checked, not re-added
+OLDENT={(x['tab'],x['date'],x['ent']):x for x in R['rows']}
 added=[];check=[]
 for (tab,eid,p,t),recs in TE.items():
     row=make_row(tab,eid,recs)
     if row['es']<50: print('SKIP incomplete',row['event'],row['program'],row['team']); continue
     k=(tab,row['date'],p,t)
-    if EV[eid]['end'] and EV[eid]['end']<CUT:
-        o=old.get(k)
+    if k in old or (tab,row['date'],row['ent']) in OLDENT or (EV[eid]['end'] and EV[eid]['end']<CUT):   # already published: check only
+        o=old.get(k) or OLDENT.get((tab,row['date'],row['ent']))
         check.append((row['program'],row['team'],row['event'],o and o['es'],row['es']))
         continue
     added.append(row)
@@ -185,7 +186,8 @@ newR=[x for x in newR if (x['tab'],nz(x['program']),nz(x['team'])) not in D2TEAM
 import sys as _s,os as _o; _s.path.insert(0,_o.path.dirname(_o.path.abspath(__file__))); import d2check as _d2
 _D2T,_D2P=_d2.load(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),'..','..'))
 for _k in _d2.D2_EXTRA: _D2T[_k].append('Kerri: D2 program')
-_drop={(x['tab'],nz(x['program']),nz(x['team'])) for x in trows if not x.get('ours') and _d2.team_hit(_D2T,x)}
+TEAM_D1={('Blush','tntcheer','legacy')}   # D1 per Kerri (Dec 11, 2026); Varsity listed it in L1 Junior - D2 on Dec 12-13, 2026: asked Kerri, kept until she answers
+_drop={(x['tab'],nz(x['program']),nz(x['team'])) for x in trows if not x.get('ours') and _d2.team_hit(_D2T,x) and (x['tab'],nz(x['program']),nz(x['team'])) not in TEAM_D1}
 for _x in sorted(_drop): print('D2 (left out):',_x)
 trows=[x for x in trows if (x['tab'],nz(x['program']),nz(x['team'])) not in _drop]
 newR=[x for x in newR if (x['tab'],nz(x['program']),nz(x['team'])) not in _drop]

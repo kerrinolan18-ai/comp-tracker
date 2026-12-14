@@ -87,3 +87,30 @@
 16506560|2026 USA Southern California Regional II SONG|2026-12-06T15:00:00+0000|2026-12-07T03:00:00+0000|University High School · Irvine, CA
 16506561|2026 UCA Keystone Regional|2026-12-06T15:00:00+0000|2026-12-07T03:00:00+0000|Santander Arena · Reading, PA
 16506564|2026 Encore Lakeland Showdown|2026-12-06T15:00:00+0000|2026-12-07T03:00:00+0000|RP Funding Center · Lakeland, FL
+16156043|2026 Aloha Gatlinburg Showdown|2026-12-12T13:00:00+0000|2026-12-14T04:59:59+0000|
+16156058|2026 NCA Holiday Classic|2026-12-13T15:00:00+0000|2026-12-14T05:59:59+0000|Kay Bailey Hutchison Convention Center Dallas · Dallas, TX
+16156075|2026 Spirit Sports Worcester Nationals|2026-12-12T13:00:00+0000|2026-12-14T04:59:59+0000|
+16156113|2026 CHEERSPORT Cartersville Classic|2026-12-06T14:00:00+0000|2026-12-07T04:59:59+0000|
+16156114|2026 ASC Battle Under the Big Top Grand Nationals|2026-12-12T13:00:00+0000|2026-12-14T04:59:59+0000|
+16156133|2026 NCA State of Texas Regional|2026-12-12T14:00:00+0000|2026-12-13T05:59:59+0000|Kay Bailey Hutchison Convention Center Dallas · Dallas, TX
+16156186|2026 Encore Grand Nationals|2026-12-11T14:00:00+0000|2026-12-14T05:59:59+0000|George R. Brown Convention Center · Houston, TX
+16156266|2026 UCA Orlando Regional|2026-12-12T13:00:00+0000|2026-12-13T04:59:59+0000|Orange County Convention Center · Orlando, FL
+16156285|2026 Encore Philly Showdown|2026-12-12T13:00:00+0000|2026-12-14T04:59:59+0000|
+16156305|2026 Nation's Choice Grand Nationals|2026-12-12T15:00:00+0000|2026-12-14T05:59:59+0000|Kalahari Resort-Wisconsin Dells · Wisconsin Dells, WI
+16156306|2026 UCA Sandy Fall Classic|2026-12-12T15:00:00+0000|2026-12-13T06:59:59+0000|Mountain America Exposition Center · Sandy, UT
+16156325|2026 America's Best Grand Nationals|2026-12-12T14:00:00+0000|2026-12-14T05:59:59+0000|Kansas City Convention Center · Kansas City, MO
+16156327|2026 Spirit Cheer Dance Grand Nationals & Cheer Nationals|2026-12-12T14:00:00+0000|2026-12-14T04:59:59+0000|
+16506545|2026 NCA Northeast Regional|2026-12-05T15:00:00+0000|2026-12-06T03:00:00+0000|East Stroudsburg South High School · East Stroudsburg, PA
+16506546|2026 USA Arizona Regional II POM|2026-12-05T15:00:00+0000|2026-12-06T03:00:00+0000|Moon Valley High School · Phoenix, AZ
+16506550|2026 USA Southern California Regional II CHEER|2026-12-05T15:00:00+0000|2026-12-06T03:00:00+0000|University High School · Irvine, CA
+16506555|2026 UCA Big Apple Regional|2026-12-05T15:00:00+0000|2026-12-06T03:00:00+0000|Hofstra University - David S. Mack Complex · Hempstead, NY
+16506562|2026 UCA Empire Regional|2026-12-06T15:00:00+0000|2026-12-07T03:00:00+0000|Hofstra University - David S. Mack Complex · Hempstead, NY
+16506565|2026 America's Best Indy Challenge|2026-12-12T15:00:00+0000|2026-12-13T03:00:00+0000|Grand Park Sports Campus · Westfield, IN
+16506566|2026 CHEERSPORT Fredericksburg Classic|2026-12-12T15:00:00+0000|2026-12-13T03:00:00+0000|Fredericksburg Convention Center · Fredericksburg, VA
+16506568|2026 CHEERSPORT Pittsburgh Classic|2026-12-12T15:00:00+0000|2026-12-13T03:00:00+0000|David L Lawrence Convention Center · Pittsburgh, PA
+16506569|2026 UDA Spirit of the Midwest Dance Challenge|2026-12-12T15:00:00+0000|2026-12-13T03:00:00+0000|Gretna East High School · Omaha, NE
+16506570|2026 USA Northern California Regional II|2026-12-12T15:00:00+0000|2026-12-13T03:00:00+0000|James Logan High School · Union City, CA
+16506571|2026 JAMfest Albany Classic|2026-12-13T15:00:00+0000|2026-12-14T03:00:00+0000|Albany Capital Center · Albany, NY
+16506574|2026 UCA Salt Lake City Regional|2026-12-12T15:00:00+0000|2026-12-13T03:00:00+0000|Davis High School · Kaysville, UT
+16506575|2026 NDA Midwest Regional|2026-12-13T15:00:00+0000|2026-12-14T03:00:00+0000|Grand Park Sports Campus · Westfield, IN
+16506576|2026 UDA Fredericksburg Dance Challenge|2026-12-13T15:00:00+0000|2026-12-14T03:00:00+0000|Fredericksburg Convention Center · Fredericksburg, VA

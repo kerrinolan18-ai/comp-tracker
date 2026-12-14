@@ -3931,3 +3931,428 @@ D2SUMMIT2026|L5 Senior Open Coed - D2|Thrive Cheer Royals|Black Plague
 D2SUMMIT2026|L6 Junior - D2 - Small|South Force Cheer|Electric
 D2SUMMIT2026|L6 Junior - D2 - Small|Vegas Empire Athletics|Reckless
 D2DIV2627|L2 Youth - Flex - D2 - Small|Liberty All Stars|Reloaded
+D2DIV2627|L1 Youth - D2|Icon Athletics|Wild Cards
+D2DIV2627|L1 Youth - Flex - D2|Victory! All Stars|ONYX
+D2DIV2627|L1 Youth - Flex - D2|Extreme Cheer & Tumble|ROYAL SHARKS
+D2DIV2627|L2 Youth - Flex - D2|Victory! All Stars|Blue Topaz
+D2DIV2627|L2 Youth - Flex - D2|C4 Longhorns|Frost
+D2DIV2627|L2 Youth - D2 - Small|Jaguar Athletics|Sassy Cats
+D2DIV2627|L2 Youth - D2 - Small|DG Allstar|Blush Babes
+D2DIV2627|L2 Youth - D2 - Medium|Jackson Cheer Company|Knockout
+D2DIV2627|L2 Youth - D2 - Medium|Icon Athletics|Double Down
+D2DIV2627|L2 Youth - D2 - Medium|PunchFront Cheer|Knockouts
+D2DIV2627|L2 Youth - Flex - D2|Pro Spirit|Neon
+D2DIV2627|L2 Junior - Flex - D2|Icon Athletics|Full House
+D2DIV2627|L2 Junior - Flex - D2|Extreme Cheer & Tumble|EMERALDS
+D2DIV2627|L2 Junior - Flex - D2|Pro Spirit|Titanium
+D2DIV2627|L2 Junior - Flex - D2|DCI|Miss Moonlight
+D2DIV2627|L2 Senior - D2 - Small|Jackson Cheer Company|Senior Smack
+D2DIV2627|L2 Senior - D2 - Small|C4 Longhorns|Rain
+D2DIV2627|L2 Senior - D2 - Small|Top Notch All Stars|Tigers
+D2DIV2627|L2 Senior - D2|Pro Spirit|ARSENIC
+D2DIV2627|L2 Senior - D2 - Medium|Carolina Elite|Strike
+D2DIV2627|L2 Senior - D2 - Medium|Fearless Athletics|Lady Bombshells
+D2DIV2627|L2 Senior - D2 - Medium|Victory! All Stars|Obsidian
+D2DIV2627|L2 Senior - D2 - Medium|Carolina Magic Allstars|Chill
+D2DIV2627|L3 Junior - D2|C4 Longhorns|Storm
+D2DIV2627|L3 Junior - D2|DG Allstar|Bronze Bombshells
+D2DIV2627|L3 Junior - Flex - D2|Pro Spirit|*XENON*
+D2DIV2627|L3 Junior - Flex - D2|Trinity All Stars|Archangels
+D2DIV2627|L3 Junior - Flex - D2|Extreme Cheer & Tumble|SHIMM3R
+D2DIV2627|L3 Junior - Flex - D2|Victory! All Stars|Jet Black
+D2DIV2627|L3 Junior - Flex - D2|Carolina Magic Allstars|Power
+D2DIV2627|L4 Junior - D2|Pro Spirit|STEEL
+D2DIV2627|L3 Senior Coed - D2|Icon Athletics|High Rollers
+D2DIV2627|L3 Senior Coed - D2|Carolina Elite|Steal
+D2DIV2627|L4 Junior - Flex - D2|Pro Spirit|COBALT
+D2DIV2627|L4 Senior - D2|Pro Spirit|LADY A
+D2DIV2627|L4 Senior - D2 - Small|Jackson Cheer Company|Black Ops
+D2DIV2627|L4 Senior - D2 - Small|Palmetto Spirit Cheer & Tumble|Lady Legacy
+D2DIV2627|L4 Senior - D2 - Small|DG Allstar|Smokeshow
+D2DIV2627|L4 Senior - D2 - Small|Victory! All Stars|Black Diamonds
+D2DIV2627|L4 Senior - D2 - Medium|Knoxville Twisters|Vortex
+D2DIV2627|L4 Senior - D2 - Medium|PunchFront Cheer|Strike Sisters
+D2DIV2627|L4 Senior - D2 - Medium|C4 Longhorns|KnockOuts
+D2DIV2627|L1 Youth - D2|Titan Elite All Stars|Electra
+D2DIV2627|L1 Youth - D2|Extreme Force All Stars|Phoenix
+D2DIV2627|L1 Youth - D2|East Coast Athletics|Beach Babes
+D2DIV2627|L1 Youth - D2|Northern Lights All Stars|The Big Shots
+D2DIV2627|L5 Senior Open Coed - D2|TEXAS CHEER ALLstars|5torm
+D2DIV2627|L1 Youth - Flex - D2 - Small|Cheer UP Athletics|Purple Regin
+D2DIV2627|L1 Youth - Flex - D2 - Small|Elite All Stars|VIPS
+D2DIV2627|L1 Youth - Flex - D2 - Small|Rogue Athletics|Vendetta
+D2DIV2627|L1 Youth - Flex - D2 - Small|East Coast Allstars|Rogue
+D2DIV2627|L1 Youth - Flex - D2 - Small|Top Tier Elite|Midnight Amethyst
+D2DIV2627|L1 Youth - Flex - D2 - Small|Five Star Athletics MA|Midtown Magic
+D2DIV2627|L1 Youth - Flex - D2 - Medium|Rocket Cheer|VIPs
+D2DIV2627|L1 Youth - Flex - D2 - Medium|North Star Athletics|LegICY
+D2DIV2627|L1 Junior - D2|Cheer Magic All Stars|Trendsetters
+D2DIV2627|L1 Junior - D2|Flex Athletics|Fashionistas
+D2DIV2627|L1 Junior - D2|Titan Elite All Stars|Ares
+D2DIV2627|L1 Youth - D2|Storm All-Stars|Weather Girls
+D2DIV2627|L1 Youth - D2|Riverside Elite|SURGE
+D2DIV2627|L1 Youth - D2|Pro Xtreme Allstars|Flames
+D2DIV2627|L1 Junior - Flex - D2 - Small|CT Vipers|Venom
+D2DIV2627|L1 Junior - Flex - D2 - Small|East Coast Allstars|Vortex
+D2DIV2627|L1 Junior - Flex - D2 - Small|Top Tier Elite|Golden Hex
+D2DIV2627|L1 Youth - Flex - D2|Twisters|Hurricanes
+D2DIV2627|L1 Youth - Flex - D2 - Small|TMDC Bomb Squad|Glitter Grenade
+D2DIV2627|L1 Youth - Flex - D2 - Small|Glory Athletics|Jewel
+D2DIV2627|L1 Youth - Flex - D2 - Small|Georgia All Stars|Glamorous
+D2DIV2627|L1 Youth - Flex - D2 - Small|Candy Elite All-Stars Atlanta East|Sweet Tarts
+D2DIV2627|L1 Youth - Flex - D2 - Small|Premier Performance|Fury
+D2DIV2627|L1 Junior - Flex - D2 - Medium|Northern Lights All Stars|Queen of Hearts
+D2DIV2627|L1 Junior - Flex - D2 - Medium|North Star Athletics|Ice Queens
+D2DIV2627|L1 Junior - Flex - D2|Cheertastic Co.|Lady Luxe
+D2DIV2627|L1 Youth - Flex - D2 - Medium|TAG Athletics|Stellar
+D2DIV2627|L1 Senior - D2|North Star Athletics|Frozen Reign
+D2DIV2627|L1 Senior - D2|Elite All Stars|SPOTLIGHT
+D2DIV2627|L1 Junior - D2 - Small|Southern Cheer Allstars|Envy
+D2DIV2627|L1 Junior - D2|Dream Athletics|Ice Queens
+D2DIV2627|L2 Youth - D2|Extreme Force All Stars|Explosion
+D2DIV2627|L2 Youth - D2|CT Vipers|Snake Eyes
+D2DIV2627|L1 Junior - D2 - Medium|The Peach Pit|FAME
+D2DIV2627|L1 Junior - Flex - D2|Python All Stars|Ghost Pythons
+D2DIV2627|L1 Junior - Flex - D2|Southern Elite Allstars|Tidal Wave
+D2DIV2627|L2 Youth - Flex - D2|East Coast Athletics|Coral Crush
+D2DIV2627|L2 Youth - Flex - D2|New England Cheer & Tumble|Youth Diamonds
+D2DIV2627|L2 Youth - Flex - D2|Wicked Extreme|Y2 Dark Divas
+D2DIV2627|L2 Youth - Flex - D2|Five Star Athletics MA|Show Girls
+D2DIV2627|L2 Youth - Flex - D2 - Medium|C4 Longhorns|Frost
+D2DIV2627|L2 Junior - Flex - D2|North Star Athletics|Arctic Storm
+D2DIV2627|L2 Junior - Flex - D2|Element All Stars|Resurrection
+D2DIV2627|L2 Junior - Flex - D2|Flex Athletics|Catwalk Queens
+D2DIV2627|L2 Junior - Flex - D2|Arcane Athletics|Vortex
+D2DIV2627|L2 Junior - D2|Cheertastic Co.|Royal Elite Diamonds
+D2DIV2627|L2 Junior - D2|MGA Cheer Extreme|J-Force
+D2DIV2627|L2 Junior - D2|Twisters|Typhoon
+D2DIV2627|L2 Junior - D2|AMP Athletics|Voltage
+D2DIV2627|L2 Junior - D2 - Small|Extreme Force All Stars|Intensity
+D2DIV2627|L2 Junior - D2 - Small|Northern Lights All Stars|Black Diamonds
+D2DIV2627|L2 Junior - D2 - Small|CT Vipers|Diamondbacks
+D2DIV2627|L2 Junior - D2 - Small|Rogue Athletics|Carnage
+D2DIV2627|L2 Junior - D2 - Medium|Cheer UP Athletics|Karma
+D2DIV2627|L2 Junior - D2 - Medium|Rocket Cheer|Fame
+D2DIV2627|L2 Senior - D2|AMP Athletics|Pulse
+D2DIV2627|L2 Senior - D2|C4 Longhorns|Rain
+D2DIV2627|L2 Senior - D2|Cheer Advantage All Stars|TITANIUM
+D2DIV2627|L2 Senior - D2|Extreme Force All Stars|Storm
+D2DIV2627|L2 Senior - D2|East Coast Allstars|Surge
+D2DIV2627|L2 Senior - D2|Titan Elite All Stars|Hera
+D2DIV2627|L2 Senior - D2|New England Cheer & Tumble|Senior Sapphires
+D2DIV2627|L2 Senior - D2|Rogue Athletics|RKO
+D2DIV2627|L3 Youth - Flex - D2|Wicked Extreme|Poison Apples
+D2DIV2627|L3 Junior - D2|East Coast Athletics|Coastal Glow
+D2DIV2627|L3 Junior - Flex - D2|Twisters|Reign
+D2DIV2627|L3 Junior - Flex - D2|Cheertastic Co.|Code Blue
+D2DIV2627|L3 Junior - Flex - D2|AMP Athletics|Surge
+D2DIV2627|L3 Junior - Flex - D2 - Small|Cheer UP Athletics|Afterglow
+D2DIV2627|L3 Junior - Flex - D2 - Small|North Star Athletics|SLE3T
+D2DIV2627|L3 Junior - Flex - D2 - Small|Titan Elite All Stars|Immortals
+D2DIV2627|L3 Senior - D2|Tumble Pros|Dynasty
+D2DIV2627|L3 Senior - D2|Storm All-Stars|Blackout
+D2DIV2627|L3 Junior - Flex - D2 - Medium|Cheer Magic All Stars|Starstruck
+D2DIV2627|L3 Junior - Flex - D2 - Medium|Elite All Stars|ROYALTY
+D2DIV2627|L3 Senior Coed - D2|MGA Cheer Extreme|Eclipse
+D2DIV2627|L3 Senior Coed - D2|AMP Athletics|Echo
+D2DIV2627|L3 Senior - D2|Northern Lights All Stars|Lady Red
+D2DIV2627|L3 Senior - D2|Cheer Magic All Stars|Sunkiss3d
+D2DIV2627|L3 Senior - D2|Rocket Cheer|Encore
+D2DIV2627|L3 Senior - D2|CT Vipers|LIM3
+D2DIV2627|L3 Senior - D2|North Star Athletics|Shiv3r
+D2DIV2627|L4 Senior - D2|MGA Cheer Extreme|Lady Orbit
+D2DIV2627|L4 Senior - D2|C4 Longhorns|KnockOuts
+D2DIV2627|L2 Youth - D2|Candy Elite All-Stars Atlanta East|Dubble Bubble
+D2DIV2627|L3 Senior Coed - D2|East Coast Athletics|Havoc
+D2DIV2627|L3 Senior Coed - D2|Cheer Advantage All Stars|STEEL
+D2DIV2627|L3 Senior Coed - D2|Extreme Force All Stars|Reign
+D2DIV2627|L3 Senior Coed - D2|Five Star Athletics MA|Dream Riders
+D2DIV2627|L3 Senior Coed - D2|New England Cheer & Tumble|Senior Rubies
+D2DIV2627|L4 Senior Coed - D2 - Small|The Peach Pit|ICON
+D2DIV2627|L4 Junior - D2|Cheer Magic All Stars|Mystic
+D2DIV2627|L4 Senior Coed - D2 - Medium|Georgia All Stars|Envious
+D2DIV2627|L4 Junior - Flex - D2|Rocket Cheer|Icons
+D2DIV2627|L2 Youth - Flex - D2 - Small|Cheer Nation Athletics|DEJA 2
+D2DIV2627|L2 Youth - Flex - D2 - Small|Southern Elite Allstars|Black Fin2
+D2DIV2627|L2 Youth - Flex - D2 - Small|Access Granted Athletics - AS|Charm
+D2DIV2627|L2 Youth - Flex - D2 - Small|High Power Elite|Tidal Wave
+D2DIV2627|L5 Senior Coed - D2|AMP Athletics|Ampli5
+D2DIV2627|L4 Senior - D2|Northern Lights All Stars|Miss Mafia
+D2DIV2627|L4 Senior - D2|North Star Athletics|FROST 4ORCE
+D2DIV2627|L2 Youth - Flex - D2 - Medium|Carolina Spirit Athletics|Aqua Sharks
+D2DIV2627|L2 Youth - Flex - D2 - Medium|Python All Stars|Balled Pythons
+D2DIV2627|L2 Youth - Flex - D2 - Medium|Crush Athletics|Apple Crush
+D2DIV2627|L4 Senior Coed - D2|Elite All Stars|VOGUE
+D2DIV2627|L5 Senior - D2|Elite All Stars|FAME
+D2DIV2627|L5 Senior - D2|Rocket Cheer|Showstoppers
+D2DIV2627|L5 Senior - D2|Cheer Magic All Stars|Outlaws
+D2DIV2627|L1 Youth - Flex - D2|The Cheer Connection|IGN1TE
+D2DIV2627|L1 Youth - Flex - D2|Grand Cheer|Majesty
+D2DIV2627|L1 Youth - Flex - D2|Dynamic Diamondz|Topaz
+D2DIV2627|L2 Junior - D2 - Small|Dream Athletics|Supersonics
+D2DIV2627|L2 Junior - D2 - Small|Cheertastic Co.|Royal Elite Diamonds
+D2DIV2627|L2 Junior - D2 - Small|BlackWatch All-Stars|Venus
+D2DIV2627|L2 Junior - D2 - Small|The Rock Athletics|Silver
+D2DIV2627|L2 Junior - D2 - Small|Cheer Twin Cities|Frost
+D2DIV2627|L2 Junior - D2 - Small|Premier Performance|Reckless
+D2DIV2627|L2 Junior - D2 - Small|Champion Gym & Cheer|Reign
+D2DIV2627|L1 Youth - D2 - Small|United Elite Cheer|SASS
+D2DIV2627|L1 Youth - D2 - Small|MB Elite Cheer|Diamonds
+D2DIV2627|L1 Youth - D2 - Small|Cheer FX|Frozen Fury
+D2DIV2627|L1 Youth - D2 - Small|KO Cheer|Ruthless
+D2DIV2627|L1 Youth - D2 - Small|Cheer Factory|Alpha Extreme Fierce
+D2DIV2627|L1 Youth - D2 - Small|Louisiana Powerhouse|Dauphine
+D2DIV2627|L1 Youth - D2 - Medium|Thunder Elite|Voltage
+D2DIV2627|L1 Youth - D2 - Medium|Karma Athletics|Redemption
+D2DIV2627|L1 Junior - Flex - D2|SOTA Cheer|Unity
+D2DIV2627|L2 Youth - D2|Karma Athletics|Glow
+D2DIV2627|L2 Youth - D2|Texas Empire|Miss Majesty
+D2DIV2627|L2 Junior - Flex - D2 - Small|Fusion All Stars|Pyros
+D2DIV2627|L2 Junior - Flex - D2 - Small|Georgia All Stars|Victorious
+D2DIV2627|L2 Junior - Flex - D2 - Small|Cheer Twin Cities|Arctic
+D2DIV2627|L2 Junior - Flex - D2 - Small|Cheer Supreme Allstars|LADY FLEX
+D2DIV2627|L2 Junior - Flex - D2 - Small|Southern Storm All Stars|SHADE
+D2DIV2627|L2 Youth - Flex - D2|Rio Grande Valley Cheer|Lady Lightning
+D2DIV2627|L2 Youth - Flex - D2|Cheer FX|Lady Frost
+D2DIV2627|L2 Youth - Flex - D2|J2 Productions|Obsidian
+D2DIV2627|L2 Youth - Flex - D2|Phantom Cheer|LIGHTNING
+D2DIV2627|L2 Youth - Flex - D2|Dynamic Diamondz|Onyx
+D2DIV2627|L2 Junior - Flex - D2|United Elite Cheer|Vengeance
+D2DIV2627|L2 Junior - Flex - D2|Karma Athletics|Fate
+D2DIV2627|L2 Junior - D2 - Medium|TAG Athletics|Solstice
+D2DIV2627|L2 Junior - D2 - Medium|Pro Cheer|Cardinals
+D2DIV2627|L2 Junior - Flex - D2 - Medium|Python All Stars|Timor Pythons
+D2DIV2627|L2 Junior - Flex - D2 - Medium|TMDC Bomb Squad|Dynamite Dolls
+D2DIV2627|L2 Junior - Flex - D2 - Medium|Cheer Infinity Allstars|Stealth Mode
+D2DIV2627|L2 Senior - D2|Dream Athletics|Wicked
+D2DIV2627|L2 Senior - D2|TAG Athletics|Gravity
+D2DIV2627|L3 Youth - Flex - D2|B.R.A.A.G Athletics|TEAM  404
+D2DIV2627|L3 Junior - D2|Riverside Elite|RIPTIDE
+D2DIV2627|L3 Junior - Flex - D2|Candy Elite All-Stars Atlanta East|Nerds
+D2DIV2627|L3 Junior - Flex - D2|TAG Athletics|Cosmic
+D2DIV2627|L3 Junior - Flex - D2|Cheer Twin Cities|Denim
+D2DIV2627|L3 Junior - Flex - D2|Crush Athletics|Strawberry Crush
+D2DIV2627|L3 Junior - Flex - D2|Cheer Infinity Allstars|Prime Suspects
+D2DIV2627|L3 Junior - Flex - D2|High Power Elite|Arctic Queens
+D2DIV2627|L3 Senior - D2|Southern Elite Allstars|Aqua
+D2DIV2627|L3 Senior - D2|Access Granted Athletics - AS|24K Golden Girls
+D2DIV2627|L3 Senior Coed - D2|High Power Elite|Storm
+D2DIV2627|L3 Senior Coed - D2|Washington Elite|Senior Royalty
+D2DIV2627|L4 Junior - D2|Southern Elite Allstars|JAWS
+D2DIV2627|L4 Junior - Flex - D2|Pro Cheer|Falcons
+D2DIV2627|L4 Senior - D2|Dream Athletics|Blackout
+D2DIV2627|L4 Senior - D2|Python All Stars|Lady Diamond Pythons
+D2DIV2627|L4 Senior - D2|TAG Athletics|Halo
+D2DIV2627|L4 Senior - D2|Cheer Infinity Allstars|Top Secret
+D2DIV2627|L4 Senior Coed - D2|Washington Elite|Knock Out
+D2DIV2627|L2 Junior - D2 - Small|The Cheer Connection|J.RAYS
+D2DIV2627|L2 Junior - D2 - Small|Grand Cheer|Royal Divas
+D2DIV2627|L2 Junior - D2 - Small|Louisiana Powerhouse|Calliope
+D2DIV2627|L2 Junior - D2 - Small|South Beauregard Elite|Ragin' Storm
+D2DIV2627|L2 Junior - D2 - Small|Apex Cheer|Acid Rain
+D2DIV2627|L5 Senior - D2|Dream Athletics|Lady Legends
+D2DIV2627|L5 Senior - D2|Washington Elite|Golden Girls
+D2DIV2627|L5 Senior - D2|Crush Athletics|Crush Legacy
+D2DIV2627|L5 Senior - D2|Southern Elite Allstars|Hammerhead5
+D2DIV2627|L5 Senior - D2|TAG Athletics|Orbit
+D2DIV2627|L5 Senior Coed - D2|The Rock Athletics|Senior Slate
+D2DIV2627|L2 Junior - D2 - Medium|Boerne Athletics|XOXO
+D2DIV2627|L6 Junior - D2|Carolina Spirit Athletics|Leopard Sharks
+D2DIV2627|L2 Senior - D2|United Elite Cheer|COURAGE
+D2DIV2627|L2 Senior - D2|Karma Athletics|Shade
+D2DIV2627|L2 Senior - D2|Texas Empire|Lady Supremacy
+D2DIV2627|L1 Youth - D2|Star Power Athletics|IT Girls
+D2DIV2627|L1 Youth - D2|All Star One|Miss Boom
+D2DIV2627|L1 Youth - D2|RISE Athletics|Vengeance
+D2DIV2627|L1 Youth - D2|Lady Assassins Elite|Pink Smoke
+D2DIV2627|L3 Junior - D2|Cheer FX|Black Ice
+D2DIV2627|L3 Junior - D2|United Elite Cheer|RIOT
+D2DIV2627|L1 Youth - Flex - D2|Spirit Factory|Cobalt
+D2DIV2627|L1 Youth - Flex - D2|SI Spirit|Aces
+D2DIV2627|L3 Senior - D2|United Elite Cheer|RUTHLESS
+D2DIV2627|L1 Youth - Flex - D2|Lions Cheer Company|Royal Cats
+D2DIV2627|L1 Youth - Flex - D2|Super All Stars|Onyx
+D2DIV2627|L1 Youth - Flex - D2|Element Athletics|BlackOut
+D2DIV2627|L1 Junior - D2|WIDC|Snow Queens
+D2DIV2627|L1 Junior - D2|TNT Cheer|Legacy
+D2DIV2627|L1 Junior - D2|Claw Elite All Stars|Claw Elite All Stars
+D2DIV2627|L2 Junior - D2|Fury Athletics of Madison|Honor
+D2DIV2627|L2 Junior - D2|TNT Cheer|Chaos
+D2DIV2627|L2 Junior - D2|Cheer Tech|Anarchy
+D2DIV2627|L3 Junior - D2|TNT Cheer|Miss Hiss
+D2DIV2627|L3 Junior - Flex - D2|Beyond All Stars|VICIOUS
+D2DIV2627|L3 Junior - Flex - D2|Super All Stars|Emeralds
+D2DIV2627|L3 Junior - Flex - D2|Lions Cheer Company|Brave
+D2DIV2627|L4 Senior - D2 - Small|Fury Athletics of Madison|Genesis
+D2DIV2627|L4 Senior - D2 - Small|Beyond All Stars|VENGE4NCE
+D2DIV2627|L4 Senior - D2 - Small|Rockstar Athletics|Vendetta
+D2DIV2627|L1 Junior - D2|East Jersey Elite|Black Shadow
+D2DIV2627|L1 Junior - D2|CE Allstars|Valor Ops
+D2DIV2627|L1 Junior - D2|The St James Cheer All-Stars|24K
+D2DIV2627|L1 Junior - Flex - D2|Phoenix Allstars|Voltage
+D2DIV2627|L1 Junior - Flex - D2|Twisters Elite|Voltage Vixens
+D2DIV2627|L1 Junior - Flex - D2|Heat All Stars|Envy
+D2DIV2627|L1 Junior - Flex - D2|Legacy Elite Athletics|Black Diamonds
+D2DIV2627|L1 Junior - Flex - D2|Lady Assassins Elite|Pink Flames
+D2DIV2627|L1 Youth - D2|Cheer Force|First Class
+D2DIV2627|L1 Youth - D2|Legacy Athletics|Legacy Icons
+D2DIV2627|L1 Youth - D2|Rah Elite Allstars|Shadow
+D2DIV2627|L1 Youth - D2|Utah Savage Athletics|Vortex
+D2DIV2627|L1 Senior - D2|ADC All Starz|Pulsarz
+D2DIV2627|L1 Senior - D2|The St James Cheer All-Stars|Lady Sapphire
+D2DIV2627|L2 Youth - D2|M.O.T. All-Stars|Eclipse
+D2DIV2627|L1 Youth - Flex - D2|Infinite Cheer and Tumble|Albion
+D2DIV2627|L1 Youth - Flex - D2|UVT Valley Royals Allstar Cheer|Crowned
+D2DIV2627|L1 Junior - D2|Legacy Athletics|Junior Empire
+D2DIV2627|L1 Junior - D2|Cheer Force|Jr. Jets
+D2DIV2627|L1 Junior - D2|Rage Athletics|Wrath
+D2DIV2627|L1 Junior - D2|Rah Elite Allstars|Jokers
+D2DIV2627|L1 Junior - D2|Utah Savage Athletics|Valkyrie
+D2DIV2627|L2 Youth - Flex - D2|Twisters Elite|Storm Surge
+D2DIV2627|L2 Youth - Flex - D2|Spirit Factory|Midnight
+D2DIV2627|L1 Junior - Flex - D2|Champion All Stars|Enchanted
+D2DIV2627|L2 Junior - D2 - A|Spirit Factory|Blackout
+D2DIV2627|L2 Junior - D2 - A|CDX Elite|Black Ops
+D2DIV2627|L2 Junior - D2 - A|CE Allstars|Freedom Crew
+D2DIV2627|L2 Junior - D2 - A|Legacy Elite Athletics|Dynasty
+D2DIV2627|L2 Junior - D2 - A|ADC All Starz|Eclipze
+D2DIV2627|L2 Junior - D2 - A|Island Cheer|Knockout
+D2DIV2627|L2 Junior - D2 - A|The St James Cheer All-Stars|Lady Sirens
+D2DIV2627|L4 Junior - Flex - D2|Grand Cheer|ROY4LZ
+D2DIV2627|L2 Youth - D2|Cheer Extreme Idaho|ESSENCE
+D2DIV2627|L2 Youth - D2|Rah Elite Allstars|Midnight
+D2DIV2627|L2 Youth - D2|UVT Valley Royals Allstar Cheer|Reign
+D2DIV2627|L2 Junior - D2 - B|East Jersey Elite|Black Crush
+D2DIV2627|L2 Junior - D2 - B|M.O.T. All-Stars|Bombshells
+D2DIV2627|L2 Junior - D2 - B|SI Spirit|Queens
+D2DIV2627|L2 Junior - D2 - B|RISE Athletics|Prevail
+D2DIV2627|L2 Youth - Flex - D2|Exceleration|Royal Rays
+D2DIV2627|L2 Youth - Flex - D2|Cheer Force|Super Fly
+D2DIV2627|L2 Junior - Flex - D2 - Small|Castle Cheer Factory|Royal Divas
+D2DIV2627|L2 Junior - Flex - D2 - Small|Star Power Athletics|Envy
+D2DIV2627|L2 Junior - Flex - D2 - Small|Phoenix Allstars|Aftershock
+D2DIV2627|L2 Junior - Flex - D2 - Small|OG All-Stars|Code Black
+D2DIV2627|L2 Junior - Flex - D2 - Small|Lady Assassins Elite|Pink Heat
+D2DIV2627|L2 Junior - D2 - Small|Champion All Stars|Throne
+D2DIV2627|L2 Junior - D2 - Small|Rah Elite Allstars|Crave
+D2DIV2627|L2 Junior - D2 - Small|Rage Athletics|CHAOS
+D2DIV2627|L2 Junior - Flex - D2 - Medium|All Star One|Cherry Bombs
+D2DIV2627|L2 Junior - Flex - D2 - Medium|Heat All Stars|Vengeance
+D2DIV2627|L4 Senior - D2|Cheer FX|Subzero
+D2DIV2627|L4 Senior - D2|Louisiana Powerhouse|Royal
+D2DIV2627|L2 Junior - Flex - D2 - Small|Cheer Extreme Idaho|EMPIRE
+D2DIV2627|L2 Junior - Flex - D2 - Small|Utah Savage Athletics|Vengeance
+D2DIV2627|L2 Senior - D2|OG All-Stars|UltraViolet
+D2DIV2627|L2 Senior - D2|Lady Assassins Elite|Pink Diamonds
+D2DIV2627|L4 Senior Coed - D2|United Elite Cheer|REVOLT
+D2DIV2627|L4 Senior Coed - D2|Apex Cheer|Black Ice
+D2DIV2627|L4 Senior Coed - D2|Texas Wolverine All Stars|Gold Blades
+D2DIV2627|L4 Senior Coed - D2|South Beauregard Elite|Cat 4
+D2DIV2627|L2 Youth - D2|North Dakota Elite|Y2K
+D2DIV2627|L2 Youth - D2|Luxe Cheer|Bliss
+D2DIV2627|L3 Youth - D2|All Star One|Little Lights
+D2DIV2627|L3 Youth - D2|Shore All Stars|Teal Tempest
+D2DIV2627|L2 Junior - D2 - Medium|The Hive Cheer|Yellow Jackets
+D2DIV2627|L2 Junior - D2 - Medium|Revolution Athletics|Revolt
+D2DIV2627|L5 Senior Coed - D2|Grand Cheer|Purple Reign
+D2DIV2627|L3 Junior - D2|M.O.T. All-Stars|Space Babes
+D2DIV2627|L3 Junior - D2|East Jersey Elite|Black Ice
+D2DIV2627|L3 Junior - D2|Castle Cheer Factory|Miss Royalty
+D2DIV2627|L2 Youth - Flex - D2|Show Me Athletics|Starstruck
+D2DIV2627|L3 Senior - D2|Phoenix Allstars|Heatwave
+D2DIV2627|L3 Senior - D2|Lady Assassins Elite|Pink Elite
+D2DIV2627|L2 Junior - D2 - Small|Stealth Elite Cheer|Fury
+D2DIV2627|L2 Junior - D2 - Small|ICT Cheer Legacy|Fortress
+D2DIV2627|L2 Junior - D2 - Small|Luxe Cheer|Empire
+D2DIV2627|L2 Junior - D2 - Small|Helix Athletics|Divine
+D2DIV2627|L2 Junior - D2 - Small|Icon Cheer|Empire
+D2DIV2627|L3 Junior - Flex - D2 - A|Cheer Skillz Academy|Lady Lieutenants
+D2DIV2627|L3 Junior - Flex - D2 - A|Amistad Eagles All Stars|MIDNIGHT REIGN
+D2DIV2627|L3 Junior - Flex - D2 - A|Louisiana Powerhouse|Orleans
+D2DIV2627|L3 Junior - Flex - D2 - A|A1 Spirit Athletics|Rock-N-Rose
+D2DIV2627|L3 Junior - Flex - D2 - A|Rebelz Cheer|Reign
+D2DIV2627|L3 Junior - Flex - D2 - A|Grand Cheer|Legacy
+D2DIV2627|L3 Junior - Flex - D2 - A|Phantom Cheer|PHOBIA
+D2DIV2627|L3 Junior - D2 - Small|North Dakota Elite|Fame
+D2DIV2627|L3 Junior - D2 - Small|ICT Cheer Legacy|LADY JETS
+D2DIV2627|L3 Junior - Flex - D2 - Small|Stealth Elite Cheer|Intensity
+D2DIV2627|L3 Junior - Flex - D2 - Small|Summit Athletix|Passion
+D2DIV2627|L3 Junior - Flex - D2 - Small|Show Me Athletics|Famous
+D2DIV2627|L3 Junior - Flex - D2 - Small|Gold Medal Gems|Jet
+D2DIV2627|L3 Junior - Flex - D2 - B|MB Elite Cheer|Blackout
+D2DIV2627|L3 Junior - Flex - D2 - B|Cheer Town USA|QUEEN OF HEARTS
+D2DIV2627|L3 Junior - Flex - D2 - B|Modern American Cheer|Black
+D2DIV2627|L3 Junior - Flex - D2 - B|Sienna Reign|Icon
+D2DIV2627|L3 Junior - Flex - D2 - B|Cheer Strike Allstars|Wicked
+D2DIV2627|L3 Junior - Flex - D2 - Medium|Koach All Stars|Theta
+D2DIV2627|L3 Junior - Flex - D2 - Medium|Tribe Athletics|QUE3NS
+D2DIV2627|L3 Senior Coed - D2|Star Power Athletics|Baddies
+D2DIV2627|L3 Senior - D2|Stealth Elite Cheer|Explosion
+D2DIV2627|L3 Senior - D2|North Dakota Elite|Obsession
+D2DIV2627|L4 Junior - Flex - D2|M.O.T. All-Stars|Cosmic Crush
+D2DIV2627|L4 Junior - Flex - D2|Island Cheer|Scorch
+D2DIV2627|L4 Junior - Flex - D2|CDX Elite|G4orce
+D2DIV2627|L4 Senior - D2|Spirit Factory|Black Diamonds
+D2DIV2627|L4 Senior - D2|Phoenix Allstars|Fahrenheit
+D2DIV2627|L4 Senior - D2|Heat All Stars|SH4DE
+D2DIV2627|L5 Junior - D2|All Star One|Little Bang
+D2DIV2627|L5 Junior - D2|Star Power Athletics|Vanity
+D2DIV2627|L1 Youth - Flex - D2 - Small|Legendary Athletics|Obsession
+D2DIV2627|L1 Youth - Flex - D2 - Medium|Double Down Athletics|Dream
+D2DIV2627|L1 Youth - Flex - D2 - Medium|Ocala Athletix|CHERRY BOMBS
+D2DIV2627|L5 Senior - D2|M.O.T. All-Stars|Superstars
+D2DIV2627|L5 Senior - D2|Island Cheer|Maverick
+D2DIV2627|L5 Senior Coed - D2|Spirit Factory|Black Ice
+D2DIV2627|L2 Youth - D2|Legendary Athletics|Inspire
+D2DIV2627|L3 Junior - Flex - D2 - A|Heat All Stars|SAVAGE
+D2DIV2627|L3 Junior - Flex - D2 - A|Magic Athletics|SHAD3
+D2DIV2627|L3 Junior - Flex - D2 - A|Penn Elite|Cougars
+D2DIV2627|L3 Junior - Flex - D2 - A|ADC All Starz|Nebulaz
+D2DIV2627|L2 Youth - Flex - D2|Ocala Athletix|RUBIES
+D2DIV2627|L3 Junior - Flex - D2 - B|SI Spirit|Storm
+D2DIV2627|L3 Junior - Flex - D2 - B|CE Allstars|Redemption Mission
+D2DIV2627|L3 Junior - Flex - D2 - B|True Allstars|Force
+D2DIV2627|L3 Junior - Flex - D2 - B|Spirit Factory|Onyx
+D2DIV2627|L2 Junior - Flex - D2|Galaxy Athletic|Bombsquad
+D2DIV2627|L2 Senior - D2|Ocala Athletix|ACES
+D2DIV2627|L3 Youth - Flex - D2|Legendary Athletics|Ambition
+D2DIV2627|L3 Junior - Flex - D2|Double Down Athletics|Bombshells
+D2DIV2627|L4 Junior - Flex - D2|Ocala Athletix|FIRE
+D2DIV2627|L4 Junior - Flex - D2|Ultimate Allstars|Final 4
+D2DIV2627|L4 Senior - D2|Legendary Athletics|Lady Valor
+D2DIV2627|L4 Senior Coed - D2|Double Down Athletics|4Cast
+D2DIV2627|L2 Junior - Flex - D2 - Medium|Exceleration|Savage Storm
+D2DIV2627|L2 Junior - Flex - D2 - Medium|Northstar Elite|CHAOS
+D2DIV2627|L2 Senior - D2|UVT Valley Royals Allstar Cheer|Empire
+D2DIV2627|L5 Senior - D2|Legendary Athletics|Lady Teal
+D2DIV2627|L3 Youth - D2|Rah Elite Allstars|Envy
+D2DIV2627|L5 Senior Coed - D2|Ocala Athletix|CODE RED
+D2DIV2627|L5 Senior Coed - D2|Double Down Athletics|Elektra
+D2DIV2627|L5 Senior Coed - D2|Ultimate Allstars|Legends
+D2DIV2627|L3 Youth - Flex - D2|The Hive Cheer|Miss Sting
+D2DIV2627|L3 Junior - D2|Champion All Stars|Jr Empire
+D2DIV2627|L3 Junior - D2|Cheer Extreme Idaho|Equinox
+D2DIV2627|L3 Junior - D2|Rage Athletics|LADY RAGE
+D2DIV2627|L4 Junior - Flex - D2|Summit Athletix|Provision
+D2DIV2627|L4 Junior - Flex - D2|Helix Athletics|Vogue
+D2DIV2627|L3 Junior - Flex - D2|Exceleration|H3AT
+D2DIV2627|L3 Junior - Flex - D2|Empact Athletics|Voodoo
+D2DIV2627|L3 Junior - Flex - D2|Infinite Cheer and Tumble|Empire
+D2DIV2627|L3 Junior - Flex - D2|UVT Valley Royals Allstar Cheer|Dynasty
+D2DIV2627|L5 Senior - D2 - Small|SoCo Intensity|Stealth
+D2DIV2627|L5 Senior - D2 - Small|Advanced Cheer Crew|Steel
+D2DIV2627|L5 Senior - D2 - Large|Koach All Stars|Zeta
+D2DIV2627|L5 Senior - D2 - Large|Triumph Cheer and Athletics|Legacy
+D2DIV2627|L4 Junior - D2|The Hive Cheer|Venom
+D2DIV2627|L4 Junior - D2|Rah Elite Allstars|Outlaws
+D2DIV2627|L4 Junior - Flex - D2|Cheer Extreme Idaho|ECLIPSE
+D2DIV2627|L4 Senior - D2|Exceleration|Lady Ice
+D2DIV2627|L4 Senior - D2|Rah Elite Allstars|Intensity
+D2DIV2627|L4 Senior - D2|Champion All Stars|Reign
+D2DIV2627|L4 Senior Coed - D2|Cheer Force|Top Gun
+D2DIV2627|L5 Junior - D2|Cheer Force|Apollo
+D2DIV2627|L1 Youth - D2|Virtus Athletics|Fortuna
+D2DIV2627|L1 Youth - D2|PA Starz|Midnight
+D2DIV2627|L1 Youth - D2|East Coast Extreme Allstars|Youth Lightning
+D2DIV2627|L4 Senior - D2|Crimson Heat All Stars|Lady Fire
+D2DIV2627|L4 Senior - D2|Dazzle U All Stars|Lady Icons
