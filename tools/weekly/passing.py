@@ -107,7 +107,7 @@ for f in sorted(glob.glob('data-raw/bids/varsity_bids_*.csv')):
     for r in csv.DictReader(open(f, encoding='utf-8-sig')):
         tier = TRACK.get(n(r['summit_tier'])); b = BT.get(n(r['bid_type']))
         if tier and b:
-            BIDS.append(dict(tier=tier, bid=b, prog=r['program_name'].strip(), team=r['team_name'].strip(), div=r['division'].strip(), event=r['event_name'].strip()))
+            BIDS.append(dict(tier=tier, bid=b, prog=r['program_name'].strip(), team=r['team_name'].strip(), div=r['division'].strip(), event=r['event_name'].strip(), reveal=(r.get('reveal_date') or '').strip()))
 def holds_bid(prog, team):
     return any(n(x['team']) == n(team) and pmatch(x['prog'], prog) for x in BIDS)
 
@@ -120,8 +120,13 @@ def event_of(x):
     for (p, t), eids in TE.items():
         if t == n(x['team']) and pmatch(p, x['prog']): cands |= eids
     ew = ewords(x['event'])
-    hits = [e for e in cands if e in EV27 and ew <= ewords(EV27[e][0])]
-    if not hits and len(cands) == 1: hits = list(cands)   # "Grand Nationals" and the like: the winner's only event
+    # a bid can only come from an event that ended on or before its reveal (Dec 14, 2026: Stingray Gold's Dec 7 Cartersville bid was
+    # tied to ASC Battle Under the Big Top, Dec 12-13, because Gold's Cartersville score isn't on Varsity)
+    try: rv = datetime.date.fromisoformat(x.get('reveal', ''))
+    except ValueError: rv = None
+    cands = {e for e in cands if e in EV27 and (rv is None or EV27[e][2] <= rv)}
+    hits = [e for e in cands if ew <= ewords(EV27[e][0])]
+    if not hits and len(cands) == 1: hits = list(cands)   # "Grand Nationals" and the like: the winner's only event before the reveal
     return hits[0] if len(hits) == 1 else None
 for x in BIDS: x['eid'] = event_of(x)
 BYEV = collections.defaultdict(list)

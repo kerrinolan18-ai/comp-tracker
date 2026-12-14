@@ -80,7 +80,8 @@ def fuzzy(tab,prog,team):
         if pw & words(op) or nz(op)[:6]==nz(prog)[:6]: hits.add(e)
     return hits.pop() if len(hits)==1 else None
 # Same team under a different name, confirmed by Kerri: (tab, program nz, team nz) -> entity
-SAME={('JSlay','cheervillealabama','vendetta'):69,('J3','icewestfield','rain'):119,('J3','thestingrayallstars','blackbirds'):145,('J3','norcaleliteallstarssacramento','morpheus'):493}
+SAME={('Blush','cheerfactor','mystery'):1597,('JSlay','alistathletics','vogue'):506,('Y2K','kansascityathleticcheer','steel'):210,('Blush','cheerfloridaallstars','hydra'):1596,('C3','cheerfloridaallstars','medusa'):536,('J3','eastcelebrityelitehingham','jems'):1709,   # Kerri, Dec 14, 2026
+      ('JSlay','cheervillealabama','vendetta'):69,('J3','icewestfield','rain'):119,('J3','thestingrayallstars','blackbirds'):145,('J3','norcaleliteallstarssacramento','morpheus'):493}
 def ent_for(tab,prog,team):
     global next_ent
     k=(tab,nz(prog),nz(team))
@@ -112,7 +113,9 @@ OLDENT={(x['tab'],x['date'],x['ent']):x for x in R['rows']}
 added=[];check=[]
 for (tab,eid,p,t),recs in TE.items():
     row=make_row(tab,eid,recs)
-    if row['es']<50: print('SKIP incomplete',row['event'],row['program'],row['team']); continue
+    if row['es']<50:   # only Day 1 posted: Kerri (Dec 14, 2026) wants it added with its Day 1 score
+        row['es']=row['best_ps']; row['rounds']=row['rounds']+' (Day 1 only; no Day 2 score posted)'; row['day1_only']=True
+        print('DAY 1 ONLY (added with Day 1 score)',row['event'],row['program'],row['team'],row['es'])
     k=(tab,row['date'],p,t)
     if k in old or (tab,row['date'],row['ent']) in OLDENT or (EV[eid]['end'] and EV[eid]['end']<CUT):   # already published: check only
         o=old.get(k) or OLDENT.get((tab,row['date'],row['ent']))
@@ -145,6 +148,9 @@ for x in newR: S[(x['tab'],x['ent'])].append(x['es'])
 
 # teams.json
 trows=[x for x in T['rows'] if x.get('other_size') or (x['tab'],int(x['key'].split('|')[1])) not in OTHER]   # other_size rows = other-size bid winners, kept for Full Division > Bids (Kerri, Dec 11, 2026)
+SIZE_FIX={('Y2K','floridatopdogallstars','goldrushgirls'):'Medium',('Y2K','topgunallstars','rapture'):'Medium'}   # Kerri, Dec 14, 2026: competed Medium Dec 12-13
+for x in trows:
+    if (x['tab'],nz(x['program']),nz(x['team'])) in SIZE_FIX: x['size']=SIZE_FIX[(x['tab'],nz(x['program']),nz(x['team']))]; x['size_source']='confirmed size'
 for x in trows:
     k=(x['tab'],int(x['key'].split('|')[1]))
     if x['size']=='Unknown' and OURSZ[x['tab']] in SZ.get(k,()): x['size']=OURSZ[x['tab']]; x['size_source']='Varsity division (2026-27)'
@@ -186,7 +192,7 @@ newR=[x for x in newR if (x['tab'],nz(x['program']),nz(x['team'])) not in D2TEAM
 import sys as _s,os as _o; _s.path.insert(0,_o.path.dirname(_o.path.abspath(__file__))); import d2check as _d2
 _D2T,_D2P=_d2.load(_o.path.join(_o.path.dirname(_o.path.abspath(__file__)),'..','..'))
 for _k in _d2.D2_EXTRA: _D2T[_k].append('Kerri: D2 program')
-TEAM_D1={('Blush','tntcheer','legacy')}   # D1 per Kerri (Dec 11, 2026); Varsity listed it in L1 Junior - D2 on Dec 12-13, 2026: asked Kerri, kept until she answers
+TEAM_D1=set()   # TNT Cheer Legacy: D2 (Kerri, Dec 14, 2026; L1 Junior - D2 on Dec 12-13, 2026)
 _drop={(x['tab'],nz(x['program']),nz(x['team'])) for x in trows if not x.get('ours') and _d2.team_hit(_D2T,x) and (x['tab'],nz(x['program']),nz(x['team'])) not in TEAM_D1}
 for _x in sorted(_drop): print('D2 (left out):',_x)
 trows=[x for x in trows if (x['tab'],nz(x['program']),nz(x['team'])) not in _drop]
