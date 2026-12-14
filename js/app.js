@@ -200,7 +200,7 @@ function topThree(tab,D){
 }
 function teamHead(r,m){
   m.append(nameEl(r.program+' · '+r.team,entOf(r.key)));
-  const sub=el('div','cs-sub');sub.append(val('span',null,r.location||'','teams','location',r.key),document.createTextNode(r.location?' · ':''),val('span',null,r.size==='Unknown'?'size unknown':r.size,'teams','size',r.key));
+  const sub=el('div','cs-sub');sub.append(val('span',null,r.location||'','teams','location',r.key),document.createTextNode(r.location?' · ':''),val('span',r.size==='Unknown'?'cs-szunk':null,r.size==='Unknown'?'Size unknown':r.size,'teams','size',r.key));
   m.append(sub);
   if(r.size_note)m.append(el('div','cs-sub cs-small',r.size_note));
 }
@@ -232,7 +232,7 @@ dash.draw('divbids',e=>{
   const mine=rows.filter(x=>!x.r.other_size),oth=rows.filter(x=>x.r.other_size);
   const bidTable=list=>{const tb=el('table','cs-bidtab cs-dbtab');const thead=el('thead');const hr=el('tr');for(const h of ['Team','Bid','Awarded','Avg'])hr.append(el('th',null,h));thead.append(hr);const tbody=el('tbody');
     for(const x of list){const tr=el('tr',x.r.ours?'cs-me':null);const td=el('td');const n=el('span','cs-tlink',x.r.program+' · '+x.r.team);n.dataset.ent=entOf(x.r.key);n.setAttribute('role','button');n.tabIndex=0;td.append(n,el('div','cs-sub cs-small',x.where));
-      if(!x.r.other_size&&(x.r.size==='Unknown'||!x.r.size)){const c=el('div','cs-chips');c.append(chip('size unknown'));td.append(c)}
+      if(!x.r.other_size&&(x.r.size==='Unknown'||!x.r.size)){const c=el('div','cs-chips');c.append(chip('Size unknown','cs-szunk'));td.append(c)}
       const d=x.t?new Date(x.t):null;
       tr.append(td,mark(el('td','cs-bidtype',x.type),'teams','bid',x.r.key),el('td','cs-dt',d?MON3[d.getMonth()]+' '+d.getDate():'—'),el('td','cs-num',x.a!=null?f2(x.a):'—'));tbody.append(tr)}
     tb.append(thead,tbody);return tb};
