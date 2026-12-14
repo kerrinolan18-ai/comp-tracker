@@ -45,6 +45,13 @@ ALLOC = {('CHAMPS', 'summit'): ns['alloc_summit_gn'], ('CHAMPS', 'youth'): ns['a
          ('NCA', 'summit'): ns['alloc_nationals_div'], ('NCA', 'youth'): ns['alloc_nationals_div']}
 
 cfg = json.load(open(CFG))
+# an entry with no event id takes the first event pulled (events.txt beside RAW): Champs' id isn't known until Varsity lists it
+try:
+    import os as _os
+    _ev = [l.split('|')[0] for l in open(_os.path.join(_os.path.dirname(_os.path.abspath(RAW)), 'events.txt'), encoding='utf-8') if l[:1].isdigit()]
+except OSError: _ev = []
+for _e in cfg['entries']:
+    if not str(_e.get('eid') or '') and _ev: _e['eid'] = _ev[0]
 # scoring PDF per division, written beside RAW by extract_live.py (eid|division|url)
 PDFS = {}
 try:

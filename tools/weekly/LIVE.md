@@ -23,7 +23,7 @@ built-in browser, so the computer must be on and awake with the Claude app open.
 4. `mkdir -p /home/claude/live && python3 tools/weekly/extract_live.py SAVED.json /home/claude/live/raw.txt /home/claude/live/events.txt`
 5. Test weekend: `python3 tools/weekly/pick_test.py /home/claude/live/raw.txt /home/claude/live/events.txt test/config.json`
    then `python3 tools/weekly/live.py test/config.json /home/claude/live/raw.txt data /home/claude/live/live.json` and compare with `test/live.json`.
-   Champs: put the event id from events.txt into `tools/weekly/live_champs.json` (all four entries) if blank, then
+   Champs: `tools/weekly/live_champs.json` has all five tabs (Y2K, J3, JSlay, C3, Blush); a blank event id is filled from events.txt automatically, then
    `python3 tools/weekly/live.py tools/weekly/live_champs.json /home/claude/live/raw.txt data /home/claude/live/live.json` and compare with `data/live.json`.
 6. `python3 tools/weekly/live_changed.py OLD NEW`: if it exits 0, copy NEW over OLD, commit ("Live scores: <its summary line>") and push with `git -c push.negotiate=true push origin HEAD:main`
    (HEAD:main, not plain `main`: a reused clone can be on a detached HEAD with a stale local main, which GitHub rejects as non-fast-forward).
