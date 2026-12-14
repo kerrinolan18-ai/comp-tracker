@@ -126,7 +126,10 @@ def event_of(x):
     except ValueError: rv = None
     cands = {e for e in cands if e in EV27 and (rv is None or EV27[e][2] <= rv)}
     hits = [e for e in cands if ew <= ewords(EV27[e][0])]
-    if not hits and len(cands) == 1: hits = list(cands)   # "Grand Nationals" and the like: the winner's only event before the reveal
+    # "Grand Nationals" and the like (no place words): the winner's only event before the reveal. A named place that matches none of the
+    # winner's Varsity events means the bid came from an event that isn't on Varsity TV (Dec 14, 2026: Cheer Athletics St. Louis bids from
+    # "St. Louis - Nationals" were tied to WSF Grand Nationals and flagged ATA Gold, Hot Shots, Princesses, Secret and Drizzle by mistake)
+    if not hits and len(cands) == 1 and not ew: hits = list(cands)
     return hits[0] if len(hits) == 1 else None
 for x in BIDS: x['eid'] = event_of(x)
 BYEV = collections.defaultdict(list)
@@ -164,9 +167,14 @@ for x in BIDS:
 NATS = {'14478939', '14478875', '14478911'}       # JAMfest Cheer Super Nationals, CHEERSPORT Nationals, NCA All-Star Nationals (2025-26)
 YEAREND = {'14478856', '14478867'}                # The Summit 2026, The Youth Summit 2026
 went = {(n(k[2]), n(k[3])) for k in R26 if k[0] in YEAREND}
+# a year-end entry under a longer name counts too (Dec 14, 2026: Florida Top Dog Aces won the 2026 Youth Summit as "Aces-Lakewood Ranch")
+WENT_FULL = [(k[2], n(k[3])) for k in R26 if k[0] in YEAREND]
+def went_ye(prog, team):
+    t = n(team)
+    return (n(prog), t) in went or any(pmatch(p, prog) and (wt.startswith(t) or t.startswith(wt)) for p, wt in WENT_FULL)
 for (eid, div, prog, team), v in R26.items():
     if eid not in NATS or v['rank'] != 1 or v['round'] not in ('Finals', 'Day 2') or not eligible(div): continue
-    if (n(prog), n(team)) in went or (n(prog), n(team)) in D2: continue
+    if went_ye(prog, team) or (n(prog), n(team)) in D2: continue
     if holds_bid(prog, team): continue
     nm, st, en = EV26[eid]
     flag(prog, team, f'Won {re.sub(r" - [A-D]$", "", div)} at {nm} ({dlabel(st, en)}) and skipped The {"Youth " if youth(div) else ""}Summit.')
