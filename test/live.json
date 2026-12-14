@@ -10,7 +10,7 @@
    "us_program": "ATA Lake Norman",
    "us_team": "Blackout",
    "test": true,
-   "updated": "2026-12-14T03:13:00Z",
+   "updated": "2026-12-14T04:12:32Z",
    "status": "final",
    "division": "L3 Junior",
    "pdf": "https://vtv-integration-function-prod.azurewebsites.net/api/FileDownload?fileId=aHR0cHM6Ly92YXJzaXR5amVua2luc3N0b3JhZ2UuYmxvYi5jb3JlLndpbmRvd3MubmV0L3ZhcnNpdHl0dnByb2QvZGl2aXNpb24tYXZlcmFnZXMtcmVwb3J0cy83MDY1LzE0Mzg1LURpdmlzaW9uLUF2ZXJhZ2VzLnBkZg%3D%3D",
@@ -1441,10 +1441,10 @@
    "us_program": "Cheer Extreme - Raleigh",
    "us_team": "Lulu",
    "test": true,
-   "updated": "2026-12-14T03:13:00Z",
+   "updated": "2026-12-14T04:12:32Z",
    "status": "final",
    "division": "L2 Youth - Flex",
-   "pdf": "",
+   "pdf": "https://vtv-integration-function-prod.azurewebsites.net/api/FileDownload?fileId=aHR0cHM6Ly92YXJzaXR5amVua2luc3N0b3JhZ2UuYmxvYi5jb3JlLndpbmRvd3MubmV0L3ZhcnNpdHl0dnByb2QvZGl2aXNpb24tYXZlcmFnZXMtcmVwb3J0cy83MDgwLzE0NDE5LURpdmlzaW9uLUF2ZXJhZ2VzLnBkZg%3D%3D",
    "two_day": true,
    "teams": [
     {
@@ -2594,7 +2594,7 @@
    "us_program": "Hive Athletics",
    "us_team": "Blackout",
    "test": true,
-   "updated": "2026-12-14T03:13:00Z",
+   "updated": "2026-12-14T04:12:32Z",
    "status": "final",
    "division": "L3 Senior Coed",
    "pdf": "https://vtv-integration-function-prod.azurewebsites.net/api/FileDownload?fileId=aHR0cHM6Ly92YXJzaXR5amVua2luc3N0b3JhZ2UuYmxvYi5jb3JlLndpbmRvd3MubmV0L3ZhcnNpdHl0dnByb2QvZGl2aXNpb24tYXZlcmFnZXMtcmVwb3J0cy83MDY1LzE0Mzg4LURpdmlzaW9uLUF2ZXJhZ2VzLnBkZg%3D%3D",
@@ -3997,7 +3997,7 @@
    "us_program": "Adirondack Athletics",
    "us_team": "Wildfire",
    "test": true,
-   "updated": "2026-12-14T03:13:00Z",
+   "updated": "2026-12-14T04:12:32Z",
    "status": "final",
    "division": "L1 Junior",
    "pdf": "https://vtv-integration-function-prod.azurewebsites.net/api/FileDownload?fileId=aHR0cHM6Ly92YXJzaXR5amVua2luc3N0b3JhZ2UuYmxvYi5jb3JlLndpbmRvd3MubmV0L3ZhcnNpdHl0dnByb2QvZGl2aXNpb24tYXZlcmFnZXMtcmVwb3J0cy83MzE1LzE0MzgzLURpdmlzaW9uLUF2ZXJhZ2VzLnBkZg%3D%3D",
@@ -5368,7 +5368,7 @@
    "us_program": "ATA",
    "us_team": "J-Force",
    "test": true,
-   "updated": "2026-12-14T03:13:00Z",
+   "updated": "2026-12-14T04:12:32Z",
    "status": "final",
    "division": "L4 Junior - Flex - Medium",
    "pdf": "https://vtv-integration-function-prod.azurewebsites.net/api/FileDownload?fileId=aHR0cHM6Ly92YXJzaXR5amVua2luc3N0b3JhZ2UuYmxvYi5jb3JlLndpbmRvd3MubmV0L3ZhcnNpdHl0dnByb2QvZGl2aXNpb24tYXZlcmFnZXMtcmVwb3J0cy83MDgzLzI3NTkzLURpdmlzaW9uLUF2ZXJhZ2VzLnBkZg%3D%3D",
@@ -7757,7 +7757,7 @@
   }
  ],
  "meta": {
-  "updated": "2026-12-14T03:13:00Z",
+  "updated": "2026-12-14T04:12:32Z",
   "model": {
    "w1": 0.25,
    "base": 0.24,
