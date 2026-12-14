@@ -91,9 +91,14 @@ def sheet_for(program, team):
     return None
 TEAMROW = {str(r['key']).split('|')[1]: r for r in json.load(open('/home/claude/build/data_dec5/teams.json'))['rows'] if r['tab'] == TAB}   # earlier research rows (Small teams)
 TEAMROW.update({str(r['key']).split('|')[1]: r for r in teams})
+import re as _re
+_m = _re.search(r"CONF=(\{.*?\})\n", open('/home/claude/comp-tracker/tools/weekly/update.py').read())
+MAINCONF = {(k[1], k[2]): v for k, v in eval(_m.group(1)).items() if k[0] == 'JSlay'} if _m else {}   # sizes Kerri confirmed on the main dashboard
 def size_for(ent, program, team, fallback):
     s = sheet_for(program, team)
     if ent == '2': return 'Medium'           # JSlay: shown with its current size
+    _c = MAINCONF.get((_re.sub(r'[^a-z0-9]', '', str(program).lower()), _re.sub(r'[^a-z0-9]', '', str(team).lower())))
+    if _c: return _c
     if s and s['size'] != 'Unknown': return s['size']
     tr = TEAMROW.get(str(ent))
     if tr and tr['size'] != 'Unknown': return tr['size']
