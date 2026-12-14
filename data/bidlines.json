@@ -56,7 +56,7 @@
 "gap": 0.09,
 "n_scored": 9,
 "n_unscored": 7,
-"n_passing": 1,
+"n_passing": 2,
 "status": "ok",
 "note": ""
 },
@@ -74,7 +74,7 @@
 "gap": null,
 "n_scored": 9,
 "n_unscored": 7,
-"n_passing": 1,
+"n_passing": 2,
 "status": "needs other divisions",
 "note": "Full Paid at NCA goes to the two top-scoring D1 Youth teams across every Youth division; their scores at NCA are not loaded yet."
 },
@@ -133,8 +133,8 @@
 "our_src": "non-Varsity (TSN, Nov 21, 2026)",
 "gap": -0.97,
 "n_scored": 12,
-"n_unscored": 12,
-"n_passing": 0,
+"n_unscored": 13,
+"n_passing": 1,
 "status": "ok",
 "note": ""
 },
@@ -151,8 +151,8 @@
 "our_src": "non-Varsity (TSN, Nov 21, 2026)",
 "gap": null,
 "n_scored": 12,
-"n_unscored": 12,
-"n_passing": 0,
+"n_unscored": 13,
+"n_passing": 1,
 "status": "needs other divisions",
 "note": "Full Paid at NCA goes to the highest-scoring national champions across every division of the level; their scores at NCA are not loaded yet."
 },
@@ -212,7 +212,7 @@
 "gap": -0.16,
 "n_scored": 6,
 "n_unscored": 5,
-"n_passing": 0,
+"n_passing": 1,
 "status": "ok",
 "note": ""
 },
@@ -230,7 +230,7 @@
 "gap": null,
 "n_scored": 6,
 "n_unscored": 5,
-"n_passing": 0,
+"n_passing": 1,
 "status": "needs other divisions",
 "note": "Full Paid at NCA goes to the highest-scoring national champions across every division of the level; their scores at NCA are not loaded yet."
 },

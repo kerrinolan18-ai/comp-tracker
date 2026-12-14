@@ -149,7 +149,7 @@ def run_pool(kind, field, alloc, tabs_in, rng_seed):
             lv2b, _, _ = R.laps(fl, lvp2, lv22, NSIM_ADD)
             addback[key]['levels'] = [{k: L[k] for k in ('lv', 'p_paid', 'p_two')} for L in lv2b]
     passing = [dict(id=f['id'], ent=f['ent'], program=f['program'], team=f['team'], division=f['division'], lv=f['lv'], show=f['show'], how=f['how'],
-                    reason='') for f in P]
+                    reason=BFPASS.get(f['id'], '')) for f in P]
     return dict(teams=teams, levels=levels, lap1=lap1, lap2=lap2, ladders=lads, addback=addback, passing=passing)
 
 
@@ -165,6 +165,7 @@ def awarded_for(comp):
     return out
 
 
+BFPASS = {r['key']: (r.get('passing') or '') for r in B.BF}
 ROWS = []
 comps = sorted({r['comp'] for r in B.BF})
 for comp in comps:

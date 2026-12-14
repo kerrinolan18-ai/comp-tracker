@@ -943,7 +943,7 @@ function rheatRow(t,st,redo,mine){
 function raceBottom(e,st,redo,lp,rb,R){
   const w=el('div','cs-rc-bottom');
   const lpb=[];if(lp.length){lpb.push(el('div','cs-rc-ls','Left out of the race and the chances. Add one back to see the race with it.'));
-    for(const p of lp){const r=el('div','cs-rc-lprow');const a=el('span','cs-rc-tn');a.append(nameEl(p.team,p.ent),el('span','cs-rc-tsub',p.program+' · '+p.division+(p.show!=null?' · '+f2(p.show)+(p.how==='tsn'?' TSN':' avg'):'')));
+    for(const p of lp){const r=el('div','cs-rc-lprow');const a=el('span','cs-rc-tn');a.append(nameEl(p.team,p.ent),el('span','cs-rc-tsub',p.program+' · '+p.division+(p.show!=null?' · '+f2(p.show)+(p.how==='tsn'?' TSN':' avg'):'')));if(p.reason)a.append(el('span','cs-rc-tsub cs-rc-why',p.reason));
       const on=!!st.add[p.id];const canAdd=R.addback&&Object.keys(R.addback).some(k=>k.split('+').includes(p.id));
       r.append(a);if(canAdd){const b=el('button','cs-rc-addb'+(on?' cs-on':''),on?'Added':'Add back');b.type='button';b.setAttribute('aria-pressed',on?'true':'false');b.onclick=()=>{st.add[p.id]=!on;redo()};r.append(b)}
       lpb.push(r)}}else lpb.push(rempty('None known'));
@@ -1049,6 +1049,7 @@ function raceAwarded(e,tab,comp,R){const A=R.awarded||[];
 '.cs-rc-lprow{border:1px solid #d9a441;background:#fef6e6;border-radius:10px;padding:4px 10px}.cs-rc-drop .cs-rc-lprow .cs-chip{white-space:nowrap}',
 '.cs-rc-addb{min-height:36px;border-radius:999px;padding:0 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;border:1.5px solid #7a4a00;background:#fff;color:#7a4a00}.cs-rc-addb.cs-on{background:#7a4a00;color:#fff}',
 '.cs-rc-bottom{display:flex;flex-direction:column;gap:8px;border-top:1px solid #dfe2e6;padding-top:12px}',
+'.cs-rc-why{color:#7a4a00}',
 '.cs-rc-empty{border:1px dashed #c3c8cf;border-radius:10px;padding:10px 12px;font-size:12.5px;color:#565b61}',
 '.cs-rc-divd{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:12.5px;font-weight:700;color:var(--rc-hi)}.cs-rc-divd i{flex:1 1 0;border-top:2px dashed var(--rc-lo)}',
 '@media (max-width:380px){.cs-rc-trow,.cs-rc-grph{grid-template-columns:112px minmax(0,1fr) 38px}}'
