@@ -5,7 +5,7 @@ import json,re,collections,sys
 def nz(s): return re.sub(r'[^a-z0-9]','',re.sub(r'\(.*?\)|\[.*?\]','',str(s or '').replace('&amp;','&')).lower())
 D1_NOW={'jpacradiance'}   # moved from D2 to D1 for 2026-27 (Kerri, Dec 7, 2026): listed this season, still D2 for 2025-26
 D1_OK={'reignathletics','cheerforcearizona','twisters'}   # CheerForce Arizona and Twisters confirmed D1 (Kerri, Dec 7, 2026)
-D2_PROGS={'rogueallstars','legendsathletics','cheertwincities','northcoastallstars','cheerhavenallstars','showmeathletics'}   # Kerri, Dec 7, 2026   # Kerri, Dec 7, 2026: Reign Athletics NJ teams (Ice, Freeze) are D1; the Mustang, OK gym is D2
+D2_PROGS={'rogueallstars','legendsathletics','cheertwincities','northcoastallstars','cheerhavenallstars','showmeathletics','empireelite'}   # Kerri, Dec 7, 2026   # Kerri, Dec 7, 2026: Reign Athletics NJ teams (Ice, Freeze) are D1; the Mustang, OK gym is D2
 def load(root='.'):
     T=collections.defaultdict(list); P=collections.defaultdict(list)
     for l in open(root+'/data-raw/d2_teams.txt'):
