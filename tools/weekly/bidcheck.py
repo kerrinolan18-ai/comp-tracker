@@ -5,7 +5,7 @@ import csv,json,re,sys,os
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..')
 def nz(s): return re.sub(r'[^a-z0-9]','',re.sub(r'\[.*?\]','',str(s or '').lower()))
 def tab_of(div):
-    d=div.upper()
+    d=re.sub(r'\s+-?\s*FLEX',' - FLEX',div.upper())
     if 'D2' in d or 'DANCE' in d: return None
     if re.match(r'L2 YOUTH - FLEX',d): return 'Y2K'
     if re.match(r'L3 JUNIOR(?! - FLEX)',d): return 'J3'
@@ -18,7 +18,7 @@ haveteam={}
 for r in T: haveteam.setdefault((r['tab'],nz(r['team'])),[]).append(r['program'])
 for f in sys.argv[1:]:
     for x in csv.DictReader(open(f)):
-        if x['summit_tier'] not in ('THE SUMMIT','THE YOUTH SUMMIT','SUMMIT YOUTH CHAMPIONSHIP'): continue
+        if x['summit_tier'].strip().upper() not in ('THE SUMMIT','THE YOUTH SUMMIT','SUMMIT YOUTH CHAMPIONSHIP'): continue
         t=tab_of(x['division'])
         if not t or (t,nz(x['program_name']),nz(x['team_name'])) in have: continue
         alike=haveteam.get((t,nz(x['team_name'])))

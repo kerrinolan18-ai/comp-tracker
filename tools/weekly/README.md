@@ -63,3 +63,12 @@ After the crawl is merged into work/all_2627.txt and BEFORE update.py, run `pyth
 1. Size Unknown teams that now have a 2026-27 video (with the link), so she can watch and confirm the size.
 2. Every team whose Varsity division this season shows a size different from the dashboard (listed size vs competed size, Size Unknown vs a sized division, or left out as another size but competed in ours). Teams can be miscategorized or change divisions: change nothing until she answers.
 Her answers go into SIZE_FIX in update.py. update.py no longer changes a listed team's size on its own: a Size Unknown team that competed in another size stays listed (HOLD) until she confirms.
+
+## Bids, Dec 14, 2026
+- Varsity's CSV now spells tiers "The Summit" / "The Youth Summit" / "The Regional Summit" and names events its own way ("Aloha Spirit Championships Gatlinburg - Showdown"). bidcheck.py, bids_csv.py and passing.py handle both; bids_csv.py ties a bid to an event that ended within 10 days before the reveal.
+- `add_bidwinners.py`: bid winners in our divisions with a confirmed size (sheet, team list or Varsity division) added as other-size rows (Aftershock, Unicorns; Love, ICE; Hush, Miss Nova, Snap, Lithiumcats, Starburst).
+- D2: tonight's D2 Summit bids appended to d2_teams.txt (D2BID2627). USA Stars TASK FORC3 (C3) removed: D2 Summit Wild Card. The new Youth Flex winners Starstruck, DEJA 2, Aqua Sharks, Midnight, Storm Surge, Neon, Coral Crush, Vengeance are D2 (D2-tagged Varsity divisions) and left out.
+- Held for Kerri: Blue Storm Athletics WEATHERGIRLS (D1 division rows, but a D2 program); Stars Vipers Lady Venom (bid list says L3 Junior Small Paid, but it competed in L2 Junior Small at Encore).
+- passing.py: a Youth Summit winner from a program with D2 teams can't show a D1 team passed (Helix Blush, Luxe Bliss); the winner's row must be at the bid's level; teams already showing a bid on any list are never flagged (Stingray Fury).
+- Woodlands Elite - Katy Junior Mafia holds its L3 Junior Flex At-Large on J3's NCA list (same team; division question sent to Kerri).
+- J4 Flex page: `tools/jslay-size/bids_update.py <csv>` (no full rebuild): Med tab = main JSlay rows, Small tab bids, likely-to-pass, NCA Small odds and line (At-Large only to a team with no bid, Dec 11 rule), Champs and race from the main data, cards' bids.

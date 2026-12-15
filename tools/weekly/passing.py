@@ -59,11 +59,11 @@ def eligible(div):
     if youth(div): return lv in ('1', '2', '3', '4', '5')
     if re.search(r'SENIOR', div, re.I) and lv == '6' and 'COED' not in div.upper(): return False   # L6 Senior is Worlds
     return True
-D2 = set()
+D2 = set(); D2PROG = set()   # programs with any D2 team (Dec 14, 2026)
 for ln in open('data-raw/d2_teams.txt', encoding='utf-8'):
     if ln.startswith('#') or '|' not in ln: continue
     p = ln.rstrip('\n').split('|')
-    if len(p) >= 4: D2.add((n(p[2]), n(p[3])))
+    if len(p) >= 4: D2.add((n(p[2]), n(p[3]))); D2PROG.add(n(p[2]))
 
 def load_raw(path):
     """(eid, division, prog, team) -> final event score, plus best round info."""
@@ -114,7 +114,9 @@ def holds_bid(prog, team):
 # event of each bid: the winner's own 2026-27 events whose name contains the reveal's event words
 TE = collections.defaultdict(set)
 for (eid, div, prog, team) in R27: TE[(prog, n(team))].add(eid)
-def ewords(s): return set(re.findall(r'[a-z0-9]+', str(s).lower())) - {'the', 'showdown', 'classic', 'challenge', 'nationals', 'regional', 'grand'}
+def ewords(s):
+    s = str(s).lower().replace('national cheerleaders association', 'nca').replace('spirit sports cheer & dance', 'spirit sports')
+    return set(re.findall(r'[a-z0-9]+', s)) - {'the', 'showdown', 'classic', 'challenge', 'nationals', 'regional', 'grand', 'championships', 'dance', 'cheer', 'di', 'dii', 's', '2026', '2027'}
 def event_of(x):
     cands = set()
     for (p, t), eids in TE.items():
@@ -126,6 +128,8 @@ def event_of(x):
     except ValueError: rv = None
     cands = {e for e in cands if e in EV27 and (rv is None or EV27[e][2] <= rv)}
     hits = [e for e in cands if ew <= ewords(EV27[e][0])]
+    # Varsity's CSV words event names its own way (Dec 14, 2026: "Aloha Spirit Championships Gatlinburg - Showdown" = Aloha Gatlinburg Showdown)
+    if not hits and ew: hits = [e for e in cands if ewords(EV27[e][0]) and ewords(EV27[e][0]) <= ew]
     # "Grand Nationals" and the like (no place words): the winner's only event before the reveal. A named place that matches none of the
     # winner's Varsity events means the bid came from an event that isn't on Varsity TV (Dec 14, 2026: Cheer Athletics St. Louis bids from
     # "St. Louis - Nationals" were tied to WSF Grand Nationals and flagged ATA Gold, Hot Shots, Princesses, Secret and Drizzle by mistake)
@@ -146,10 +150,15 @@ for x in BIDS:
     eid = x['eid']
     if not eid: unplaced += 1; continue
     rows = BYEV[eid]
-    win = [(k, v) for k, v in rows if n(k[3]) == n(x['team']) and pmatch(k[2], x['prog'])]
+    # the winner's row must be at the bid's level (Dec 14, 2026: Woodlands Elite - Houston Rangers, L4.2 Senior, was matched to
+    # Woodlands Elite - OR Rangers, L1 Youth, and wrongly flagged All-Star Revolution UNITY)
+    win = [(k, v) for k, v in rows if n(k[3]) == n(x['team']) and pmatch(k[2], x['prog']) and lvl(k[1]) == lvl(x['div'])]
     if not win: unplaced += 1; continue
     wk, wv = max(win, key=lambda kv: kv[1]['es'])
     if (n(wk[2]), n(wk[3])) in D2: continue   # Youth Summit bids split D1/D2: only compare against D1 winners
+    # Varsity's Youth Summit list doesn't say D1 or D2: a winner from a program with D2 teams may hold a D2 bid, so it can't
+    # show that a D1 team passed (Dec 14, 2026: Helix Athletics Blush and Luxe Cheer Bliss, America's Best Grand Nationals)
+    if x['tier'] == 'Youth Summit' and n(wk[2]) in D2PROG: continue
     wdiv, wes = wk[1], wv['es']
     winners_here = [(k[2], k[1]) for y in BIDS if y['eid'] == eid for k, v in rows if n(k[3]) == n(y['team']) and pmatch(k[2], y['prog'])]
     for (e, div, prog, team), v in rows:
@@ -187,11 +196,19 @@ def reason_for(r):
     div = r.get('division') or r.get('group') or r.get('div_2526') or ''
     if pr and (pr[0] != 'youth' or youth(div) or r.get('tab') == 'Y2K'): return pr[1]
     if r.get('holds') or (r.get('bid') or '').split(' · ')[0] in ('Wild Card', 'At-Large', 'Partial-Paid', 'Full Paid'): return ''
+    if (n(r.get('program')), n(r.get('team'))) in HELD: return ''   # holds a bid on another list (Dec 14, 2026: Stingray Fury)
     f = FLAG.get((pn, tn))
     if not f:
         for (fp, ft), v in FLAG.items():
             if ft == tn and pmatch(v[1], r.get('program')): f = v; break
     return f[0] if f else ''
+HELD = set()   # teams the dashboard already shows with a bid (bids from reveals before the saved CSVs, e.g. November)
+for fn in ('bidfield.json', 'competitions.json', 'teams.json'):
+    try: d0 = json.load(open(D + fn))
+    except FileNotFoundError: continue
+    for r in (d0['rows'] if isinstance(d0, dict) else d0):
+        if r.get('holds') or (r.get('bid') or '').split(' · ')[0] in ('Wild Card', 'At-Large', 'Partial-Paid', 'Full Paid'):
+            HELD.add((n(r.get('program')), n(r.get('team'))))
 changes = collections.Counter(); seen = {}
 for fn in ('bidfield.json', 'competitions.json', 'teams.json', 'last_season.json'):
     try: d = json.load(open(D + fn))

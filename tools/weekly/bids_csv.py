@@ -30,7 +30,7 @@ def pmatch(a,b):
     wa,wb=words(a),words(b)
     return bool(wa and wb and wa[0]==wb[0])
 TRACK={'thesummit':'Summit','theyouthsummit':'Youth Summit','summityouthchampionship':'Youth Summit'}
-REGIONAL={'regionalsummitchampionship','regionalsummitchampionships'}
+REGIONAL={'regionalsummitchampionship','regionalsummitchampionships','theregionalsummit'}
 BT={'atlarge':'At-Large','wildcard':'Wild Card','partialpaid':'Partial-Paid','paid':'Full Paid','fullpaid':'Full Paid'}
 RANK={'':0,None:0,'Wild Card':1,'At-Large':2,'Partial-Paid':3,'Partial Paid':3,'Full Paid':4,'Paid':4}
 IASF=re.compile(r'U1[268]|INTERNATIONAL|\bOPEN\b',re.I)
@@ -70,15 +70,33 @@ TE=collections.defaultdict(set)
 for ln in open('data-raw/varsity_2627_raw.txt',encoding='utf-8'):
     p=ln.split('|')
     if len(p)>6: TE[(p[4],n(p[5]))].add(p[0])
-def ewords(s): return set(re.findall(r'[a-z0-9]+',str(s).lower()))-{'the','showdown','classic','challenge','nationals','regional'}
+def ewords(s):
+    s=str(s).lower().replace('national cheerleaders association','nca').replace('spirit sports cheer & dance','spirit sports')
+    return set(re.findall(r'[a-z0-9]+',s))-{'the','showdown','classic','challenge','nationals','regional','championships','grand','2026','2027','dance','di','dii','s','cheer'}
+def recent(e):
+    # event ended on or before the reveal date, at most 10 days before (Dec 14, 2026: Varsity's CSV names events its own way)
+    if not REV: return True
+    try: end=datetime.datetime.fromisoformat(EV[e][1].replace('+0000','+00:00')).date()
+    except Exception: return False
+    rd=datetime.date(int(REV.group(1)),int(REV.group(2)),int(REV.group(3)))
+    return datetime.timedelta(0)<=rd-end<=datetime.timedelta(days=10)
 def event_of(x):
     cands=set()
     for (p,t),eids in TE.items():
         if t==n(x['team']) and pmatch(p,x['prog']): cands|=eids
     ew=ewords(x['event'])
-    hits=[e for e in cands if e in EV and ew<=ewords(EV[e][0])]
+    hits=[e for e in cands if e in EV and recent(e) and ew<=ewords(EV[e][0])] or [e for e in cands if e in EV and ew<=ewords(EV[e][0])]
     if not hits:
         allh=[e for e in EV if ew and ew<=ewords(EV[e][0])]
+        if len(allh)==1: hits=allh
+    if not hits:
+        allh=[e for e in EV if recent(e) and ewords(EV[e][0])==ew]
+        if len(allh)==1: hits=allh
+    if not hits:
+        allh=[e for e in EV if recent(e) and ew and ew<=ewords(EV[e][0])]
+        if len(allh)==1: hits=allh
+    if not hits:
+        allh=[e for e in EV if recent(e) and len(ewords(EV[e][0]))>=2 and (ewords(EV[e][0])<=ew or ew<=ewords(EV[e][0]))]
         if len(allh)==1: hits=allh
     if len(hits)==1:
         nm,end=EV[hits[0]]
