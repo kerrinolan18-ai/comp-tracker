@@ -58,7 +58,7 @@ def eligible(div):
     lv = lvl(div)
     if not lv: return False
     if youth(div): return lv in ('1', '2', '3', '4', '5')
-    if re.search(r'SENIOR', div, re.I) and lv == '6' and 'COED' not in div.upper(): return False   # L6 Senior is Worlds
+    if lv == '6' and 'JUNIOR' not in div.upper(): return False   # only L6 Junior goes to The Summit; L6 Senior (incl. Coed) is Worlds
     return True
 D2 = set(); D2PROG = set()   # programs with any D2 team (Dec 14, 2026)
 for ln in open('data-raw/d2_teams.txt', encoding='utf-8'):

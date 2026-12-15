@@ -26,7 +26,7 @@ for ln in open(W+'events_2627.txt'):
     EV[eid]=dict(title=title,label=lab,start=a,end=b)
 
 # ---- crawl ----
-BAD=re.compile(r'Rec |Novice|PREP|Prep|D2|U12|U16|U18|International|Tiny|Mini|Exhibition|Evaluation|CheerABILITIES|Limited|\bL\d\.\d\b')
+BAD=re.compile(r'Rec |Novice|PREP|Prep|D2|U12|U16|U18|International|Tiny|Mini|Exhibition|Evaluation|CheerABILITIES|Limited|\bL[123]\.\d\b')
 rows=[]
 for ln in open(W+'all_2627.txt'):
     p=ln.rstrip('\n').split('|')

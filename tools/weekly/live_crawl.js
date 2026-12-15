@@ -6,7 +6,7 @@
 // 3) return liveDump() as the tool result: it is padded so the result is saved to a file, then run
 //    python3 tools/weekly/extract_live.py SAVED.json RAW.txt   (and the ##EVENTS lines with --events, see LIVE.md)
 window.API='https://tv-admin.varsity.com/api/experiences/web/event-hub/';
-window.BAD=/Rec |Novice|PREP|Prep|D2|U12|U16|U18|International|Tiny|Mini|Exhibition|Evaluation|CheerABILITIES|Limited|Show Cheer|Varsity|Junior High|\bL\d\.\d\b|Rec\b|Dance|Pom|Hip Hop|Jazz|Lyrical/;
+window.BAD=/Rec |Novice|PREP|Prep|D2|U12|U16|U18|International|Tiny|Mini|Exhibition|Evaluation|CheerABILITIES|Limited|Show Cheer|Varsity|Junior High|\bL[123]\.\d\b|Rec\b|Dance|Pom|Hip Hop|Jazz|Lyrical/;
 window.cellText=(row,key)=>{const c=row.cells.find(c=>c.key===key); if(!c) return ['',''];const d=c.data||{}; return [d.text||'',d.subText||''];};
 window.lvEvents=async function(month){const meta={};
   for(let off=0;off<400;off+=20){

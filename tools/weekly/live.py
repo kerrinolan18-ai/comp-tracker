@@ -23,7 +23,7 @@ D2_BASE, D2_DED, D2_SD = 0.24, 1.05, 1.17
 DAY1 = ('Round 1', 'Day 1', 'Prelims', 'Semi-Finals')
 DAY2 = ('Round 2', 'Day 2', 'Finals')
 RANK = {'': 0, None: 0, 'Wild Card': 1, 'At-Large': 2, 'Partial-Paid': 3, 'Partial Paid': 3, 'Full Paid': 4, 'Paid': 4}
-BAD = re.compile(r'Rec |Novice|PREP|Prep|D2|U12|U16|U18|International|Tiny|Mini|Exhibition|Evaluation|CheerABILITIES|Limited|Show Cheer|Varsity|Junior High|\bL\d\.\d\b|Dance|Pom|Hip Hop|Jazz|Lyrical')
+BAD = re.compile(r'Rec |Novice|PREP|Prep|D2|U12|U16|U18|International|Tiny|Mini|Exhibition|Evaluation|CheerABILITIES|Limited|Show Cheer|Varsity|Junior High|\bL[123]\.\d\b|Dance|Pom|Hip Hop|Jazz|Lyrical')
 rng = np.random.default_rng(20261219)
 
 def nz(s): return re.sub(r'[^a-z0-9]', '', str(s or '').lower())
@@ -203,7 +203,8 @@ def bid_live(e, us_k):
         if not lv: return False
         if youth: return 'Youth' in div and lv in ('L1', 'L2', 'L3', 'L4', 'L5')
         if 'Youth' in div: return False
-        return not (lv == 'L6' and 'Senior' in div and 'Coed' not in div) and 'Open' not in div or 'Senior Open' in div
+        if lv == 'L6' and 'Junior' not in div: return False   # only L6 Junior goes to The Summit
+        return 'Open' not in div or 'Senior Open' in div
     holds = {}
     for r in BF:
         if r.get('holds'): holds[(nz(r['program']), ncore(r['team']))] = max(holds.get((nz(r['program']), ncore(r['team'])), 0), RANK.get(r['holds'], 0))
