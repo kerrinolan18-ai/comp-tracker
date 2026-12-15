@@ -61,6 +61,37 @@ try:
         if len(q) == 3 and q[2].startswith('https://'): PDFS[(q[0], q[1])] = q[2]
 except OSError: pass
 COMP = jl('competitions.json'); BF = jl('bidfield.json'); BI = jl('bidinfo.json')
+# Bids already held, nationwide (Kerri, Dec 15, 2026): Varsity's awarded-bid CSV (newest file in data-raw/bids, refreshed each Monday),
+# D1 The Summit for Summit races and The Youth Summit for Youth races. Adds to the holds on our own bid lists (bidfield.json).
+# A holder can only upgrade: Wild Card and At-Large can't take an At-Large (alloc_* in bid_odds.py give At-Large only to h < 1).
+VHOLD = {'summit': {}, 'youth': {}}
+try:
+    import csv as _csv, glob as _glob, os as _os
+    # each weekly file holds that week's reveals only, so read them all; count a bid only if revealed before the event started
+    _start = None
+    try:
+        for _l in open(_os.path.join(_os.path.dirname(_os.path.abspath(RAW)), 'events.txt'), encoding='utf-8'):
+            _p = _l.split('|')
+            if len(_p) > 2 and _p[2][:10]: _d = datetime.date.fromisoformat(_p[2][:10]); _start = _d if _start is None or _d < _start else _start
+    except (OSError, ValueError): pass
+    if _start is None: _start = datetime.date.today()
+    def _rdate(x):
+        x = str(x or '').strip()
+        try: return datetime.date.fromisoformat(x[:10])
+        except ValueError:
+            try: m, d, y = x.split('/'); return datetime.date(int(y), int(m), int(d))
+            except ValueError: return None
+    _TIER = {'the summit': 'summit', 'summit youth championship': 'youth', 'the youth summit': 'youth'}
+    _BT = {'wildcard': 1, 'atlarge': 2, 'partialpaid': 3, 'paid': 4, 'fullpaid': 4}
+    for _f in sorted(_glob.glob(_os.path.join(DATA, '..', 'data-raw', 'bids', 'varsity_bids_*.csv'))):
+        for _r in _csv.DictReader(open(_f, encoding='utf-8-sig')):
+            _pool = _TIER.get(str(_r.get('summit_tier') or '').strip().lower()); _h = _BT.get(nz(_r.get('bid_type'))); _d = _rdate(_r.get('reveal_date'))
+            if not _pool or not _h or (_d and _d >= _start): continue
+            _k = (nz(_r.get('program_name')), ncore(_r.get('team_name')))
+            VHOLD[_pool][_k] = max(VHOLD[_pool].get(_k, 0), _h)
+except Exception as _x:
+    print('nationwide bid list not read:', _x)
+
 # team cards: profiles.json key by program + team (any season). Teams with no card get a "live:" key and a short card built from this weekend's scores.
 PIDX = {}
 for _r in jl('profiles.json'):
@@ -176,6 +207,7 @@ def bid_live(e, us_k):
     holds = {}
     for r in BF:
         if r.get('holds'): holds[(nz(r['program']), ncore(r['team']))] = max(holds.get((nz(r['program']), ncore(r['team'])), 0), RANK.get(r['holds'], 0))
+    for _k, _h in VHOLD.get(pool, {}).items(): holds[_k] = max(holds.get(_k, 0), _h)
     field = []
     seen = set()
     for k in res:
@@ -191,7 +223,7 @@ def bid_live(e, us_k):
             if (nz(r['program']), ncore(r['team'])) in seen or r.get('passing'): continue
             unposted += 1
             avg = r.get('avg_2627')
-            field.append(dict(id=r['key'], ours=bool(r.get('ours')), lv=r.get('group') or level(r['division']), h=RANK.get(r.get('holds') or '', 0),
+            field.append(dict(id=r['key'], ours=bool(r.get('ours')), lv=r.get('group') or level(r['division']), h=max(RANK.get(r.get('holds') or '', 0), holds.get((nz(r['program']), ncore(r['team'])), 0)),
                               st=dict(proj=avg, sd=1.4 if avg is not None else 1.0), program=r['program'], team=r['team'], division=r['division']))
     if not any(f['ours'] for f in field): return None
     S = np.zeros((len(field), NSIM))
