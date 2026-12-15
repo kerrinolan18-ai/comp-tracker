@@ -48,7 +48,8 @@ def divok(csvdiv,div):
 TABDIV={'Y2K':'L2 Youth - Flex','J3':'L3 Junior','JSlay':'L4 Junior - Flex','C3':'L3 Senior Coed','Blush':'L1 Junior'}
 
 # ---- read CSV ----
-R=list(csv.DictReader(open(CSV,encoding='utf-8-sig')))
+import os as _os; sys.path.insert(0,_os.path.dirname(_os.path.abspath(__file__))); import bidfix
+R=[bidfix.fix(r) for r in csv.DictReader(open(CSV,encoding='utf-8-sig'))]
 REV=re.search(r'(\d{4})-(\d\d)-(\d\d)',CSV); REVD=f'{int(REV.group(2))}/{int(REV.group(3))}/{int(REV.group(1))%100}' if REV else ''
 skipped=collections.Counter(); bids={}; regional=[]
 for r in R:

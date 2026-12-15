@@ -17,6 +17,7 @@ Inputs: data-raw/bids/varsity_bids_*.csv (all weeks), data-raw/varsity_2627_raw.
 data-raw/varsity_2526_raw.txt + events_2526.txt, data-raw/d2_teams.txt.
 Writes the `passing` reason on data/bidfield.json, competitions.json, teams.json and last_season.json rows.
 """
+import sys as _sys, os as _os2; _sys.path.insert(0, _os2.path.dirname(_os2.path.abspath(__file__))); import bidfix as _bidfix
 import csv, glob, json, re, sys, datetime, collections
 WRITE = '--write' in sys.argv
 D = 'data/'
@@ -104,7 +105,7 @@ TRACK = {'thesummit': 'Summit', 'theyouthsummit': 'Youth Summit', 'summityouthch
 BT = {'atlarge': 'At-Large', 'wildcard': 'Wild Card', 'partialpaid': 'Partial-Paid', 'paid': 'Full Paid', 'fullpaid': 'Full Paid'}
 BIDS = []
 for f in sorted(glob.glob('data-raw/bids/varsity_bids_*.csv')):
-    for r in csv.DictReader(open(f, encoding='utf-8-sig')):
+    for r in map(_bidfix.fix, csv.DictReader(open(f, encoding='utf-8-sig'))):
         tier = TRACK.get(n(r['summit_tier'])); b = BT.get(n(r['bid_type']))
         if tier and b:
             BIDS.append(dict(tier=tier, bid=b, prog=r['program_name'].strip(), team=r['team_name'].strip(), div=r['division'].strip(), event=r['event_name'].strip(), reveal=(r.get('reveal_date') or '').strip()))
