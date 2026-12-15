@@ -150,7 +150,7 @@ for x in newR: S[(x['tab'],x['ent'])].append(x['es'])
 
 # teams.json
 trows=[x for x in T['rows'] if x.get('other_size') or (x['tab'],int(x['key'].split('|')[1])) not in OTHER]   # other_size rows = other-size bid winners, kept for Full Division > Bids (Kerri, Dec 11, 2026)
-SIZE_FIX={('Y2K','floridatopdogallstars','goldrushgirls'):'Medium',('Y2K','topgunallstars','rapture'):'Medium'}   # Kerri, Dec 14, 2026: competed Medium Dec 12-13
+SIZE_FIX={('Y2K','floridatopdogallstars','goldrushgirls'):'Medium',('Y2K','topgunallstars','rapture'):'Medium',('Blush','thestingrayallstars','mango'):'Medium',('J3','louisianacheerforce','pink'):'Medium',('J3','fcagems','onyx'):'Small'}   # Kerri, Dec 14, 2026: competed Medium Dec 12-13; Mango, Pink, Onyx per the Dec 14 bid list
 for x in trows:
     if (x['tab'],nz(x['program']),nz(x['team'])) in SIZE_FIX: x['size']=SIZE_FIX[(x['tab'],nz(x['program']),nz(x['team']))]; x['size_source']='confirmed size'
 for x in trows:
@@ -188,6 +188,8 @@ for x in C['rows']:
 # D2 teams Kerri confirmed (their Varsity divisions are untagged, so they look D1): never listed with D1 teams
 D2TEAMS={('J3','allstarathletics','royalty'):'L3 Junior D2',('J3','twisterselite','cyclones'):'L3 Junior D2'}
 D2TEAMS.update({x:'D2 program (NCA/Champs team list)' for x in {('Y2K', 'bluestormathletics', 'weathergirls'), ('J3', 'northdakotaelite', 'fame'), ('J3', 'rogueallstars', 'wildfire'), ('C3', 'northdakotaelite', 'prophecy'), ('Y2K', 'divineathleticscheer', 'majesty')}})
+D2TEAMS[('Y2K','pastarz','blackice')]='D2 (Kerri, Dec 14, 2026)'
+D2TEAMS[('J3','woodlandselitekaty','juniormafia')]='L3 Junior Flex, not L3 Junior: the NCA list is wrong (Kerri, Dec 14, 2026)'
 trows=[x for x in trows if (x['tab'],nz(x['program']),nz(x['team'])) not in D2TEAMS]
 newR=[x for x in newR if (x['tab'],nz(x['program']),nz(x['team'])) not in D2TEAMS]
 # D2 check (Kerri, Dec 7, 2026): a team that competed at or got a bid to the D2 Summit, or is in a D2-tagged Varsity division, is D2
