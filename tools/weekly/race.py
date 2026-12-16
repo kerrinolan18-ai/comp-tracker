@@ -135,8 +135,8 @@ def run_pool(kind, field, alloc, tabs_in, rng_seed):
         lads[t] = R.ladder(active, sub, alloc, ui, scores)
     # teams that may have passed (this season on a bid type, or last season): stay in the race; each can be excluded to see who gets their bids
     P = [f for f in field if f['passing']]
-    excl = R.exclusions(active, S, alloc, kind, NSIM_ADD)
-    passing = [dict(id=f['id'], ent=f['ent'], program=f['program'], team=f['team'], division=f['division'], lv=f['lv'], show=f['show'], how=f['how'],
+    excl = {}
+    passing = [dict(id=f['id'], ent=f['ent'], program=f['program'], team=f['team'], division=f['division'], lv=f['lv'], show=f['show'], how=f['how'], pk=f.get('pk', ''),
                     reason=f.get('preason') or BFPASS.get(f['id'], '')) for f in P]
     return dict(teams=teams, levels=levels, lap1=lap1, lap2=lap2, ladders=lads, addback={}, excl=excl, passing=passing)
 

@@ -47,9 +47,9 @@ live.py also writes `bids.race` for each entry (same shape as data/race.json, fr
 ## Likely-to-pass teams in the Bid race (Kerri, Dec 15, 2026)
 passing.py writes `pass_kind` and `pass_rank` on each flagged row (bidfield, competitions, teams, last_season):
 - `type`: outscored a bid winner this season, so it passed on that bid type (`pass_rank` 1 Wild Card, 2 At-Large, 3 Partial-Paid, 4 Full Paid; highest wins). Tag "Passed on <type>".
-  It stays in the race, but only for bids above the one it passed on (alloc functions read `pr`).
-- `lastyear`: won a 2025-26 national title and skipped the year-end event; nothing known this season. Tag "Passed last year". Stays in the race for every bid.
-- `program`: a program rule or a team Kerri named. Tag "Likely to pass". Left out of the laps, bids and chances; shown in the level heat only.
-`type` and `lastyear` teams carry an Exclude button (laps note row and heat row). `excl` in each race row holds the recalculated chances, levels and lap order with that team taken out
-(every combination when 3 or fewer such teams, otherwise one at a time). The old "Add back" list was removed.
+  Stays in the race, but only for bids above the one it passed on (alloc functions read `pr`). A note row under its level in the laps and a tag in the heat. No Exclude button (Kerri didn't like it).
+- `lastyear`: won a 2025-26 national title and skipped the year-end event, or a team Kerri named whose passing is only a past pattern (Cheer Athletics - Denver Youth YET1, Polar, IC3Y). Tag "Passed last year". Out of the laps, bids and chances; listed in the level heat.
+- `program`: a program rule Kerri stated as fact (American Cheer, Youth Summit). Tag "Likely to pass". Same treatment as `lastyear`.
+- Any team scoring below a `type`, `lastyear` or flagged team in the same race (same level at The Summit, any level in the Youth race, the division at nationals) shows "Behind <team>, who may pass" (heat rows, list rows, and the lap note row for a level's top team).
+race_lib.exclusions still exists but is not called; `excl` is {} in race rows. The old "Add back" list was removed.
 Also this day: L4.2 is its own Summit level (the pull filter and update.py no longer drop it); only L6 Junior is Summit-eligible.

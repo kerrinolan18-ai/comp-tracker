@@ -225,7 +225,7 @@ def bid_live(e, us_k):
             if r['tab'] != e['tab'] or r['comp'] != e['comp']: continue
             if (nz(r['program']), ncore(r['team'])) in seen: continue
             pk, pr, pre = pass_info(r)
-            if pk != 'program': unposted += 1
+            if pk not in ('program', 'lastyear'): unposted += 1
             avg = r.get('avg_2627')
             field.append(dict(id=r['key'], ours=bool(r.get('ours')), lv=r.get('group') or level(r['division']), h=max(RANK.get(r.get('holds') or '', 0), holds.get((nz(r['program']), ncore(r['team'])), 0)),
                               st=dict(proj=avg, sd=1.4 if avg is not None else 1.0), program=r['program'], team=r['team'], division=r['division'], pk=pk, pr=pr, preason=pre))
@@ -243,8 +243,8 @@ def bid_live(e, us_k):
         else:
             xs = lv_avgs.get(f['lv']) or [x for v in lv_avgs.values() for x in v] or [94.0]
             S[i] = rng.normal(np.mean(xs), max(np.std(xs), 0.8), NSIM)
-    # teams a program rule says won't go (Kerri's rules): listed in the heat, kept out of the laps, bids and chances
-    keep = [i for i, f in enumerate(field) if f.get('pk') != 'program']
+    # teams a program rule says won't go, or that passed last year (Kerri, Dec 15, 2026): listed in the heat, kept out of the laps, bids and chances
+    keep = [i for i, f in enumerate(field) if f.get('pk') not in ('program', 'lastyear')]
     prog = [field[i] for i in range(len(field)) if i not in keep]
     field = [field[i] for i in keep]; S = S[keep]
     got = collections.Counter()
@@ -322,7 +322,7 @@ def race_live(e, field, S, alloc, ui, pool, prog=()):
     return dict(kind=kind, our_id=us['id'], our_lv=us['lv'], our_show=None if us['show'] is None else round(us['show'], 2), our_how=us['how'],
                 our_holds=RL.HOLDNAME.get(us['h'], ''), ours=dict(any=me['any'], fp=me['fp'], pp=me['pp'], al=me['al']),
                 ladder=lad, teams=teams, levels=levels, lap1=lap1, lap2=lap2, addback={}, n_field=len(rf),
-                passing=[dict(x, reason=x.get('preason', '')) for x in (mk(f) for f in prog)], excl=RL.exclusions(rf, S, alloc, kind, 3000),
+                passing=[dict(x, reason=x.get('preason', '')) for x in (mk(f) for f in prog)], excl={},
                 n_scored=sum(1 for f in rf if f['show'] is not None))
 
 OUTROWS = []

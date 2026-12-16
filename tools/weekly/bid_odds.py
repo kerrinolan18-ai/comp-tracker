@@ -141,7 +141,7 @@ def field(tab,comp):
             xs=[PROG_TSN[nz(r['team'])][0]];hi=xs[0];nonv_t=True
         lv=level(r['division']) or r.get('group')
         out.append(dict(id=r['key'],ours=bool(r['ours']),program=r['program'],team=r['team'],division=r['division'],lv=lv,
-                        youth='Youth' in r['division'],h=RANK.get(r.get('holds') or '',0),passing=bool(r.get('passing')) and r.get('pass_kind','program')=='program',pk=(r.get('pass_kind') or '') if r.get('passing') else '',preason=r.get('passing') or '',pr=int(r.get('pass_rank') or 0) if r.get('passing') and r.get('pass_kind')=='type' else 0,nonv=nonv_t,
+                        youth='Youth' in r['division'],h=RANK.get(r.get('holds') or '',0),passing=bool(r.get('passing')) and r.get('pass_kind','program') in ('program','lastyear'),pk=(r.get('pass_kind') or '') if r.get('passing') else '',preason=r.get('passing') or '',pr=int(r.get('pass_rank') or 0) if r.get('passing') and r.get('pass_kind')=='type' else 0,nonv=nonv_t,
                         n=len(xs),avg=float(np.mean(xs)) if xs else None,high=hi))
     return out
 

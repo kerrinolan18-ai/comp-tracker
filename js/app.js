@@ -808,10 +808,9 @@ function rstatus(T){const c={final:0,day1:0,wait:0};for(const t of T){if(t.how==
 const RHN={1:'Wild Card',2:'At-Large',3:'Partial-Paid',4:'Full Paid'};
 // tag for a team that may pass: passed on a bid type this season, passed last year, or a program rule (out of the laps)
 function rptag(t){if(t.xcl)return chip('Excluded','cs-passchip cs-xcl');if(t.pk==='type')return chip('Passed on '+(RHN[t.pr]||'a bid'),'cs-passchip');if(t.pk==='lastyear')return chip('Passed last year','cs-passchip cs-passly');if(t.passing||t.pk==='program')return chip('Likely to pass','cs-passchip');return null}
-// exclude / include button: only for teams that stay in the race by default (passed on a bid type, or passed last year)
-function rxbtn(t,st,redo){if(!(t.pk==='type'||t.pk==='lastyear')||t.h>=4)return null;const R=st._R;if(!R||!R.excl||!Object.keys(R.excl).some(k=>k.split('+').includes(t.id)))return null;
-  const on=!!st.ex[t.id];const b=el('button','cs-rc-addb cs-rc-xb'+(on?' cs-on':''),on?'Include':'Exclude');b.type='button';b.setAttribute('aria-pressed',on?'true':'false');b.title=on?'Put '+t.team+' back in the race':'Take '+t.team+' out of the race to see who gets its bid';
-  b.onclick=ev=>{ev.stopPropagation();let nx=Object.assign({},st.ex);if(on)delete nx[t.id];else nx[t.id]=true;const key=Object.keys(nx).sort().join('+');if(key&&!R.excl[key])nx={[t.id]:true};st.ex=nx;redo()};return b}
+// a team scoring below a team that passed on a bid or passed last year could move up if that team passes
+function rbehind(t,pool){if(t.show==null||t.pk||t.passing)return null;const a=pool.filter(x=>x.id!==t.id&&(x.pk==='type'||x.pk==='lastyear')&&x.show!=null&&x.show>t.show).sort((p,q)=>q.show-p.show);if(!a.length)return null;
+  return el('span','cs-rc-tsub cs-rc-behind','Behind '+a.slice(0,2).map(x=>x.team).join(', ')+(a.length>2?' +'+(a.length-2):'')+', who may pass')}
 function rpassRow(p,st,redo){const r=el('div','cs-rc-trow cs-rc-passrow');const a=el('span','cs-rc-tn');a.append(nameEl(p.team,p.ent),el('span','cs-rc-tsub',p.division),rptag(Object.assign({},p,{passing:true})),el('span','cs-rc-tsub','Not counted in the laps or chances'));
   if(p.show!=null)a.append(rscore(p));r.append(a);const ic=ricons(p,st,redo);if(ic){ic.classList.add('cs-rc-icrow');r.append(ic)}const out=[r];if(st.sheet===p.id&&(p.d1||p.d2))out.push(rsheet(p));return out}
 function raceView(e,tab,comp,R,live){
@@ -912,20 +911,20 @@ function raceSummit(e,tab,comp,R,T,levels,st,redo,isUs,day1,P){
   const wrap=el('section','cs-rc-laps');const tabs=el('div','cs-rc-laptabs');tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Laps');
   ['LAP 1','LAP 2'].forEach((t,i)=>{const b=el('button',st.lap===i?'cs-on':null,t);b.type='button';b.setAttribute('aria-pressed',st.lap===i?'true':'false');b.onclick=()=>{st.lap=i;redo()};tabs.append(b)});wrap.append(tabs);
   const box=el('div','cs-rc-box');box.append(el('span','cs-rc-boxdash'),el('span','cs-rc-boxflag'),rhtml('cs-rc-boxarr',RARR+RARR+RARR));
-  const lap=st.lap;const lst=lap?ord2:ord1;var tmx;
+  const lap=st.lap;const lst=lap?ord2:ord1;
   const out2=ord2.length>nAL2?ord2[ord2.length-1]:null;
   box.append(el('div','cs-rc-boxsub',lap?nAL2+' bids for '+n+' levels'+(out2?' · Most likely to miss out: '+out2:''):'Every level gets a bid'));
   const ch=el('div','cs-rc-colh');ch.append(el('span',null,'Medal = level’s '+(lap?'2nd-best ':'top ')+'score'),el('span',null,lap?'Level’s chance of 2nd bid':'Level’s chance of Paid'));box.append(ch);
   lst.forEach((lv,i)=>{const L=byLv[lv];const m=lap?L.second:L.top;const p=lap?L.p_two:L.p_paid;const slot=lap?slot2(i):slot1(i);
     const mine=lv===R.our_lv;const row=el('div','cs-rc-lvrow'+(mine?' cs-rc-mine':'')+(st.sel===lv?' cs-rc-sel':'')+(slot==='Out'?' cs-rc-out':''));row.tabIndex=0;row.setAttribute('role','button');row.setAttribute('aria-label','See the Level '+lv.slice(1)+' heat');
-    row.onclick=ev=>{if(ev.target.closest('.cs-tlink,.cs-rc-addb'))return;st.sel=lv;redo()};row.onkeydown=ev=>{if((ev.key==='Enter'||ev.key===' ')&&!ev.target.closest('.cs-tlink,.cs-rc-addb')){ev.preventDefault();st.sel=lv;redo()}};
+    row.onclick=ev=>{if(ev.target.closest('.cs-tlink'))return;st.sel=lv;redo()};row.onkeydown=ev=>{if((ev.key==='Enter'||ev.key===' ')&&!ev.target.closest('.cs-tlink')){ev.preventDefault();st.sel=lv;redo()}};
     const pill=el('span','cs-rc-pill'+(slot.startsWith('Paid')?' cs-rc-paid':slot==='Out'?' cs-rc-outp':''));pill.innerHTML=esc(slot).replace('At-Large ','At-Large<br>');
     const nm=el('span','cs-rc-lvn');nm.append(el('span','cs-rc-lv',lv));nm.append(m?nameEl(m.team,m.ent):el('span','cs-rc-none','No scores'));
-    {const tm=m&&T.find(x=>x.id===m.id);if(tm&&tm.how&&tm.how!=='none'){const L=RLAB[tm.how]||RLAB.avg;nm.append(el('span','cs-sl cs-sl-sm '+L[1],L[0]))}
-      var tmx=tm}
+    {const tm=m&&T.find(x=>x.id===m.id);if(tm&&tm.how&&tm.how!=='none'){const L=RLAB[tm.how]||RLAB.avg;nm.append(el('span','cs-sl cs-sl-sm '+L[1],L[0]))}}
     const tr=rtrack();tr.append(rpiece(rmedal(m?f2(m.score):'?',mine?'cs-rc-mmine':(m?'':'cs-rc-mghost')),p,14,78));
     row.append(pill,nm,tr,el('span','cs-rc-pct',rpc(p)));box.append(row);
-    {const q=tmx&&m&&T.find(x=>x.id===m.id);const tg=q&&rptag(q);if(tg){const nt=el('div','cs-rc-lvnote');nt.append(el('b',null,q.team),tg);const xbn=rxbtn(q,st,redo);if(xbn)nt.append(xbn);box.append(nt)}}});
+    {const q=m&&T.find(x=>x.id===m.id);const tg=q&&rptag(q);const bh=q&&!tg?rbehind(q,T.filter(x=>x.lv===lv).concat(P.filter(x=>x.lv===lv))):null;
+      if(tg||bh){const nt=el('div','cs-rc-lvnote');nt.append(el('b',null,q.team));if(tg)nt.append(tg);if(bh)nt.append(bh);box.append(nt)}}});
   // swipe between laps
   let x0=null;box.addEventListener('pointerdown',ev=>{x0=ev.clientX});box.addEventListener('pointerup',ev=>{if(x0==null)return;const dx=ev.clientX-x0;x0=null;if(dx<-40&&!st.lap){st.lap=1;redo()}else if(dx>40&&st.lap){st.lap=0;redo()}});
   wrap.append(box,el('div','cs-rc-tapnote','Tap a level to see its heat'));e.append(wrap);
@@ -939,7 +938,8 @@ function raceSummit(e,tab,comp,R,T,levels,st,redo,isUs,day1,P){
   hh.append(hl,rchanceDD(st,[['any','Any bid'],['fp','Full Paid'],['al','At-Large']],redo));hs.append(hh);
   const sc=inRace.filter(t=>t.show!=null).sort(day1?((a,b)=>b.show-a.show):((a,b)=>rpick(b,'any')-rpick(a,'any')||b.show-a.show));
   const un=inRace.filter(t=>t.show==null).sort((a,b)=>b.any-a.any);
-  for(const t of sc)hs.append(...rheatRow(t,st,redo,isUs(t)));
+  const hpool=all.concat(P.filter(p=>p.lv===lv));
+  for(const t of sc)hs.append(...rheatRow(t,st,redo,isUs(t),hpool));
   for(const p of P.filter(p=>p.lv===lv))hs.append(...rpassRow(p,st,redo));
   if(un.length){const g=el('div','cs-rc-grp');const b=el('button','cs-rc-grph');b.type='button';b.setAttribute('aria-expanded',st.grp?'true':'false');
     const avg=k=>un.reduce((s,t)=>s+rpick(t,k),0)/un.length;const p=avg(st.cm);
@@ -953,11 +953,11 @@ function raceSummit(e,tab,comp,R,T,levels,st,redo,isUs,day1,P){
   const lp=P.filter(p=>p.lv===lv);const rb=T.filter(t=>t.lv===lv&&t.h>=4);
   raceBottom(e,st,redo,lp,rb,R);
 }
-function rheatRow(t,st,redo,mine){
+function rheatRow(t,st,redo,mine,pool){
   const r=el('div','cs-rc-trow'+(mine?' cs-rc-mine':'')+(t.xcl?' cs-rc-xrow':''));
   const a=el('span','cs-rc-tn');a.append(nameEl(t.team,t.ent),el('span','cs-rc-tsub',t.division));
   const hp=rholds(t);if(hp)a.append(hp);const tg=rptag(t);if(tg)a.append(tg);
-  a.append(rscore(t));const ic=ricons(t,st,redo);const xbn=rxbtn(t,st,redo);if(xbn)a.append(xbn);
+  a.append(rscore(t));const bh=rbehind(t,pool||[]);if(bh)a.append(bh);const ic=ricons(t,st,redo);
   const tr=rtrack();tr.append(rpiece(rhtml('cs-rc-mega',RMEGA(mine?'var(--cs-accent-text)':(t.xcl?'#b8bdc6':'#3a3f46'))),rpick(t,st.cm),6,86));
   r.append(a,tr,el('span','cs-rc-pct',rpc(rpick(t,st.cm))));if(ic){ic.classList.add('cs-rc-icrow');r.append(ic)}
   const out=[r];if(st.sheet===t.id&&(t.d1||t.d2))out.push(rsheet(t));return out}
@@ -986,7 +986,7 @@ function raceList(e,tab,comp,R,T,st,redo,isUs,day1,P,names,kind){
     const pill=el('span','cs-rc-pill'+(slot.startsWith('Partial')?' cs-rc-paid':slot==='Out'||!slot?' cs-rc-dimp':''));pill.textContent=slot||(youth?'Paid\nonly':'Holds\nbid');
     const a=el('span','cs-rc-tn');a.append(nameEl(t.team,t.ent));if(names[t.team]>1)a.append(el('span','cs-rc-tsub',t.program));a.append(el('span','cs-rc-tsub',t.division));
     const hp=rholds(t);if(hp)a.append(hp);const tg=rptag(t);if(tg)a.append(tg);
-    a.append(rscore(t));const ic=ricons(t,st,redo);const xbn=rxbtn(t,st,redo);if(xbn)a.append(xbn);
+    a.append(rscore(t));const bh=rbehind(t,T.concat(P));if(bh)a.append(bh);const ic=ricons(t,st,redo);
     const tr=rtrack();tr.append(rpiece(rmedal(f2(t.show),mine?'cs-rc-mmine':(t.xcl?'cs-rc-mpass':'')),rpick(t,st.cm),12,80));
     r.append(pill,a,tr,el('span','cs-rc-pct',rpc(rpick(t,st.cm))));if(ic){ic.classList.add('cs-rc-icrow');r.append(ic)}s.append(r);if(st.sheet===t.id&&(t.d1||t.d2))s.append(rsheet(t))});
   if(un.length){const left=Math.max(0,slots.length-k);
@@ -1058,7 +1058,7 @@ function raceAwarded(e,tab,comp,R){const A=R.awarded||[];
 '.cs-rc-ddlist button{display:block;width:100%;min-height:40px;border:0;background:#fff;padding:0 12px;font:inherit;font-size:13.5px;text-align:left;color:#1f1f1f;cursor:pointer}.cs-rc-ddlist button.cs-on{background:#eef2f6;font-weight:700}',
 '.cs-rc-trow,.cs-rc-yrow{display:grid;grid-template-columns:132px minmax(0,1fr) 40px;align-items:center;gap:8px;min-height:50px;padding:4px 8px;border-radius:10px;border:1px solid #dfe2e6;background:#f8f9fa}',
 '.cs-rc-yrow{grid-template-columns:50px minmax(0,1.1fr) minmax(0,1fr) 38px;gap:6px}.cs-rc-yrow .cs-rc-pill{font-size:11px}',
-'.cs-rc-trow.cs-rc-mine,.cs-rc-yrow.cs-rc-mine{border:2px solid var(--rc-hi);background:var(--rc-tint)}.cs-rc-ghost{background:#fff;border-style:dashed}.cs-rc-passrow{background:#fef6e6;border-color:#d9a441}.cs-rc-xrow{opacity:.55}.cs-rc-xrow .cs-rc-xb{opacity:1}.cs-rc-tn .cs-chip{align-self:flex-start}.cs-rc-lvnote{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-4px 0 6px 6px;padding:6px 10px;border-radius:10px;background:#fbf8f1;font-size:13px}.cs-rc-xb{align-self:flex-start;width:auto;margin:4px 0 0}.cs-rc-xb.cs-on{background:#fff;color:#7a4a00}.cs-rc-lvnote .cs-rc-xb{margin:0 0 0 auto}.cs-passly{background:#eef0f4;color:#434a5a;border-color:#c5ccd8}.cs-xcl{background:#eceff3;color:#59606e;border-color:#cdd2db}.cs-rc-xb{min-height:28px;padding:0 12px;font-size:12px}',
+'.cs-rc-trow.cs-rc-mine,.cs-rc-yrow.cs-rc-mine{border:2px solid var(--rc-hi);background:var(--rc-tint)}.cs-rc-ghost{background:#fff;border-style:dashed}.cs-rc-passrow{background:#fef6e6;border-color:#d9a441}.cs-rc-xrow{opacity:.55}.cs-rc-xrow .cs-rc-xb{opacity:1}.cs-rc-tn .cs-chip{align-self:flex-start}.cs-rc-lvnote{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-4px 0 6px 6px;padding:6px 10px;border-radius:10px;background:#fbf8f1;font-size:13px}.cs-rc-xb{align-self:flex-start;width:auto;margin:4px 0 0}.cs-rc-xb.cs-on{background:#fff;color:#7a4a00}.cs-rc-behind{color:#6b5a2e}.cs-passly{background:#eef0f4;color:#434a5a;border-color:#c5ccd8}.cs-xcl{background:#eceff3;color:#59606e;border-color:#cdd2db}.cs-rc-xb{min-height:28px;padding:0 12px;font-size:12px}',
 '.cs-rc-tn{display:flex;flex-direction:column;gap:1px;min-width:0}.cs-rc-tn .cs-name{font-size:13.5px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}',
 '.cs-rc-tsub{font-size:11px;color:#565b61;line-height:1.3}.cs-rc-scl{display:flex;align-items:center;flex-wrap:wrap}.cs-rc-icons{display:flex;align-items:center;margin:0}.cs-rc-icrow{grid-column:1/-1;gap:12px;margin:-4px 0 2px}.cs-rc-yrow .cs-rc-icrow{padding-left:56px}',
 '.cs-rc-icons .cs-ico{color:var(--rc-hi);border:0;background:none;padding:0}',
