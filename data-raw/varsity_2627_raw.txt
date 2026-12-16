@@ -3313,3 +3313,131 @@
 16506571|L3 Senior|Finals|1|Freedom Allstar Cheer & Tumble|Glory|1|96.5333|96.5333|48.7667||L3 Senior Finals
 16506571|L3 Senior|Finals|2|Empire Elite|Regal|1|96.4|96.4|48.7||L3 Senior Finals
 16506571|L4 Senior|Finals|1|Empire Elite|Royalty|0|97|97|48.5||L4 Senior Finals
+16155998|L4.2 Senior|Finals|1|CheerVille Mt Juliet|Revenge|0.85|91.8833|91.8833|46.3667||L4.2 Senior Finals
+16156000|L4.2 Senior|Finals|1|Champion Cheer|Lightning|0|96.3333|96.3333|48.1667|16407331|L4.2 Senior Finals
+16156000|L4.2 Senior|Finals|2|Spirit Xtreme|Passion|0|95.4|95.4|47.7|16407336|L4.2 Senior Finals
+16156002|L4.2 Senior|Finals|1|Woodlands Elite - Katy|Miss Militia|0|93.3333|93.1125|46.6667|16541042|L4.2 Senior Finals
+16156002|L4.2 Senior|Finals|2|Express Cheer|Exceptional|1.5|92.7|93.0417|47.1|16540832|L4.2 Senior Finals
+16156002|L4.2 Senior|Finals|3|Spirit Xtreme|Passion|0.75|92.25|91.6917|46.5|16540950|L4.2 Senior Finals
+16156002|L4.2 Senior|Finals|4|Cheer Athletics - Plano|Savagecats|2.25|89.8833|90.0875|46.0667|16540722|L4.2 Senior Finals
+16156002|L4.2 Senior|Prelims|1|Express Cheer|Exceptional|0|94.0667|93.0417|47.0333|16523301|L4.2 Senior Prelims
+16156002|L4.2 Senior|Prelims|2|Woodlands Elite - Katy|Miss Militia|0.35|92.45|93.1125|46.4|16517238|L4.2 Senior Prelims
+16156002|L4.2 Senior|Prelims|3|Cheer Athletics - Plano|Savagecats|0.3|90.7|90.0875|45.5|16515311|L4.2 Senior Prelims
+16156002|L4.2 Senior|Prelims|4|Spirit Xtreme|Passion|1.25|90.0167|91.6917|45.6333|16516610|L4.2 Senior Prelims
+16156002|L4.2 Senior Coed|Finals|1|Prodigy All Stars|Blue42|1.25|91.8167|91.6959|46.5333|16541128|L4.2 Senior Coed Finals
+16156002|L4.2 Senior Coed|Finals|2|Woodlands Elite - Humble|Blue Angels|0|92.6|91.3667|46.3|16541238|L4.2 Senior Coed Finals
+16156002|L4.2 Senior Coed|Prelims|1|Prodigy All Stars|Blue42|1|91.3333|91.6959|46.1667|16518080|L4.2 Senior Coed Prelims
+16156002|L4.2 Senior Coed|Prelims|2|Woodlands Elite - Humble|Blue Angels|2|87.6667|91.3667|44.8333|16518677|L4.2 Senior Coed Prelims
+16156003|L4.2 Senior Coed|Finals|1|Cheer Extreme Kernersville|Spotlight|1|94.6|94.6|47.8|16374618|L4.2 Senior Coed Finals
+16156044|L4.2 Senior Coed|Finals|1|The California All Stars-Ontario|Electric|6.75|88.9167|90.5959|47.8333|16541943|L4.2 Senior Coed Finals
+16156044|L4.2 Senior Coed|Prelims|1|The California All Stars-Ontario|Electric|0.5|95.6333|90.5959|48.0667|16523687|L4.2 Senior Coed Prelims
+16156289|L4.2 Senior|Finals|1|Cheer Athletics - Charlotte|CrownCats|0|96.2667|95.1542|48.1333|16542363|L4.2 Senior Finals
+16156289|L4.2 Senior|Prelims|1|Cheer Athletics - Charlotte|CrownCats|3.25|91.8167|95.1542|47.5333|16534884|L4.2 Senior Prelims
+16156307|L4.2 Senior|Finals|1|Woodlands Elite - Houston|Rangers|0.75|94.7167|94.7167|47.7333|16405502|L4.2 Senior Finals
+16156307|L4.2 Senior Coed|Finals|1|Prodigy All Stars|Blue42|0.75|93.3833|93.3833|47.0667|16405597|L4.2 Senior Coed Finals
+16156322|L4.2 Senior|Finals|1|Twisters Elite|Storm Sistas|2.75|92.1833|92.1833|47.4667|16410843|L4.2 Senior Finals
+16156345|L4.2 Senior|Finals|1|South Jersey Storm|4.Ca2t|0|95.9333|95.8208|47.9667|16542322|L4.2 Senior Finals
+16156345|L4.2 Senior|Finals|2|NJ Premier All Stars|FL4WLE2S|0.25|95.4167|95.175|47.8333|16542228|L4.2 Senior Finals
+16156345|L4.2 Senior|Semi-Finals|1|South Jersey Storm|4.Ca2t|0.25|95.4833|95.8208|47.8667|16535955|L4.2 Senior Semi-Finals
+16156345|L4.2 Senior|Semi-Finals|2|NJ Premier All Stars|FL4WLE2S|0.75|94.45|95.175|47.6|16535837|L4.2 Senior Semi-Finals
+16156346|L4.2 Senior|Finals|1|Top Gun MAVA|Desire|0.25|95.0167|95.0125|47.6333|16544659|L4.2 Senior Finals
+16156346|L4.2 Senior|Finals|2|CheerVille Mt Juliet|Revenge|1|94|92.9917|47.5|16544702|L4.2 Senior Finals
+16156346|L4.2 Senior|Finals|3|Top Gun All Stars|Saviors|2.75|91.5167|92.2167|47.1333|16544752|L4.2 Senior Finals
+16156346|L4.2 Senior|Semi-Finals|1|Top Gun MAVA|Desire|0|95|95.0125|47.5|16536936|L4.2 Senior Semi-Finals
+16156346|L4.2 Senior|Semi-Finals|2|Top Gun All Stars|Saviors|1.55|94.3167|92.2167|47.9333|16536741|L4.2 Senior Semi-Finals
+16156346|L4.2 Senior|Semi-Finals|3|CheerVille Mt Juliet|Revenge|1.1|89.9667|92.9917|45.5333|16536839|L4.2 Senior Semi-Finals
+16156346|L4.2 Senior Coed|Finals|1|Top Gun MAVA|Prestige|0|96.6|95.9833|48.3|16544188|L4.2 Senior Coed Finals
+16156346|L4.2 Senior Coed|Finals|2|ATA|Oxygen|0.25|94.6167|94.4084|47.4333|16544259|L4.2 Senior Coed Finals
+16156346|L4.2 Senior Coed|Semi-Finals|1|Top Gun MAVA|Prestige|2|94.1333|95.9833|48.0667|16535914|L4.2 Senior Coed Semi-Finals
+16156346|L4.2 Senior Coed|Semi-Finals|2|ATA|Oxygen|1.75|93.7833|94.4084|47.7667|16536032|L4.2 Senior Coed Semi-Finals
+16201001|L4.2 Senior|Finals|1|ICE - Westfield|Super Cell|2|90.2|90.2|46.1|16405107|L4.2 Senior Finals
+16395821|L4.2 Senior Coed|Finals|1|Superstar Athletics|Legends|0|96.7333|96.7333|48.3667||L4.2 Senior Coed Finals
+16395821|L4.2 Senior Coed|Finals|2|Maryland Twisters MoCo|Aftershock 26|1.75|90.9167|90.9167|46.3333||L4.2 Senior Coed Finals
+16431344|L4.2 Senior|Finals|1|Macs Allstar Cheer|MACS SHADOW|0|95.8|95.8|47.9||L4.2 Senior Finals
+16431345|L4.2 Senior - Evaluation|Finals|1|Nor Cal Elite All Stars|Poseidon|0|95.4667|95.4667|47.7333||L4.2 Senior - Evaluation Finals
+16431444|L4.2 Senior|Finals|1|CheerVille Ohio|Two-Face|2.6|93.2667|93.4084|47.9333||L4.2 Senior Finals
+16431444|L4.2 Senior|Semi-Finals|1|CheerVille Ohio|Two-Face|2.5|93.8333|93.4084|48.1667||L4.2 Senior Semi-Finals
+16431444|L4.2 Senior Coed|Finals|1|ICE - PA|Fuego|0.25|96.2833|96.4458|48.2667||L4.2 Senior Coed Finals
+16431444|L4.2 Senior Coed|Semi-Finals|1|ICE - PA|Fuego|0|96.9333|96.4458|48.4667||L4.2 Senior Coed Semi-Finals
+16431446|L4.2 Senior|Finals|1|Northern Elite|Shade|0|96.5333|96.7333|48.2667||L4.2 Senior Finals
+16431446|L4.2 Senior|Finals|2|Cheer Twin Cities|Electric|1.5|89.1|90.675|45.3||L4.2 Senior Finals
+16431446|L4.2 Senior|Prelims|1|Northern Elite|Shade|0|97.3333|96.7333|48.6667||L4.2 Senior Prelims
+16431446|L4.2 Senior|Prelims|2|Cheer Twin Cities|Electric|0|95.4|90.675|47.7||L4.2 Senior Prelims
+16431449|L4.2 Senior|Finals|1|Blue Storm Athletics|TWISTERS|0|95.4|95.4|47.7||L4.2 Senior Finals
+16431449|L4.2 Senior|Finals|2|All Star Tumbling|Lunar Ladies|1.5|89.5667|89.5667|45.5333||L4.2 Senior Finals
+16431450|L4.2 Senior|Finals|1|The Stingray Allstars|UV|0.25|97.2167|97.1084|48.7333||L4.2 Senior Finals
+16431450|L4.2 Senior|Prelims|1|The Stingray Allstars|UV|0.75|96.7833|97.1084|48.7667||L4.2 Senior Prelims
+16431450|L4.2 Senior Coed|Finals|1|The Stingray Allstars|Moonlight|0.75|95.3167|95.5209|48.0333||L4.2 Senior Coed Finals
+16431450|L4.2 Senior Coed|Prelims|1|The Stingray Allstars|Moonlight|0|96.1333|95.5209|48.0667||L4.2 Senior Coed Prelims
+16431451|L4.2 Senior|Finals|1|Pacific Beach Allstars - San Diego|Enchanted|2.75|81.7167|81.7167|42.2333||L4.2 Senior Finals
+16506543|L4.2 Senior|Finals|1|The California All Stars-Mesa|Bliss|0|96.6667|96.6667|48.3333||L4.2 Senior Finals
+16506544|L4.2 Senior|Finals|1|Element All Stars|Eclipse|2.75|92.1167|92.1167|47.4333||L4.2 Senior Finals
+16506544|L4.2 Senior Coed|Finals|1|East Celebrity Elite - Hingham|ICE QUEENS|0|96.8667|96.8667|48.4333||L4.2 Senior Coed Finals
+16506557|L4.2 Senior Coed|Finals|1|Nor Cal Elite All Stars|Poseidon|1.5|95.4333|95.4666|48.4667||L4.2 Senior Coed Finals
+16506557|L4.2 Senior Coed|Prelims|1|Nor Cal Elite All Stars|Poseidon|1.5|95.5667|95.4666|48.5333||L4.2 Senior Coed Prelims
+16506559|L4.2 Senior|Finals|1|Inspire Athletics|Code Blue|1.4|92.4|92.4|46.9||L4.2 Senior Finals
+16156043|L4.2 Senior|Finals|1|ATA Lake Norman|Voltage|1.5|93.3667|91.9875|47.4333|16620991|L4.2 Senior Finals
+16156043|L4.2 Senior|Prelims|1|ATA Lake Norman|Voltage|3.75|87.85|91.9875|45.8|16610744|L4.2 Senior Prelims
+16156043|L4.2 Senior Coed|Finals|1|Cheer Extreme Kernersville|Spotlight|0|97.4667|96.525|48.7333||L4.2 Senior Coed Finals
+16156043|L4.2 Senior Coed|Prelims|1|Cheer Extreme Kernersville|Spotlight|2.5|93.7|96.525|48.1|16609287|L4.2 Senior Coed Prelims
+16156058|L4.2 Senior|Finals|1|Champion Cheer|Lightning|0.25|95.0833|95.0833|47.6667|16620468|L4.2 Senior Finals
+16156058|L4.2 Senior|Finals|2|Spirit Xtreme|Passion|1.5|87.5667|87.5667|44.5333|16620519|L4.2 Senior Finals
+16156075|L4.2 Senior|Finals|1|A-List Athletics|Obsession|0|96.1333|95.8666|48.0667|16620125|L4.2 Senior Finals
+16156075|L4.2 Senior|Finals|2|Woodlands Elite - Albany|Sabotage|2.25|94.2833|94.7083|48.2667|16620279|L4.2 Senior Finals
+16156075|L4.2 Senior|Finals|3|Cheer Sport Sharks-New England|Obsession|0|94.6|94.6|47.3|16619992|L4.2 Senior Finals
+16156075|L4.2 Senior|Semi-Finals|1|Woodlands Elite - Albany|Sabotage|0.75|95.9833|94.7083|48.3667|16608818|L4.2 Senior Semi-Finals
+16156075|L4.2 Senior|Semi-Finals|2|A-List Athletics|Obsession|1|95.0667|95.8666|48.0333|16609042|L4.2 Senior Semi-Finals
+16156075|L4.2 Senior|Semi-Finals|3|Cheer Sport Sharks-New England|Obsession|0|94.6|94.6|47.3|16608605|L4.2 Senior Semi-Finals
+16156114|L4.2 Senior|Finals|1|The Stingray Allstars|UV|0.25|97.15|96.8333|48.7|16617380|L4.2 Senior Finals
+16156114|L4.2 Senior|Prelims|1|The Stingray Allstars|UV|1.25|95.8833|96.8333|48.5667|16586699|L4.2 Senior Prelims
+16156114|L4.2 Senior Coed|Finals|1|ATA|Oxygen|0|96.0667|95.3167|48.0333|16617466|L4.2 Senior Coed Finals
+16156114|L4.2 Senior Coed|Finals|2|The Stingray Allstars|Moonlight|1.25|94.95|94.8792|48.1|16617674|L4.2 Senior Coed Finals
+16156114|L4.2 Senior Coed|Finals|3|Cheer Athletics Emerald Coast|Sea4|2.75|89.7167|88.3292|46.2333|16617600|L4.2 Senior Coed Finals
+16156114|L4.2 Senior Coed|Prelims|1|The Stingray Allstars|Moonlight|1|94.6667|94.8792|47.8333|16588016|L4.2 Senior Coed Prelims
+16156114|L4.2 Senior Coed|Prelims|2|ATA|Oxygen|1|93.0667|95.3167|47.0333|16587016|L4.2 Senior Coed Prelims
+16156114|L4.2 Senior Coed|Prelims|3|Cheer Athletics Emerald Coast|Sea4|5.5|84.1667|88.3292|44.8333|16587670|L4.2 Senior Coed Prelims
+16156186|L4.2 Senior|Finals|1|Woodlands Elite - Katy|Miss Militia|0.25|94.75|94.3958|47.5|16621664|L4.2 Senior Finals
+16156186|L4.2 Senior|Finals|2|Woodlands Elite - Houston|Rangers|3.25|88.4833|88.55|45.8667|16621651|L4.2 Senior Finals
+16156186|L4.2 Senior|Prelims|1|Woodlands Elite - Katy|Miss Militia|1|93.3333|94.3958|47.1667|16609954|L4.2 Senior Prelims
+16156186|L4.2 Senior|Prelims|2|Woodlands Elite - Houston|Rangers|2.25|88.75|88.55|45.5|16609271|L4.2 Senior Prelims
+16156186|L4.2 Senior Coed|Finals|1|Prodigy All Stars|Blue42|0.75|94.1167|94.2042|47.4333|16621687|L4.2 Senior Coed Finals
+16156186|L4.2 Senior Coed|Finals|2|Woodlands Elite - Humble|Blue Angels|3.05|88.75|89.2125|45.9|16621728|L4.2 Senior Coed Finals
+16156186|L4.2 Senior Coed|Prelims|1|Prodigy All Stars|Blue42|0|94.4667|94.2042|47.2333|16611607|L4.2 Senior Coed Prelims
+16156186|L4.2 Senior Coed|Prelims|2|Woodlands Elite - Humble|Blue Angels|2|90.6|89.2125|46.3|16613670|L4.2 Senior Coed Prelims
+16156285|L4.2 Senior|Finals|1|World Cup|Electra|0.25|95.6833|95.7958|47.9667|16617066|L4.2 Senior Finals
+16156285|L4.2 Senior|Finals|2|The Stingray Allstars|Bad & Boujee|0|96.0667|94.0542|48.0333|16617033|L4.2 Senior Finals
+16156285|L4.2 Senior|Prelims|1|World Cup|Electra|0|96.1333|95.7958|48.0667|16598271|L4.2 Senior Prelims
+16156285|L4.2 Senior|Prelims|2|The Stingray Allstars|Bad & Boujee|3.25|88.0167|94.0542|45.6333|16597934|L4.2 Senior Prelims
+16156305|L4.2 Senior|Finals|1|Northern Elite|Shade|0|97.7333|97.7|48.8667|16619811|L4.2 Senior Finals
+16156305|L4.2 Senior|Finals|1|Northern Elite|Shade|0|97.7333|97.7|48.8667|16619811|L4.2 Senior Finals
+16156305|L4.2 Senior|Finals|2|ICE - Naperville|H20|0.25|96.6167|96.1667|48.4333|16620019|L4.2 Senior Finals
+16156305|L4.2 Senior|Finals|2|ICE - Naperville|H20|0.25|96.6167|96.1667|48.4333|16620019|L4.2 Senior Finals
+16156305|L4.2 Senior|Finals|3|ICE - East Dundee|DRIP|1.5|93.3667|93.6209|47.4333||L4.2 Senior Finals
+16156305|L4.2 Senior|Finals|3|ICE - East Dundee|DRIP|1.5|93.3667|93.6209|47.4333||L4.2 Senior Finals
+16156305|L4.2 Senior|Semi-Finals|1|Northern Elite|Shade|0|97.6|97.7|48.8|16607288|L4.2 Senior Semi-Finals
+16156305|L4.2 Senior|Semi-Finals|2|ICE - Naperville|H20|1.25|94.8167|96.1667|48.0333||L4.2 Senior Semi-Finals
+16156305|L4.2 Senior|Semi-Finals|3|ICE - East Dundee|DRIP|0.75|94.3833|93.6209|47.5667|16607500|L4.2 Senior Semi-Finals
+16156305|L4.2 Senior Coed|Finals|1|Platinum Athletics|Black Ice|2.5|94.2333|94.9458|48.3667|16620078|L4.2 Senior Coed Finals
+16156305|L4.2 Senior Coed|Finals|1|Platinum Athletics|Black Ice|2.5|94.2333|94.9458|48.3667|16620078|L4.2 Senior Coed Finals
+16156305|L4.2 Senior Coed|Semi-Finals|1|Platinum Athletics|Black Ice|0.25|97.0833|94.9458|48.6667|16608157|L4.2 Senior Coed Semi-Finals
+16156306|L4.2 Senior|Finals|1|Macs Allstar Cheer|MACS SHADOW|1.5|93.5667|93.5667|47.5333|16591779|L4.2 Senior Finals
+16156325|L4.2 Senior|Finals|1|Dakota Spirit|Magnum|0.25|98.2833|98.2792|49.2667|16621647|L4.2 Senior Finals
+16156325|L4.2 Senior|Finals|2|The Cheer Pitt KC|Neon|0|97.6667|97.5334|48.8333|16621629|L4.2 Senior Finals
+16156325|L4.2 Senior|Finals|3|SoCo Intensity|Ice|1.5|94.4333|93.7333|47.9667||L4.2 Senior Finals
+16156325|L4.2 Senior|Semi-Finals|1|Dakota Spirit|Magnum|0|98.2667|98.2792|49.1333|16614770|L4.2 Senior Semi-Finals
+16156325|L4.2 Senior|Semi-Finals|2|The Cheer Pitt KC|Neon|0|97.1333|97.5334|48.5667|16614809|L4.2 Senior Semi-Finals
+16156325|L4.2 Senior|Semi-Finals|3|SoCo Intensity|Ice|2.5|91.6333|93.7333|47.0667|16614789|L4.2 Senior Semi-Finals
+16156325|L4.2 Senior Coed|Finals|1|Cheer Extreme - Raleigh|LV|0|97.5333|96.7667|48.7667|16621567|L4.2 Senior Coed Finals
+16156325|L4.2 Senior Coed|Finals|2|Gold Medal Gems|Chrome|0.25|95.8833|95.3292|48.0667|16621597|L4.2 Senior Coed Finals
+16156325|L4.2 Senior Coed|Semi-Finals|1|Cheer Extreme - Raleigh|LV|2|94.4667|96.7667|48.2333|16614738|L4.2 Senior Coed Semi-Finals
+16156325|L4.2 Senior Coed|Semi-Finals|2|Gold Medal Gems|Chrome|1|93.6667|95.3292|47.3333|16614639|L4.2 Senior Coed Semi-Finals
+16156327|L4.2 Senior|Finals|1|Brandon All-Stars|Bombshells|0.15|97.1167|96.825|48.6333|16619118|L4.2 Senior Finals
+16156327|L4.2 Senior|Finals|2|Top Gun All Stars|Saviors|0|97.3333|96.6791|48.6667|16619038|L4.2 Senior Finals
+16156327|L4.2 Senior|Prelims|1|Brandon All-Stars|Bombshells|0.25|95.95|96.825|48.1|16603179|L4.2 Senior Prelims
+16156327|L4.2 Senior|Prelims|2|Top Gun All Stars|Saviors|0.75|94.7167|96.6791|47.7333|16606921|L4.2 Senior Prelims
+16506565|L4.2 Senior|Finals|1|Perfect 10 Heat|Blackout|0|95.1333|95.1333|47.5667||L4.2 Senior Finals
+16506566|L4.2 Senior|Finals|1|Capital Cheer|Tango|2|91.9333|91.9333|46.9667||L4.2 Senior Finals
+16506568|L4.2 Senior|Finals|1|Blue Storm Athletics|TWISTERS|0|95.8667|95.8667|47.9333||L4.2 Senior Finals
+16506568|L4.2 Senior|Finals|2|Premier All Stars|Senior Pink|2|90.9333|90.9333|46.4667||L4.2 Senior Finals
+16506568|L4.2 Senior Coed|Finals|1|Superstar Athletics|Legends|0.25|93.6167|93.6167|46.9333||L4.2 Senior Coed Finals
+16506568|L4.2 Senior Coed|Finals|2|Ohio Cheer Explosion|Nitro|0.25|93.2167|93.2167|46.7333||L4.2 Senior Coed Finals

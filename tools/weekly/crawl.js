@@ -4,7 +4,7 @@
 // 5) return dumpText() as the tool result: it is too big for the chat, so it is saved to /tmp/claude-tool-results/*.txt
 //    (the pane does not save downloads). Split it with tools/weekly/extract.py.
 window.API='https://tv-admin.varsity.com/api/experiences/web/event-hub/';
-window.BAD=/Rec |Novice|PREP|Prep|D2|U12|U16|U18|International|Tiny|Mini|Exhibition|Evaluation|CheerABILITIES|Limited|Show Cheer|Varsity|Junior High|\bL\d\.\d\b|Rec\b|Dance|Pom|Hip Hop|Jazz|Lyrical/;
+window.BAD=/Rec |Novice|PREP|Prep|D2|U12|U16|U18|International|Tiny|Mini|Exhibition|Evaluation|CheerABILITIES|Limited|Show Cheer|Varsity|Junior High|\bL[123]\.\d\b|Rec\b|Dance|Pom|Hip Hop|Jazz|Lyrical/;
 window.cellText=(row,key)=>{const c=row.cells.find(c=>c.key===key); if(!c) return ['',''];const d=c.data||{}; return [d.text||'',d.subText||''];};
 window.listEvents=async function(months){
   const meta={};

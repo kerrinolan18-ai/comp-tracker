@@ -56,7 +56,7 @@
 "gap": 0.51,
 "n_scored": 8,
 "n_unscored": 6,
-"n_passing": 1,
+"n_passing": 0,
 "status": "ok",
 "note": ""
 },
@@ -74,7 +74,7 @@
 "gap": null,
 "n_scored": 8,
 "n_unscored": 6,
-"n_passing": 1,
+"n_passing": 0,
 "status": "needs other divisions",
 "note": "Full Paid at NCA goes to the two top-scoring D1 Youth teams across every Youth division; their scores at NCA are not loaded yet."
 },
