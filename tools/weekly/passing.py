@@ -10,7 +10,7 @@ A team is tagged "Likely to pass" (amber; stays in every list, left out of bid c
  (b) it won a national title in 2025-26 (1st in its division's final round at JAMfest Cheer Super Nationals,
      CHEERSPORT Nationals or NCA All-Star Nationals) and did not compete at The Summit or The Youth Summit.
      Matched on the same program and the same team name only (no renamed-team guesses).
- (c) a program rule or a team Kerri named (PROGRAM_RULES, TEAM_RULES below).
+ (c) a program rule or a team Kerri named (PROGRAM_RULES below). Teams Kerri named whose passing is only a past pattern (TEAM_RULES) count as 'lastyear': they stay in the race for every bid (Dec 15, 2026: "I don't KNOW that Cheer Athletics Denver doesn't take their teams").
 Teams already holding a Summit or Youth Summit bid are never flagged (rules a and b).
 
 Inputs: data-raw/bids/varsity_bids_*.csv (all weeks), data-raw/varsity_2627_raw.txt + events_2627.txt,
@@ -200,7 +200,7 @@ def reason_for(r):
 def info_for(r):
     """(reason, kind, rank). kind 'program' = a program rule or team Kerri named: out of the laps, listed in the heat."""
     pn, tn = n(r.get('program')), n(r.get('team'))
-    if (pn, tn) in TEAM_RULES: return (TEAM_RULES[(pn, tn)], 'program', 0)
+    if (pn, tn) in TEAM_RULES: return (TEAM_RULES[(pn, tn)], 'lastyear', 0)   # a past pattern, not known for this season
     pr = PROGRAM_RULES.get(pn)
     div = r.get('division') or r.get('group') or r.get('div_2526') or ''
     if pr and (pr[0] != 'youth' or youth(div) or r.get('tab') == 'Y2K'): return (pr[1], 'program', 0)
