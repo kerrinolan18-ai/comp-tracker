@@ -51,6 +51,7 @@
       if(!ev.ids.length){say('Live: event not listed yet');busy=false;return schedule(300000)}
       let lines=[];for(const id of ev.ids)lines.push(...await crawl(id));
       if(!lines.length){say('Live: no scores yet');busy=false;return schedule(300000)}
+      lines.sort();   // requests finish in any order; a fixed order keeps tied teams in the same place every run
       const files={};
       for(const f of ['live.py','race_lib.py','bid_odds.py'])files['tools/weekly/'+f]=await text('tools/weekly/'+f);
       for(const f of ['competitions','bidfield','bidinfo','manual','teams','last_season','bids','bidlines','race','season','results_2627','profiles'])try{files['data/'+f+'.json']=await text('data/'+f+'.json')}catch(e){}

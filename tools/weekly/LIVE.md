@@ -53,3 +53,10 @@ passing.py writes `pass_kind` and `pass_rank` on each flagged row (bidfield, com
 - Any team scoring below a `type`, `lastyear` or flagged team in the same race (same level at The Summit, any level in the Youth race, the division at nationals) shows "Behind <team>, who may pass" (heat rows, list rows, and the lap note row for a level's top team).
 race_lib.exclusions still exists but is not called; `excl` is {} in race rows. The old "Add back" list was removed.
 Also this day: L4.2 is its own Summit level (the pull filter and update.py no longer drop it); only L6 Junior is Summit-eligible.
+
+## Live scores straight from the phone (Kerri, Dec 16, 2026)
+- `js/livedirect.js` (+ `js/livedirect_worker.js`): on a comp weekend the page pulls the event from Varsity itself (CORS allows the site), runs `tools/weekly/live.py` unchanged in Pyodide (numpy, from cdn.jsdelivr.net) in a Web Worker, and calls `dash._setLive(rows)` (shim.js). Same Python as the hourly check, so the results match.
+- On automatically for Champs days (Dec 19-20, 2026, Pacific). `?direct=champs` forces it, `?direct=test` uses test/config.json (test page weekend), `?direct=off` disables it. It re-runs every 2 minutes while the page is visible; on any failure the page shows "Live: using hourly update" and keeps data/live.json (shim.js ignores an hourly file older than the direct result).
+- It fetches `tools/weekly/*.py`, `data/*.json` and every file listed in `data-raw/bids/index.json`: **add each new weekly bid CSV name to index.json**. Update the same lists in livedirect.js if live.py starts reading another data file.
+- Test Dec 16, 2026 (built-in browser, test page): about 25 seconds from load to result; same teams and scores as the hourly file for all five tabs (only the order of tied teams differed, fixed by sorting the crawl lines). Not yet timed on a phone.
+- Hourly scheduled task stays on as the fallback. Scoring PDF links are not available in direct mode (pdfs.txt); the hourly file has them.
