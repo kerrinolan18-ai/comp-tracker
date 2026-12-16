@@ -39,8 +39,10 @@
     .then(()=>{for(const k in calcCache)delete calcCache[k];runAll()});
   // live comp weekends: data/live.json is optional and checked every 2 minutes while a competition is in progress
   const liveSrc=(document.querySelector('meta[name="live-src"]')||{}).content||'data/live.json';let liveSig='',liveT=0;
+  let directMax=0;   // newest 'updated' time of a live result the page calculated itself (js/livedirect.js); an older hourly file must not replace it
+  window.dash._setLive=rows=>{if(!Array.isArray(rows))return;directMax=Math.max(0,...rows.map(r=>Date.parse(r.updated)||0));liveSig=JSON.stringify(rows);store.live=rows;run('comp')};
   function loadLive(){clearTimeout(liveT);fetch(liveSrc+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(x=>{const rows=x?rowsOf(x):null;const sig=JSON.stringify(rows);
-      if(Array.isArray(rows)&&sig!==liveSig){liveSig=sig;store.live=rows;run('comp')}
+      if(Array.isArray(rows)&&sig!==liveSig&&Math.max(0,...rows.map(r=>Date.parse(r.updated)||0))>=directMax){liveSig=sig;store.live=rows;run('comp')}
       const going=Array.isArray(rows)&&rows.some(r=>r.status!=='final'||Date.now()-Date.parse(r.updated)<36e5*6);
       if(going)liveT=setTimeout(loadLive,120000)}).catch(()=>{})}
   loadLive();
