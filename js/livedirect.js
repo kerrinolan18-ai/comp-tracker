@@ -23,7 +23,7 @@
       for(let off=0;off<400;off+=20){const j=await jget('https://tv-admin.varsity.com/api/experiences/web/results/tab/'+month+'?site_id=20&version=1.33.2&offset='+off);if(!j)break;let n=0;
         const walk=o=>{if(!o||typeof o!=='object')return;if(Array.isArray(o))return o.forEach(walk);if(o.type==='card:event'&&o.id){n++;const lp=o.label1Parts||{};meta[o.id.replace('results-','')]={title:o.title||'',start:lp.startDateTime||'',end:lp.endDateTime||''}}Object.values(o).forEach(walk)};walk(j);if(!n)break}
       found=Object.keys(meta).filter(id=>/champs|all star championships/i.test(meta[id].title)&&/grand nationals/i.test(meta[id].title)&&/2026-12-(19|20)/.test(meta[id].start));
-    }else found=ids;
+    }else{found=ids;try{for(const l of (await text('data-raw/events_2627.txt')).split('\n')){const p=l.split('|');if(ids.includes(p[0]))meta[p[0]]={title:p[1],start:p[2],end:p[3]}}}catch(e){}}
     return {ids:found,meta};
   }
   async function crawl(eid){
