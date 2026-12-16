@@ -43,3 +43,13 @@ as a stand-in (locked in `test/config.json` once picked). Test page: https://ker
 
 ## Bid race on comp weekend (Dec 11, 2026)
 live.py also writes `bids.race` for each entry (same shape as data/race.json, from the same simulation): once Day 1 posts, the Bid race shows Day 1 scores on the LAP medals, heats and lists, the dashboard's video and score-sheet icons on each row, and a Day 2 score ladder. After the Monday reveal (and live.json reset), race.json's `awarded` list shows the bids actually awarded.
+
+## Likely-to-pass teams in the Bid race (Kerri, Dec 15, 2026)
+passing.py writes `pass_kind` and `pass_rank` on each flagged row (bidfield, competitions, teams, last_season):
+- `type`: outscored a bid winner this season, so it passed on that bid type (`pass_rank` 1 Wild Card, 2 At-Large, 3 Partial-Paid, 4 Full Paid; highest wins). Tag "Passed on <type>".
+  It stays in the race, but only for bids above the one it passed on (alloc functions read `pr`).
+- `lastyear`: won a 2025-26 national title and skipped the year-end event; nothing known this season. Tag "Passed last year". Stays in the race for every bid.
+- `program`: a program rule or a team Kerri named. Tag "Likely to pass". Left out of the laps, bids and chances; shown in the level heat only.
+`type` and `lastyear` teams carry an Exclude button (laps note row and heat row). `excl` in each race row holds the recalculated chances, levels and lap order with that team taken out
+(every combination when 3 or fewer such teams, otherwise one at a time). The old "Add back" list was removed.
+Also this day: L4.2 is its own Summit level (the pull filter and update.py no longer drop it); only L6 Junior is Summit-eligible.

@@ -41,7 +41,7 @@ def build_field(tab, comp):
             m = B.our_manual(ot)
             if m: avg, n, how, nonv = float(np.mean(m)), len(m), 'tsn', True
         out.append(dict(id=f['id'], ent=B.BFENT.get(f['id']), program=f['program'], team=f['team'], division=f['division'], lv=f['lv'],
-                        youth=f['youth'], h=f['h'], passing=f['passing'], ours_tab=ot, show=avg, how=how, n=n, nonv=nonv))
+                        youth=f['youth'], h=f['h'], passing=f['passing'], pk=f.get('pk', ''), pr=f.get('pr', 0), preason=f.get('preason', ''), ours_tab=ot, show=avg, how=how, n=n, nonv=nonv))
     return out
 
 
@@ -133,24 +133,12 @@ def run_pool(kind, field, alloc, tabs_in, rng_seed):
         sub = S[:, :NSIM_LAD]
         scores = (99, 98, 97, 96, 95) if kind != 'youth_gn' else (98, 97, 96, 95, 94)
         lads[t] = R.ladder(active, sub, alloc, ui, scores)
-    # likely-to-pass teams added back: every subset when there are 3 or fewer, else one at a time
+    # teams that may have passed (this season on a bid type, or last season): stay in the race; each can be excluded to see who gets their bids
     P = [f for f in field if f['passing']]
-    subsets = [c for r in range(1, len(P) + 1) for c in itertools.combinations(P, r)] if len(P) <= 3 else [(p,) for p in P]
-    addback = {}
-    for sub in subsets:
-        fl = active + list(sub)
-        rng2 = np.random.default_rng(rng_seed + 1)
-        S2 = draws(fl, rng2, NSIM_ADD)
-        per2, lvp2, lv22, _ = R.counts(fl, S2, alloc)
-        rows2 = R.team_rows(fl, per2, NSIM_ADD)
-        key = '+'.join(sorted(f['id'] for f in sub))
-        addback[key] = dict(add=[f['id'] for f in sub], teams=[{k: r[k] for k in ('id', 'fp', 'pp', 'al', 'any')} for r in rows2])
-        if kind == 'summit_gn':
-            lv2b, _, _ = R.laps(fl, lvp2, lv22, NSIM_ADD)
-            addback[key]['levels'] = [{k: L[k] for k in ('lv', 'p_paid', 'p_two')} for L in lv2b]
+    excl = R.exclusions(active, S, alloc, kind, NSIM_ADD)
     passing = [dict(id=f['id'], ent=f['ent'], program=f['program'], team=f['team'], division=f['division'], lv=f['lv'], show=f['show'], how=f['how'],
-                    reason=BFPASS.get(f['id'], '')) for f in P]
-    return dict(teams=teams, levels=levels, lap1=lap1, lap2=lap2, ladders=lads, addback=addback, passing=passing)
+                    reason=f.get('preason') or BFPASS.get(f['id'], '')) for f in P]
+    return dict(teams=teams, levels=levels, lap1=lap1, lap2=lap2, ladders=lads, addback={}, excl=excl, passing=passing)
 
 
 def awarded_for(comp):
@@ -194,7 +182,7 @@ for comp in comps:
                              ours=dict(any=me['any'], fp=me['fp'], pp=me['pp'], al=me['al']) if me else None,
                              n_scored=sum(1 for f in field if not f['passing'] and f['show'] is not None), n_field=sum(1 for f in field if not f['passing']),
                              path=path, ladder=res['ladders'].get(t, []), teams=res['teams'], levels=res['levels'], lap1=res['lap1'], lap2=res['lap2'],
-                             passing=res['passing'], addback=res['addback'], awarded=awarded_for(comp)))
+                             passing=res['passing'], addback={}, excl=res['excl'], awarded=awarded_for(comp)))
             print(t, comp, kind, me and (me['any'], me['fp'], me['pp'], me['al']))
 # One set of numbers everywhere: Grand Nationals chances in out_bids (At a Glance, bid tiles) come from the shared race run
 # (it scores every San Marcos team in the field with its TSN average, as the race does); nationals keep bid_odds' figures,

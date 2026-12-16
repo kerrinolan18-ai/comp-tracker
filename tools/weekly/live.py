@@ -211,21 +211,24 @@ def bid_live(e, us_k):
     for _k, _h in VHOLD.get(pool, {}).items(): holds[_k] = max(holds.get(_k, 0), _h)
     field = []
     seen = set()
+    bfp = {(nz(r['program']), ncore(r['team'])): r for r in BF if r['tab'] == e['tab'] and r['comp'] == e['comp']}
     for k in res:
         if k[0] != str(e['eid']) or not eligible(k[1]): continue
         st = team_state(k)
         if 'final' not in st and 'd1' not in st: continue
         seen.add((k[2], k[3]))
-        field.append(dict(id='|'.join(k[1:]), ours=(k == us_k), lv=level(k[1]), h=holds.get((k[2], k[3]), 0), st=st, program=st['program'], team=st['team'], division=k[1]))
+        pk, pr, pre = pass_info(bfp.get((k[2], k[3])))
+        field.append(dict(id='|'.join(k[1:]), ours=(k == us_k), lv=level(k[1]), h=holds.get((k[2], k[3]), 0), st=st, program=st['program'], team=st['team'], division=k[1], pk=pk, pr=pr, preason=pre))
     unposted = 0
     if e.get('field') == 'bidfield':
         for r in BF:
             if r['tab'] != e['tab'] or r['comp'] != e['comp']: continue
-            if (nz(r['program']), ncore(r['team'])) in seen or r.get('passing'): continue
-            unposted += 1
+            if (nz(r['program']), ncore(r['team'])) in seen: continue
+            pk, pr, pre = pass_info(r)
+            if pk != 'program': unposted += 1
             avg = r.get('avg_2627')
             field.append(dict(id=r['key'], ours=bool(r.get('ours')), lv=r.get('group') or level(r['division']), h=max(RANK.get(r.get('holds') or '', 0), holds.get((nz(r['program']), ncore(r['team'])), 0)),
-                              st=dict(proj=avg, sd=1.4 if avg is not None else 1.0), program=r['program'], team=r['team'], division=r['division']))
+                              st=dict(proj=avg, sd=1.4 if avg is not None else 1.0), program=r['program'], team=r['team'], division=r['division'], pk=pk, pr=pr, preason=pre))
     if not any(f['ours'] for f in field): return None
     S = np.zeros((len(field), NSIM))
     lv_avgs = collections.defaultdict(list)
@@ -240,10 +243,14 @@ def bid_live(e, us_k):
         else:
             xs = lv_avgs.get(f['lv']) or [x for v in lv_avgs.values() for x in v] or [94.0]
             S[i] = rng.normal(np.mean(xs), max(np.std(xs), 0.8), NSIM)
+    # teams a program rule says won't go (Kerri's rules): listed in the heat, kept out of the laps, bids and chances
+    keep = [i for i, f in enumerate(field) if f.get('pk') != 'program']
+    prog = [field[i] for i in range(len(field)) if i not in keep]
+    field = [field[i] for i in keep]; S = S[keep]
     got = collections.Counter()
     ui = next(i for i, f in enumerate(field) if f['ours'])
     for j in range(NSIM):
-        teams = [dict(id=f['id'], lv=f['lv'], h=f['h'], s=float(S[i, j])) for i, f in enumerate(field)]
+        teams = [dict(id=f['id'], lv=f['lv'], h=f['h'], pr=f.get('pr', 0), s=float(S[i, j])) for i, f in enumerate(field)]
         g = alloc(teams).get(field[ui]['id'])
         if g: got[g] += 1
     probs = {b: round(c / NSIM, 3) for b, c in got.items()}
@@ -267,20 +274,25 @@ def bid_live(e, us_k):
         if sc is None and 'd1' in st: sc = W1 * st['d1']['ps'] + (1 - W1) * (st['d1']['ps'] + D2_BASE + D2_DED * st['d1']['ded'])
         if sc is None: sc = st.get('proj')
         if sc is not None: byid[f['id']] = (f, sc)
-    g = alloc([dict(id=i, lv=f['lv'], h=f['h'], s=float(sc)) for i, (f, sc) in byid.items()])
+    g = alloc([dict(id=i, lv=f['lv'], h=f['h'], pr=f.get('pr', 0), s=float(sc)) for i, (f, sc) in byid.items()])
     projected = [dict(program=byid[i][0]['program'], team=byid[i][0]['team'], division=byid[i][0]['division'], ours=byid[i][0]['ours'],
                       bid=b, score=round(byid[i][1], 2), how=('final' if 'final' in byid[i][0]['st'] else ('day1' if 'd1' in byid[i][0]['st'] else 'avg')))
                  for i, b in g.items()]
     projected.sort(key=lambda r: (-RANK.get(r['bid'], 0), -r['score']))
-    race = race_live(e, field, S, alloc, ui, pool)
+    race = race_live(e, field, S, alloc, ui, pool, prog)
     return dict(pool=pool, probs=probs, field=len(field), unposted=unposted, rows=rows, projected=projected, race=race)
 
-def race_live(e, field, S, alloc, ui, pool):
+def pass_info(r):
+    """(kind, passed-bid rank, reason) from a bidfield row: kind 'program' (out of the laps), 'type' (passed on a bid this season: only higher bids), 'lastyear' (skipped the year-end event last season; every bid)."""
+    if not r or not r.get('passing'): return '', 0, ''
+    k = r.get('pass_kind') or 'program'
+    return k, (int(r.get('pass_rank') or 0) if k == 'type' else 0), r['passing']
+
+def race_live(e, field, S, alloc, ui, pool, prog=()):
     """The Bid race page's data on a comp weekend, from the same simulation as the probabilities above.
     show = final event score, else the Day 1 performance score, else season average. d1 = the posted Day 1 breakdown."""
     bfent = {(nz(r['program']), ncore(r['team'])): r for r in BF if r['tab'] == e['tab'] and r['comp'] == e['comp']}
-    rf = []
-    for f in field:
+    def mk(f):
         st = f['st']; b = bfent.get((nz(f['program']), ncore(f['team'])), {})
         if 'final' in st: show, how = st['final'], 'final'
         elif 'd1' in st: show, how = st['d1']['ps'], 'day1'   # Kerri, Dec 11: once Day 1 posts, the race shows Day 1 scores
@@ -292,9 +304,10 @@ def race_live(e, field, S, alloc, ui, pool):
             raw = x.get('raw') if x.get('raw') is not None else (x['ps'] + x['ded']) * (0.46 if div46 else 0.5)
             return dict(ps=round(x['ps'], 2), ded=round(x['ded'], 2), raw=round(raw, 2), rank=x.get('rank'), video=x.get('video', ''))
         d1 = sheet(st.get('d1')); d2 = sheet(st.get('d2'))   # Day 2 too (Kerri, Dec 13, 2026: Day 2 scores, videos and score sheets in the race)
-        rf.append(dict(id=f['id'], ent=b.get('ent') or card_key(e['tab'], f['program'], f['team']), program=f['program'], team=f['team'], division=f['division'], lv=f['lv'], h=f['h'],
-                       passing=bool(b.get('passing')), ours_tab=(e['tab'] if f['ours'] else None), show=show, how=how, n=0,
-                       video=(d1 or {}).get('video') or st.get('video', ''), d1=d1, d2=d2, final=st.get('final'), w1=W1))
+        return dict(id=f['id'], ent=b.get('ent') or card_key(e['tab'], f['program'], f['team']), program=f['program'], team=f['team'], division=f['division'], lv=f['lv'], h=f['h'],
+                       passing=False, pk=f.get('pk', ''), pr=f.get('pr', 0), preason=f.get('preason', ''), ours_tab=(e['tab'] if f['ours'] else None), show=show, how=how, n=0,
+                       video=(d1 or {}).get('video') or st.get('video', ''), d1=d1, d2=d2, final=st.get('final'), w1=W1)
+    rf = [mk(f) for f in field]
     per, lvp, lv2, _ = RL.counts(rf, S, alloc)
     teams = RL.team_rows(rf, per, S.shape[1])
     kind = 'youth_gn' if pool == 'youth' else ('summit_gn' if e['comp'] != 'NCA' else 'nat')
@@ -308,7 +321,8 @@ def race_live(e, field, S, alloc, ui, pool):
     me = next(t for t in teams if t['id'] == us['id'])
     return dict(kind=kind, our_id=us['id'], our_lv=us['lv'], our_show=None if us['show'] is None else round(us['show'], 2), our_how=us['how'],
                 our_holds=RL.HOLDNAME.get(us['h'], ''), ours=dict(any=me['any'], fp=me['fp'], pp=me['pp'], al=me['al']),
-                ladder=lad, teams=teams, levels=levels, lap1=lap1, lap2=lap2, passing=[], addback={}, n_field=len(rf),
+                ladder=lad, teams=teams, levels=levels, lap1=lap1, lap2=lap2, addback={}, n_field=len(rf),
+                passing=[dict(x, reason=x.get('preason', '')) for x in (mk(f) for f in prog)], excl=RL.exclusions(rf, S, alloc, kind, 3000),
                 n_scored=sum(1 for f in rf if f['show'] is not None))
 
 OUTROWS = []

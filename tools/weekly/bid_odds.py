@@ -93,7 +93,7 @@ def alloc_summit_gn(teams, fp=3, al=8):
     def give(n,maxhold,label):
         nonlocal used
         while n>0:
-            elig=[t for t in teams if t['id'] not in got and t['h']<maxhold]
+            elig=[t for t in teams if t['id'] not in got and t['h']<maxhold and t.get('pr',0)<(4 if label=='Full Paid' else 2)]   # a team that passed on a bid type can only take a higher one
             if not elig: break
             cand={}
             for t in elig:
@@ -113,10 +113,10 @@ def alloc_youth_gn(teams, pp=1, al=3):
     n=pp
     for t in order:
         if n==0: break
-        if t['h']<3: got[t['id']]='Partial-Paid'; n-=1
+        if t['h']<3 and t.get('pr',0)<3: got[t['id']]='Partial-Paid'; n-=1
     n=al; last=None
     for t in order:
-        if t['id'] in got or t['h']>=1: continue
+        if t['id'] in got or t['h']>=1 or t.get('pr',0)>=2: continue
         if n==0 and (last is None or t['s']!=last): break
         got[t['id']]='At-Large'; n=max(0,n-1); last=t['s']
     return got
@@ -125,7 +125,7 @@ def alloc_nationals_div(teams):
     got={}
     order=sorted(teams,key=lambda t:-t['s'])
     for pos,t in enumerate(order[:3]):
-        if t['h']<1: got[t['id']]='At-Large'; break
+        if t['h']<1 and t.get('pr',0)<2: got[t['id']]='At-Large'; break
     return got
 EVTYPE={('CHAMPS','summit'):alloc_summit_gn,('CHAMPS','youth'):alloc_youth_gn,('NCA','summit'):alloc_nationals_div,('NCA','youth'):alloc_nationals_div}
 AVAIL={('CHAMPS','summit'):[('Full Paid',3),('At-Large',8)],('CHAMPS','youth'):[('Partial-Paid',1),('At-Large',3)],
@@ -141,7 +141,7 @@ def field(tab,comp):
             xs=[PROG_TSN[nz(r['team'])][0]];hi=xs[0];nonv_t=True
         lv=level(r['division']) or r.get('group')
         out.append(dict(id=r['key'],ours=bool(r['ours']),program=r['program'],team=r['team'],division=r['division'],lv=lv,
-                        youth='Youth' in r['division'],h=RANK.get(r.get('holds') or '',0),passing=bool(r.get('passing')),nonv=nonv_t,
+                        youth='Youth' in r['division'],h=RANK.get(r.get('holds') or '',0),passing=bool(r.get('passing')) and r.get('pass_kind','program')=='program',pk=(r.get('pass_kind') or '') if r.get('passing') else '',preason=r.get('passing') or '',pr=int(r.get('pass_rank') or 0) if r.get('passing') and r.get('pass_kind')=='type' else 0,nonv=nonv_t,
                         n=len(xs),avg=float(np.mean(xs)) if xs else None,high=hi))
     return out
 
@@ -178,7 +178,7 @@ for tab,(div,lv) in OUR.items():
                                avg_2627=None if f['avg'] is None else round(f['avg'],4),n_2627=f['n'],high_2627=f['high'],ours=f['ours'],nonv=f['nonv']))
         # ---- bid lines (deterministic, current averages) ----
         for pas in (True,False):
-            pool=[dict(id=f['id'],lv=f['lv'],s=f['avg'],h=f['h']) for f in scored if (pas or not f['passing'])]
+            pool=[dict(id=f['id'],lv=f['lv'],s=f['avg'],h=f['h'],pr=f.get('pr',0)) for f in scored if (pas or not f['passing'])]
             uspool=dict(id=us['id'],lv=us['lv'],h=0)
             types=[b for b,_ in AVAIL[(comp,kind)]]
             res={}
@@ -195,7 +195,7 @@ for tab,(div,lv) in OUR.items():
             ln=with_p.get(b); ln2=wo_p.get(b)
             if ln is not None and ln<=80.01: ln=None
             if len(scored)<max(3,0.25*(len(scored)+len(unscored))): ln=None; ln2=None
-            g0=alloc([dict(id=f['id'],lv=f['lv'],s=f['avg'],h=f['h']) for f in scored])
+            g0=alloc([dict(id=f['id'],lv=f['lv'],s=f['avg'],h=f['h'],pr=f.get('pr',0)) for f in scored])
             holder=[f for f in scored if g0.get(f['id'])==b]
             setby=(holder[-1]['program']+' · '+holder[-1]['team']) if (holder and ln is not None) else ''
             setby_ent=(BFENT.get(holder[-1]['id']) if (holder and ln is not None) else None)
@@ -242,7 +242,7 @@ for tab,(div,lv) in OUR.items():
         divids={f['id'] for f in F}
         cnt=collections.Counter()
         for s in range(NSIM):
-            teams=[dict(id=f['id'],lv=f['lv'],s=D[s,j],h=f['h']) for j,f in enumerate(pool)]
+            teams=[dict(id=f['id'],lv=f['lv'],s=D[s,j],h=f['h'],pr=f.get('pr',0)) for j,f in enumerate(pool)]
             if ycomp:
                 top=sorted([t for t in teams if t['h']<4],key=lambda t:-t['s'])[:2]
                 fpids={t['id'] for t in top}

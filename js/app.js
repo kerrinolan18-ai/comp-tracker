@@ -767,11 +767,11 @@ function liveView(e,tab,mode,sec,r){
   liveBanner(e,r,RC?(RC.final&&!RC.day1&&!RC.wait?'final':(RC.final?'day2':(RC.day1?'day1':'predicted'))):null);if(r.status==='predicted')return false;
   if(mode==='division')liveDivision(e,tab,r);else if(r.bids&&r.bids.race)raceView(e,tab,r.comp,r.bids.race,r);else liveBids(e,tab,r,sec);return true}
 // ---- Bid race (Kerri's redesign, Dec 11, 2026). Data: data/race.json (tools/weekly/race.py); on comp weekends live.json bids.race (tools/weekly/live.py) ----
-const RS={};const rst=(tab,comp)=>RS[tab+'|'+comp]||(RS[tab+'|'+comp]={lap:0,sel:null,cm:'any',add:{},open:false,info:false,lp:false,rb:false,ps:false,sheet:null,grp:false,dd:false});
+const RS={};const rst=(tab,comp)=>RS[tab+'|'+comp]||(RS[tab+'|'+comp]={lap:0,sel:null,cm:'any',add:{},ex:{},open:false,info:false,lp:false,rb:false,ps:false,sheet:null,grp:false,dd:false});
 // nested fields can arrive as JSON text on the dashboard, so parse them back
 function rparse(v,d){if(typeof v==='string'&&v){try{return JSON.parse(v)}catch(e){return d}}return v==null?d:v}
 function raceFor(tab,comp){const d=dash.data('race');if(!d||d.status!=='ok'||!Array.isArray(d.data))return null;const r=d.data.find(r=>r.tab===tab&&r.comp===comp);if(!r)return null;
-  const o=Object.assign({},r);for(const k of ['teams','levels','lap1','lap2','ladder','passing','awarded'])o[k]=rparse(r[k],[]);for(const k of ['ours','addback'])o[k]=rparse(r[k],k==='ours'?null:{});return o}
+  const o=Object.assign({},r);for(const k of ['teams','levels','lap1','lap2','ladder','passing','awarded'])o[k]=rparse(r[k],[]);for(const k of ['ours','addback','excl'])o[k]=rparse(r[k],k==='ours'?null:{});return o}
 function rpc(p){if(p==null)return '—';if(p>0.99&&p<0.995)return '>99%';if(p>=0.995)return '>99%';if(p>0&&p<0.005)return '<1%';return Math.round(p*100)+'%'}
 function rwords(p){const w=words0(p);return w.charAt(0).toUpperCase()+w.slice(1)}
 function rhtml(cls,html){const e=el('span',cls);e.innerHTML=html;return e}
@@ -805,8 +805,17 @@ function rsheet(t){const s=lvSheet(t);s.classList.add('cs-rc-sheet');return s}
 // Live race status: counts across the whole race, not just our division
 function rstatus(T){const c={final:0,day1:0,wait:0};for(const t of T){if(t.how==='final')c.final++;else if(t.how==='day1')c.day1++;else c.wait++}return c}
 
+const RHN={1:'Wild Card',2:'At-Large',3:'Partial-Paid',4:'Full Paid'};
+// tag for a team that may pass: passed on a bid type this season, passed last year, or a program rule (out of the laps)
+function rptag(t){if(t.xcl)return chip('Excluded','cs-passchip cs-xcl');if(t.pk==='type')return chip('Passed on '+(RHN[t.pr]||'a bid'),'cs-passchip');if(t.pk==='lastyear')return chip('Passed last year','cs-passchip cs-passly');if(t.passing||t.pk==='program')return chip('Likely to pass','cs-passchip');return null}
+// exclude / include button: only for teams that stay in the race by default (passed on a bid type, or passed last year)
+function rxbtn(t,st,redo){if(!(t.pk==='type'||t.pk==='lastyear')||t.h>=4)return null;const R=st._R;if(!R||!R.excl||!Object.keys(R.excl).some(k=>k.split('+').includes(t.id)))return null;
+  const on=!!st.ex[t.id];const b=el('button','cs-rc-addb cs-rc-xb'+(on?' cs-on':''),on?'Include':'Exclude');b.type='button';b.setAttribute('aria-pressed',on?'true':'false');b.title=on?'Put '+t.team+' back in the race':'Take '+t.team+' out of the race to see who gets its bid';
+  b.onclick=ev=>{ev.stopPropagation();let nx=Object.assign({},st.ex);if(on)delete nx[t.id];else nx[t.id]=true;const key=Object.keys(nx).sort().join('+');if(key&&!R.excl[key])nx={[t.id]:true};st.ex=nx;redo()};return b}
+function rpassRow(p,st,redo){const r=el('div','cs-rc-trow cs-rc-passrow');const a=el('span','cs-rc-tn');a.append(nameEl(p.team,p.ent),el('span','cs-rc-tsub',p.division),rptag(Object.assign({},p,{passing:true})),el('span','cs-rc-tsub','Not counted in the laps or chances'));
+  if(p.show!=null)a.append(rscore(p));r.append(a);const ic=ricons(p,st,redo);if(ic){ic.classList.add('cs-rc-icrow');r.append(ic)}const out=[r];if(st.sheet===p.id&&(p.d1||p.d2))out.push(rsheet(p));return out}
 function raceView(e,tab,comp,R,live){
-  const st=rst(tab,comp);const redo=()=>drawComp(e);
+  const st=rst(tab,comp);const redo=()=>drawComp(e);st._R=R;
   const kind=R.kind;const day1=R.our_how==='day1'||(R.teams||[]).some(t=>t.how==='day1');
   const RS=live?rstatus(R.teams||[]):null;const fin=!!(RS&&RS.final&&!RS.day1&&!RS.wait);
   if(RS&&RS.final){const w=el('div','cs-lv-warn');w.append(el('b',null,'Predicted bids, not official. '),document.createTextNode('Estimated from posted scores and the published bid rules. Only the event producer awards bids.'));e.append(w)}
@@ -814,11 +823,14 @@ function raceView(e,tab,comp,R,live){
     const add=(n,cls,lab)=>{if(n){const x=el('span','cs-rc-statc');x.append(el('span','cs-sl '+cls,lab),el('b',null,String(n)));k.append(x)}};
     add(RS.final,'cs-sl-fin','Final');add(RS.day1,'cs-sl-d1','Day 1');add(RS.wait,'cs-sl-avg','Avg · not posted');e.append(k)}
   // likely-to-pass teams added back: swap in that run's chances
-  const addIds=Object.keys(st.add).filter(k=>st.add[k]).sort();const ab=addIds.length&&R.addback?R.addback[addIds.join('+')]:null;
+  const addIds=Object.keys(st.add).filter(k=>st.add[k]).sort();const xIds=Object.keys(st.ex).filter(k=>st.ex[k]).sort();const xb=xIds.length&&R.excl?R.excl[xIds.join('+')]:null;
+  const ab=(addIds.length&&R.addback?R.addback[addIds.join('+')]:null)||xb;
   const P=R.passing||[];
   let T=(R.teams||[]).map(t=>Object.assign({},t));
   if(ab){const m={};for(const x of ab.teams)m[x.id]=x;T=T.map(t=>m[t.id]?Object.assign(t,m[t.id]):t);
     for(const p of P)if(st.add[p.id]){const x=m[p.id]||{};T.push(Object.assign({},p,{h:0,holds:'',passing:true,fp:x.fp||0,pp:x.pp||0,al:x.al||0,any:x.any||0}))}}
+  if(xb)T.forEach(t=>{if(xb.excl.includes(t.id)){t.fp=0;t.pp=0;t.al=0;t.any=0;t.xcl=true}});
+  if(xb&&xb.lap1){R=Object.assign({},R,{lap1:xb.lap1,lap2:xb.lap2})}
   const levels=(R.levels||[]).map(L=>{const o=Object.assign({},L);if(ab&&ab.levels){const x=ab.levels.find(y=>y.lv===L.lv);if(x)Object.assign(o,x)}return o});
   const us=T.find(t=>t.id===R.our_id)||T.find(t=>t.ours_tab===tab);const ours=ab&&us?{any:us.any,fp:us.fp,pp:us.pp,al:us.al}:R.ours;
   const names={};T.forEach(t=>{names[t.team]=(names[t.team]||0)+1});
@@ -859,6 +871,7 @@ function raceView(e,tab,comp,R,live){
     let sub=(day1||R.our_how==='final')?(R.our_how==='day1'?'After Day 1: '+tab+' '+f2(R.our_show)+'.':'Final: '+tab+' '+f2(R.our_show)+'.'):'At '+tab+'’s '+f2(R.our_show)+' average'+(R.our_how==='tsn'?' (TSN).':'.');
     c.append(el('div','cs-rc-sub',sub));
     if(addIds.length){const nm=P.filter(x=>st.add[x.id]).map(x=>x.team);c.append(el('div','cs-rc-addnote','Includes '+nm.join(', ')+', likely to pass.'))}
+    if(xb){const nm=T.filter(t=>t.xcl).map(t=>t.team);c.append(el('div','cs-rc-addnote','Without '+nm.join(', ')+'.'))}
     if(R.confidence==='Low'&&!day1)c.append(el('div','cs-rc-sub cs-rc-dim','Low confidence: '+R.n_scored+' of '+R.n_field+' teams have a 2026-27 score.'))}
   e.append(c);
 
@@ -899,32 +912,35 @@ function raceSummit(e,tab,comp,R,T,levels,st,redo,isUs,day1,P){
   const wrap=el('section','cs-rc-laps');const tabs=el('div','cs-rc-laptabs');tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Laps');
   ['LAP 1','LAP 2'].forEach((t,i)=>{const b=el('button',st.lap===i?'cs-on':null,t);b.type='button';b.setAttribute('aria-pressed',st.lap===i?'true':'false');b.onclick=()=>{st.lap=i;redo()};tabs.append(b)});wrap.append(tabs);
   const box=el('div','cs-rc-box');box.append(el('span','cs-rc-boxdash'),el('span','cs-rc-boxflag'),rhtml('cs-rc-boxarr',RARR+RARR+RARR));
-  const lap=st.lap;const lst=lap?ord2:ord1;
+  const lap=st.lap;const lst=lap?ord2:ord1;var tmx;
   const out2=ord2.length>nAL2?ord2[ord2.length-1]:null;
   box.append(el('div','cs-rc-boxsub',lap?nAL2+' bids for '+n+' levels'+(out2?' · Most likely to miss out: '+out2:''):'Every level gets a bid'));
   const ch=el('div','cs-rc-colh');ch.append(el('span',null,'Medal = level’s '+(lap?'2nd-best ':'top ')+'score'),el('span',null,lap?'Level’s chance of 2nd bid':'Level’s chance of Paid'));box.append(ch);
   lst.forEach((lv,i)=>{const L=byLv[lv];const m=lap?L.second:L.top;const p=lap?L.p_two:L.p_paid;const slot=lap?slot2(i):slot1(i);
     const mine=lv===R.our_lv;const row=el('div','cs-rc-lvrow'+(mine?' cs-rc-mine':'')+(st.sel===lv?' cs-rc-sel':'')+(slot==='Out'?' cs-rc-out':''));row.tabIndex=0;row.setAttribute('role','button');row.setAttribute('aria-label','See the Level '+lv.slice(1)+' heat');
-    row.onclick=ev=>{if(ev.target.closest('.cs-tlink'))return;st.sel=lv;redo()};row.onkeydown=ev=>{if((ev.key==='Enter'||ev.key===' ')&&!ev.target.closest('.cs-tlink')){ev.preventDefault();st.sel=lv;redo()}};
+    row.onclick=ev=>{if(ev.target.closest('.cs-tlink,.cs-rc-addb'))return;st.sel=lv;redo()};row.onkeydown=ev=>{if((ev.key==='Enter'||ev.key===' ')&&!ev.target.closest('.cs-tlink,.cs-rc-addb')){ev.preventDefault();st.sel=lv;redo()}};
     const pill=el('span','cs-rc-pill'+(slot.startsWith('Paid')?' cs-rc-paid':slot==='Out'?' cs-rc-outp':''));pill.innerHTML=esc(slot).replace('At-Large ','At-Large<br>');
     const nm=el('span','cs-rc-lvn');nm.append(el('span','cs-rc-lv',lv));nm.append(m?nameEl(m.team,m.ent):el('span','cs-rc-none','No scores'));
-    {const tm=m&&T.find(x=>x.id===m.id);if(tm&&tm.how&&tm.how!=='none'){const L=RLAB[tm.how]||RLAB.avg;nm.append(el('span','cs-sl cs-sl-sm '+L[1],L[0]))}}
+    {const tm=m&&T.find(x=>x.id===m.id);if(tm&&tm.how&&tm.how!=='none'){const L=RLAB[tm.how]||RLAB.avg;nm.append(el('span','cs-sl cs-sl-sm '+L[1],L[0]))}
+      var tmx=tm}
     const tr=rtrack();tr.append(rpiece(rmedal(m?f2(m.score):'?',mine?'cs-rc-mmine':(m?'':'cs-rc-mghost')),p,14,78));
-    row.append(pill,nm,tr,el('span','cs-rc-pct',rpc(p)));box.append(row)});
+    row.append(pill,nm,tr,el('span','cs-rc-pct',rpc(p)));box.append(row);
+    {const q=tmx&&m&&T.find(x=>x.id===m.id);const tg=q&&rptag(q);if(tg){const nt=el('div','cs-rc-lvnote');nt.append(el('b',null,q.team),tg);const xbn=rxbtn(q,st,redo);if(xbn)nt.append(xbn);box.append(nt)}}});
   // swipe between laps
   let x0=null;box.addEventListener('pointerdown',ev=>{x0=ev.clientX});box.addEventListener('pointerup',ev=>{if(x0==null)return;const dx=ev.clientX-x0;x0=null;if(dx<-40&&!st.lap){st.lap=1;redo()}else if(dx>40&&st.lap){st.lap=0;redo()}});
   wrap.append(box,el('div','cs-rc-tapnote','Tap a level to see its heat'));e.append(wrap);
 
   // level heat
   const lv=st.sel;const L=byLv[lv]||{};const all=T.filter(t=>t.lv===lv);
-  const inRace=all.filter(t=>!(t.passing&&!st.add[t.id])&&t.h<4);
+  const inRace=all.filter(t=>t.h<4);const nRace=inRace.filter(t=>!t.xcl).length;
   const hs=el('section','cs-rc-heat');const hh=el('div','cs-rc-hh');const hl=el('div');
   const nb=L.p_two>=0.75?'likely 2 bids':L.p_two>=0.4?'1 or 2 bids':'likely 1 bid';
-  hl.append(el('h3','cs-rc-h3','Level '+lv.slice(1)+' heat'),el('div','cs-rc-hsub',inRace.length+' teams, '+nb));
+  hl.append(el('h3','cs-rc-h3','Level '+lv.slice(1)+' heat'),el('div','cs-rc-hsub',nRace+' teams, '+nb));
   hh.append(hl,rchanceDD(st,[['any','Any bid'],['fp','Full Paid'],['al','At-Large']],redo));hs.append(hh);
   const sc=inRace.filter(t=>t.show!=null).sort(day1?((a,b)=>b.show-a.show):((a,b)=>rpick(b,'any')-rpick(a,'any')||b.show-a.show));
   const un=inRace.filter(t=>t.show==null).sort((a,b)=>b.any-a.any);
   for(const t of sc)hs.append(...rheatRow(t,st,redo,isUs(t)));
+  for(const p of P.filter(p=>p.lv===lv))hs.append(...rpassRow(p,st,redo));
   if(un.length){const g=el('div','cs-rc-grp');const b=el('button','cs-rc-grph');b.type='button';b.setAttribute('aria-expanded',st.grp?'true':'false');
     const avg=k=>un.reduce((s,t)=>s+rpick(t,k),0)/un.length;const p=avg(st.cm);
     const lab=el('span','cs-rc-tn');lab.append(el('b',null,un.length+' team'+(un.length===1?'':'s')),el('span','cs-rc-tsub','no score yet · tap to list'));
@@ -938,11 +954,11 @@ function raceSummit(e,tab,comp,R,T,levels,st,redo,isUs,day1,P){
   raceBottom(e,st,redo,lp,rb,R);
 }
 function rheatRow(t,st,redo,mine){
-  const r=el('div','cs-rc-trow'+(mine?' cs-rc-mine':'')+(t.passing?' cs-rc-passrow':''));
+  const r=el('div','cs-rc-trow'+(mine?' cs-rc-mine':'')+(t.xcl?' cs-rc-xrow':''));
   const a=el('span','cs-rc-tn');a.append(nameEl(t.team,t.ent),el('span','cs-rc-tsub',t.division));
-  const hp=rholds(t);if(hp)a.append(hp);if(t.passing)a.append(chip('Likely to pass','cs-passchip'));
-  a.append(rscore(t));const ic=ricons(t,st,redo);
-  const tr=rtrack();tr.append(rpiece(rhtml('cs-rc-mega',RMEGA(mine?'var(--cs-accent-text)':(t.passing?'#b07a1e':'#3a3f46'))),rpick(t,st.cm),6,86));
+  const hp=rholds(t);if(hp)a.append(hp);const tg=rptag(t);if(tg)a.append(tg);
+  a.append(rscore(t));const ic=ricons(t,st,redo);const xbn=rxbtn(t,st,redo);if(xbn)a.append(xbn);
+  const tr=rtrack();tr.append(rpiece(rhtml('cs-rc-mega',RMEGA(mine?'var(--cs-accent-text)':(t.xcl?'#b8bdc6':'#3a3f46'))),rpick(t,st.cm),6,86));
   r.append(a,tr,el('span','cs-rc-pct',rpc(rpick(t,st.cm))));if(ic){ic.classList.add('cs-rc-icrow');r.append(ic)}
   const out=[r];if(st.sheet===t.id&&(t.d1||t.d2))out.push(rsheet(t));return out}
 function raceBottom(e,st,redo,lp,rb,R){
@@ -952,14 +968,13 @@ function raceBottom(e,st,redo,lp,rb,R){
       const on=!!st.add[p.id];const canAdd=R.addback&&Object.keys(R.addback).some(k=>k.split('+').includes(p.id));
       r.append(a);if(canAdd){const b=el('button','cs-rc-addb'+(on?' cs-on':''),on?'Added':'Add back');b.type='button';b.setAttribute('aria-pressed',on?'true':'false');b.onclick=()=>{st.add[p.id]=!on;redo()};r.append(b)}
       lpb.push(r)}}else lpb.push(rempty('None known'));
-  w.append(rdrop(st,'lp','Likely to pass',lp.length,lpb,redo));
   if(rb){const rbb=rb.length?rb.map(t=>{const r=el('div','cs-rc-lprow');const a=el('span','cs-rc-tn');a.append(nameEl(t.team,t.ent),el('span','cs-rc-tsub',t.division));r.append(a,chip('Holds '+t.holds));return r}):[rempty('None yet')];
     w.append(rdrop(st,'rb','Received bids',rb.length,rbb,redo))}
   w.append(rdrop(st,'ps','Passed',0,[rempty('None yet')],redo));
   e.append(w)}
 function raceList(e,tab,comp,R,T,st,redo,isUs,day1,P,names,kind){
   const youth=kind==='youth_gn';const nb=youth?4:1;
-  const inRace=T.filter(t=>!(t.passing&&!st.add[t.id])&&t.h<4);
+  const inRace=T.filter(t=>t.h<4);
   const sc=inRace.filter(t=>t.show!=null).sort((a,b)=>b.show-a.show);const un=inRace.filter(t=>t.show==null).sort((a,b)=>b.any-a.any);
   const s=el('section','cs-rc-list');const hh=el('div','cs-rc-hh');
   hh.append(el('span','cs-rc-hsub','Medal = '+(R.our_how==='final'?'event score':(day1?'Day 1 score':'season average'))),rchanceDD(st,youth?[['any','Any bid'],['pp','Partial-Paid'],['al','At-Large']]:[['any','Any bid'],['al','At-Large']],redo));s.append(hh);
@@ -967,12 +982,12 @@ function raceList(e,tab,comp,R,T,st,redo,isUs,day1,P,names,kind){
   // a holder of Wild Card / At-Large / Partial-Paid can't take At-Large, so it takes no slot here
   let k=0;
   sc.forEach(t=>{let slot='';if(t.h>0)slot='';else if(k<slots.length)slot=slots[k++];else slot=youth?'Out':'—';
-    const mine=isUs(t);const r=el('div','cs-rc-yrow'+(mine?' cs-rc-mine':'')+(t.passing?' cs-rc-passrow':''));
+    const mine=isUs(t);const r=el('div','cs-rc-yrow'+(mine?' cs-rc-mine':'')+(t.xcl?' cs-rc-xrow':''));
     const pill=el('span','cs-rc-pill'+(slot.startsWith('Partial')?' cs-rc-paid':slot==='Out'||!slot?' cs-rc-dimp':''));pill.textContent=slot||(youth?'Paid\nonly':'Holds\nbid');
     const a=el('span','cs-rc-tn');a.append(nameEl(t.team,t.ent));if(names[t.team]>1)a.append(el('span','cs-rc-tsub',t.program));a.append(el('span','cs-rc-tsub',t.division));
-    const hp=rholds(t);if(hp)a.append(hp);if(t.passing)a.append(chip('Likely to pass','cs-passchip'));
-    a.append(rscore(t));const ic=ricons(t,st,redo);
-    const tr=rtrack();tr.append(rpiece(rmedal(f2(t.show),mine?'cs-rc-mmine':(t.passing?'cs-rc-mpass':'')),rpick(t,st.cm),12,80));
+    const hp=rholds(t);if(hp)a.append(hp);const tg=rptag(t);if(tg)a.append(tg);
+    a.append(rscore(t));const ic=ricons(t,st,redo);const xbn=rxbtn(t,st,redo);if(xbn)a.append(xbn);
+    const tr=rtrack();tr.append(rpiece(rmedal(f2(t.show),mine?'cs-rc-mmine':(t.xcl?'cs-rc-mpass':'')),rpick(t,st.cm),12,80));
     r.append(pill,a,tr,el('span','cs-rc-pct',rpc(rpick(t,st.cm))));if(ic){ic.classList.add('cs-rc-icrow');r.append(ic)}s.append(r);if(st.sheet===t.id&&(t.d1||t.d2))s.append(rsheet(t))});
   if(un.length){const left=Math.max(0,slots.length-k);
     if(left)s.append(rhtml('cs-rc-divd','<i></i><span>'+(youth?(left===1?'At-Large 3':left===slots.length?'All 4 bids':'At-Large '+(4-left)+'-3'):'The bid')+': '+un.length+' teams, no score yet</span><i></i>'));
@@ -1043,7 +1058,7 @@ function raceAwarded(e,tab,comp,R){const A=R.awarded||[];
 '.cs-rc-ddlist button{display:block;width:100%;min-height:40px;border:0;background:#fff;padding:0 12px;font:inherit;font-size:13.5px;text-align:left;color:#1f1f1f;cursor:pointer}.cs-rc-ddlist button.cs-on{background:#eef2f6;font-weight:700}',
 '.cs-rc-trow,.cs-rc-yrow{display:grid;grid-template-columns:132px minmax(0,1fr) 40px;align-items:center;gap:8px;min-height:50px;padding:4px 8px;border-radius:10px;border:1px solid #dfe2e6;background:#f8f9fa}',
 '.cs-rc-yrow{grid-template-columns:50px minmax(0,1.1fr) minmax(0,1fr) 38px;gap:6px}.cs-rc-yrow .cs-rc-pill{font-size:11px}',
-'.cs-rc-trow.cs-rc-mine,.cs-rc-yrow.cs-rc-mine{border:2px solid var(--rc-hi);background:var(--rc-tint)}.cs-rc-ghost{background:#fff;border-style:dashed}.cs-rc-passrow{background:#fef6e6;border-color:#d9a441}',
+'.cs-rc-trow.cs-rc-mine,.cs-rc-yrow.cs-rc-mine{border:2px solid var(--rc-hi);background:var(--rc-tint)}.cs-rc-ghost{background:#fff;border-style:dashed}.cs-rc-passrow{background:#fef6e6;border-color:#d9a441}.cs-rc-xrow{opacity:.55}.cs-rc-xrow .cs-rc-xb{opacity:1}.cs-rc-tn .cs-chip{align-self:flex-start}.cs-rc-lvnote{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:-4px 0 6px 6px;padding:6px 10px;border-radius:10px;background:#fbf8f1;font-size:13px}.cs-rc-xb{align-self:flex-start;width:auto;margin:4px 0 0}.cs-rc-xb.cs-on{background:#fff;color:#7a4a00}.cs-rc-lvnote .cs-rc-xb{margin:0 0 0 auto}.cs-passly{background:#eef0f4;color:#434a5a;border-color:#c5ccd8}.cs-xcl{background:#eceff3;color:#59606e;border-color:#cdd2db}.cs-rc-xb{min-height:28px;padding:0 12px;font-size:12px}',
 '.cs-rc-tn{display:flex;flex-direction:column;gap:1px;min-width:0}.cs-rc-tn .cs-name{font-size:13.5px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}',
 '.cs-rc-tsub{font-size:11px;color:#565b61;line-height:1.3}.cs-rc-scl{display:flex;align-items:center;flex-wrap:wrap}.cs-rc-icons{display:flex;align-items:center;margin:0}.cs-rc-icrow{grid-column:1/-1;gap:12px;margin:-4px 0 2px}.cs-rc-yrow .cs-rc-icrow{padding-left:56px}',
 '.cs-rc-icons .cs-ico{color:var(--rc-hi);border:0;background:none;padding:0}',

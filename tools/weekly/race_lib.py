@@ -25,7 +25,7 @@ def counts(field, S, alloc):
     lv_paid = collections.Counter(); lv_two = collections.Counter(); lv_bids = collections.defaultdict(collections.Counter)
     ids = [f['id'] for f in field]
     for j in range(nsim):
-        teams = [dict(id=ids[i], lv=field[i]['lv'], h=field[i]['h'], s=float(S[i, j])) for i in range(n)]
+        teams = [dict(id=ids[i], lv=field[i]['lv'], h=field[i]['h'], pr=field[i].get('pr', 0), s=float(S[i, j])) for i in range(n)]
         g = alloc(teams)
         by = collections.Counter()
         for i, f in enumerate(field):
@@ -48,7 +48,7 @@ def ladder(field, S, alloc, ui, scores, to_event=None):
         ev = to_event(sc) if to_event else sc
         c = collections.Counter()
         for j in range(nsim):
-            teams = [dict(id=ids[i], lv=field[i]['lv'], h=field[i]['h'], s=(ev if i == ui else float(S[i, j]))) for i in range(n)]
+            teams = [dict(id=ids[i], lv=field[i]['lv'], h=field[i]['h'], pr=field[i].get('pr', 0), s=(ev if i == ui else float(S[i, j]))) for i in range(n)]
             b = alloc(teams).get(ids[ui])
             if b: c[b] += 1
         out.append(dict(score=sc, any=round(sum(c.values()) / nsim, 3), paid=round((c['Full Paid'] + c['Partial-Paid']) / nsim, 3)))
@@ -61,7 +61,7 @@ def team_rows(field, per, nsim):
         c = per[i]
         rows.append(dict(id=f['id'], ent=f.get('ent'), program=f['program'], team=f['team'], division=f['division'], lv=f['lv'],
                          show=None if f.get('show') is None else round(f['show'], 2), how=f.get('how', 'none'), n=f.get('n', 0),
-                         h=f['h'], holds=HOLDNAME.get(f['h'], ''), passing=bool(f.get('passing')), ours_tab=f.get('ours_tab'),
+                         h=f['h'], holds=HOLDNAME.get(f['h'], ''), passing=bool(f.get('passing')), pk=f.get('pk', ''), pr=f.get('pr', 0), preason=f.get('preason', ''), ours_tab=f.get('ours_tab'),
                          video=f.get('video') or '', d1=f.get('d1'), d2=f.get('d2'), final=f.get('final'), w1=f.get('w1'),
                          fp=round(c['Full Paid'] / nsim, 3), pp=round(c['Partial-Paid'] / nsim, 3), al=round(c['At-Large'] / nsim, 3),
                          any=round(sum(c.values()) / nsim, 3)))
@@ -78,8 +78,9 @@ def laps(field, lv_paid, lv_two, nsim):
     for lv in sorted(by, key=lambda x: LEVELS.index(x) if x in LEVELS else 99):
         # a team holding Wild Card, At-Large or Partial-Paid can't take another At-Large: LAP 2 counts teams with no bid
         sc = sorted([f for f in by[lv] if f.get('show') is not None], key=lambda f: -f['show'])
-        free = [f for f in sc if f['h'] == 0]
-        top = sc[0] if sc else None
+        free = [f for f in sc if f['h'] == 0 and f.get('pr', 0) < 2]   # At-Large: no bid held, not passed on an At-Large
+        paidok = [f for f in sc if f.get('pr', 0) < 4]                  # Full Paid: not passed on a paid bid
+        top = paidok[0] if paidok else None
         second = next((f for f in free if f is not top), None)
         med = lambda f: None if f is None else dict(team=f['team'], program=f['program'], ent=f.get('ent'), score=round(f['show'], 2), id=f['id'])
         levels.append(dict(lv=lv, n=len(by[lv]), p_paid=round(lv_paid[lv] / nsim, 3), p_two=round(lv_two[lv] / nsim, 3), top=med(top), second=med(second)))
@@ -88,3 +89,26 @@ def laps(field, lv_paid, lv_two, nsim):
     lap1 = [L['lv'] for L in sorted(levels, key=key1)]
     lap2 = [L['lv'] for L in sorted(levels, key=key2)]
     return levels, lap1, lap2
+
+
+def exclusions(field, S, alloc, kind, nsim=4000, maxsub=3):
+    """Race results with teams that may have passed (pk 'type' or 'lastyear') taken out, so the page can show who would get their bids instead.
+    Every combination when there are maxsub or fewer such teams, otherwise one at a time. Keyed by the excluded team ids joined with '+'.
+    Each result has the teams' chances and, for Summit rotation, the full level list and lap order (medal teams change too)."""
+    X = [i for i, f in enumerate(field) if f.get('pk') in ('type', 'lastyear') and f['h'] < 4 and not f.get('ours_tab') == '__none__']
+    import itertools
+    combos = [c for r in range(1, len(X) + 1) for c in itertools.combinations(X, r)] if len(X) <= maxsub else [(i,) for i in X]
+    out = {}
+    n = S.shape[1]
+    for c in combos:
+        keep = [i for i in range(len(field)) if i not in c]
+        fl = [field[i] for i in keep]
+        sub = S[keep, :min(nsim, n)]
+        per, lvp, lv2, _ = counts(fl, sub, alloc)
+        rows = team_rows(fl, per, sub.shape[1])
+        e = dict(excl=[field[i]['id'] for i in c], teams=[{k: r[k] for k in ('id', 'fp', 'pp', 'al', 'any')} for r in rows])
+        if kind == 'summit_gn':
+            lv, l1, l2 = laps(fl, lvp, lv2, sub.shape[1])
+            e['levels'] = lv; e['lap1'] = l1; e['lap2'] = l2
+        out['+'.join(sorted(field[i]['id'] for i in c))] = e
+    return out

@@ -141,9 +141,14 @@ BYEV = collections.defaultdict(list)
 for k, v in R27.items(): BYEV[k[0]].append((k, v))
 
 FLAG = {}   # (prog normalized, team normalized) -> (reason, prog, team)
-def flag(prog, team, reason):
+PRANK = {'Wild Card': 1, 'At-Large': 2, 'Partial-Paid': 3, 'Full Paid': 4}
+def flag(prog, team, reason, kind='type', rank=0):
+    """kind: 'type' = passed on a bid this season (rank = that bid's rank: Wild Card 1, At-Large 2, Partial-Paid 3, Full Paid 4; the team stays
+    in the race for bids above it), 'lastyear' = skipped the year-end event last season, nothing known this season (stays in the race for every bid).
+    A 'type' flag beats a 'lastyear' flag; between 'type' flags the highest passed bid wins."""
     k = (n(prog), n(team))
-    if k not in FLAG: FLAG[k] = (reason, prog, team)
+    cur = FLAG.get(k)
+    if cur is None or (kind == 'type' and (cur[3] != 'type' or rank > cur[4])): FLAG[k] = (reason, prog, team, kind, rank)
 
 # ---- rule (a) ----
 unplaced = 0
@@ -171,7 +176,7 @@ for x in BIDS:
         if (n(prog), n(team)) in D2 or holds_bid(prog, team): continue
         if any(pmatch(p, prog) and d == div for p, d in winners_here): continue
         nm, st, en = EV27[eid]
-        flag(prog, team, f'Outscored {x["team"]} ({x["bid"]}) at {nm} ({dlabel(st, en)}) without taking a bid.')
+        flag(prog, team, f'Outscored {x["team"]} ({x["bid"]}) at {nm} ({dlabel(st, en)}) without taking a bid.', 'type', PRANK[x['bid']])
 
 # ---- rule (b) ----
 NATS = {'14478939', '14478875', '14478911'}       # JAMfest Cheer Super Nationals, CHEERSPORT Nationals, NCA All-Star Nationals (2025-26)
@@ -187,22 +192,25 @@ for (eid, div, prog, team), v in R26.items():
     if went_ye(prog, team) or (n(prog), n(team)) in D2: continue
     if holds_bid(prog, team): continue
     nm, st, en = EV26[eid]
-    flag(prog, team, f'Won {re.sub(r" - [A-D]$", "", div)} at {nm} ({dlabel(st, en)}) and skipped The {"Youth " if youth(div) else ""}Summit.')
+    flag(prog, team, f'Won {re.sub(r" - [A-D]$", "", div)} at {nm} ({dlabel(st, en)}) and skipped The {"Youth " if youth(div) else ""}Summit.', 'lastyear', 0)
 
 # ---- apply ----
 def reason_for(r):
+    return info_for(r)[0]
+def info_for(r):
+    """(reason, kind, rank). kind 'program' = a program rule or team Kerri named: out of the laps, listed in the heat."""
     pn, tn = n(r.get('program')), n(r.get('team'))
-    if (pn, tn) in TEAM_RULES: return TEAM_RULES[(pn, tn)]
+    if (pn, tn) in TEAM_RULES: return (TEAM_RULES[(pn, tn)], 'program', 0)
     pr = PROGRAM_RULES.get(pn)
     div = r.get('division') or r.get('group') or r.get('div_2526') or ''
-    if pr and (pr[0] != 'youth' or youth(div) or r.get('tab') == 'Y2K'): return pr[1]
-    if r.get('holds') or (r.get('bid') or '').split(' · ')[0] in ('Wild Card', 'At-Large', 'Partial-Paid', 'Full Paid'): return ''
-    if (n(r.get('program')), n(r.get('team'))) in HELD: return ''   # holds a bid on another list (Dec 14, 2026: Stingray Fury)
+    if pr and (pr[0] != 'youth' or youth(div) or r.get('tab') == 'Y2K'): return (pr[1], 'program', 0)
+    if r.get('holds') or (r.get('bid') or '').split(' · ')[0] in ('Wild Card', 'At-Large', 'Partial-Paid', 'Full Paid'): return ('', '', 0)
+    if (n(r.get('program')), n(r.get('team'))) in HELD: return ('', '', 0)   # holds a bid on another list (Dec 14, 2026: Stingray Fury)
     f = FLAG.get((pn, tn))
     if not f:
         for (fp, ft), v in FLAG.items():
             if ft == tn and pmatch(v[1], r.get('program')): f = v; break
-    return f[0] if f else ''
+    return (f[0], f[3], f[4]) if f else ('', '', 0)
 HELD = set()   # teams the dashboard already shows with a bid (bids from reveals before the saved CSVs, e.g. November)
 for fn in ('bidfield.json', 'competitions.json', 'teams.json'):
     try: d0 = json.load(open(D + fn))
@@ -217,7 +225,9 @@ for fn in ('bidfield.json', 'competitions.json', 'teams.json', 'last_season.json
     rows = d['rows'] if isinstance(d, dict) else d
     for r in rows:
         if 'program' not in r: continue
-        new = reason_for(r)
+        new, kind, rank = info_for(r)
+        if kind: r['pass_kind'], r['pass_rank'] = kind, rank
+        else: r.pop('pass_kind', None); r.pop('pass_rank', None)
         if (r.get('passing') or '') != new:
             changes[fn] += 1
             if new: seen[(r.get('program'), r.get('team'))] = new
