@@ -191,6 +191,12 @@ D2TEAMS.update({x:'D2 program (NCA/Champs team list)' for x in {('Y2K', 'bluesto
 D2TEAMS[('Y2K','pastarz','blackice')]='D2 (Kerri, Dec 14, 2026)'
 D2TEAMS[('J3','woodlandselitekaty','juniormafia')]='L3 Junior Flex, not L3 Junior: the NCA list is wrong (Kerri, Dec 14, 2026)'
 trows=[x for x in trows if (x['tab'],nz(x['program']),nz(x['team'])) not in D2TEAMS]
+# Division moves (Kerri, Dec 17, 2026): a team that competes in a division belongs to that division from then on; call each move out
+DIVMOVE={('californiapride','magnitude'):('L3 Junior - Flex','ASCS Champs final performance order, Dec 16, 2026')}
+_mv=lambda x:(nz(x['program']),nz(x['team'])) in DIVMOVE and tab_of(DIVMOVE[(nz(x['program']),nz(x['team']))][0])!=x['tab'] and not x.get('ours')
+for _x in [x for x in trows if _mv(x)]: print('DIVISION MOVE (left out of',_x['tab']+'):',_x['program'],_x['team'],'->',DIVMOVE[(nz(_x['program']),nz(_x['team']))][0])
+trows=[x for x in trows if not _mv(x)]
+C['rows']=[x for x in C['rows'] if not _mv(x)]
 newR=[x for x in newR if (x['tab'],nz(x['program']),nz(x['team'])) not in D2TEAMS]
 # D2 check (Kerri, Dec 7, 2026): a team that competed at or got a bid to the D2 Summit, or is in a D2-tagged Varsity division, is D2
 import sys as _s,os as _o; _s.path.insert(0,_o.path.dirname(_o.path.abspath(__file__))); import d2check as _d2
@@ -246,5 +252,9 @@ for x in LS['rows']:
         x['status_2627']='competing'; x['this_season']=True; x.pop('status_note',None); x['status_src']='2026-27 Varsity results'
     elif old_st=='unseen':
         x['status_2627']='other'; x['status_note']='Competing in '+sorted(dvs)[0]+' this season'; x['status_src']='2026-27 Varsity results'; chg[('unseen','other')]+=1
+for x in LS['rows']:
+    k=(nz(x['program']),nz(x['team']))
+    if k in DIVMOVE and not x.get('ours') and tab_of(DIVMOVE[k][0])!=x['tab']:
+        x['status_2627']='other'; x['status_note']='Competing in '+DIVMOVE[k][0]+' this season'; x['status_src']=DIVMOVE[k][1]
 json.dump(LS,open(O+'last_season.json','w'))
 print('status changes',dict(chg), collections.Counter(x.get('status_2627') for x in LS['rows']))
