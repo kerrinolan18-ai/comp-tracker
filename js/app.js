@@ -811,7 +811,7 @@ function rptag(t){if(t.xcl)return chip('Excluded','cs-passchip cs-xcl');if(t.pk=
 // a team scoring below a team that passed on a bid or passed last year could move up if that team passes
 function rbehind(t,pool){if(t.show==null||t.pk||t.passing)return null;const a=pool.filter(x=>x.id!==t.id&&(x.pk==='type'||x.pk==='lastyear')&&x.show!=null&&x.show>t.show).sort((p,q)=>q.show-p.show);if(!a.length)return null;
   return el('span','cs-rc-tsub cs-rc-behind','Behind '+a.slice(0,2).map(x=>x.team).join(', ')+(a.length>2?' +'+(a.length-2):'')+', who may pass')}
-function rpassRow(p,st,redo){const r=el('div','cs-rc-trow cs-rc-passrow');const a=el('span','cs-rc-tn');a.append(nameEl(p.team,p.ent),el('span','cs-rc-tsub',p.division),rptag(Object.assign({},p,{passing:true})),el('span','cs-rc-tsub','Not counted in the laps or chances'));
+function rpassRow(p,st,redo,nolaps){const r=el('div','cs-rc-trow cs-rc-passrow');const a=el('span','cs-rc-tn');a.append(nameEl(p.team,p.ent),el('span','cs-rc-tsub',p.program+' · '+p.division),rptag(Object.assign({},p,{passing:true})),el('span','cs-rc-tsub',nolaps?'Not counted in the chances':'Not counted in the laps or chances'));if(p.reason)a.append(el('span','cs-rc-tsub cs-rc-why',p.reason));
   if(p.show!=null)a.append(rscore(p));r.append(a);const ic=ricons(p,st,redo);if(ic){ic.classList.add('cs-rc-icrow');r.append(ic)}const out=[r];if(st.sheet===p.id&&(p.d1||p.d2))out.push(rsheet(p));return out}
 function raceView(e,tab,comp,R,live){
   const st=rst(tab,comp);const redo=()=>drawComp(e);st._R=R;
@@ -995,8 +995,9 @@ function raceList(e,tab,comp,R,T,st,redo,isUs,day1,P,names,kind){
     un.forEach(t=>{const mine=isUs(t);const r=el('div','cs-rc-yrow cs-rc-ghost'+(mine?' cs-rc-mine':''));const pill=el('span','cs-rc-pill cs-rc-dimp','?');
       const a=el('span','cs-rc-tn');a.append(nameEl(t.team,t.ent));if(names[t.team]>1)a.append(el('span','cs-rc-tsub',t.program));a.append(el('span','cs-rc-tsub',t.division));
       const tr=rtrack();tr.append(rpiece(rmedal('?','cs-rc-mghost'),rpick(t,st.cm),12,80));r.append(pill,a,tr,el('span','cs-rc-pct',rpc(rpick(t,st.cm))));s.append(r)})}
+  if(P.length){s.append(el('div','cs-rc-hsub','Left out of the chances'));for(const p of P)s.append(...rpassRow(p,st,redo,true))}
   e.append(s);
-  raceBottom(e,st,redo,P,youth?T.filter(t=>t.h>=4):null,R);
+  raceBottom(e,st,redo,[],youth?T.filter(t=>t.h>=4):null,R);
 }
 // After the event: the bids actually awarded (Varsity's reveal), our division's teams marked
 function raceAwarded(e,tab,comp,R){const A=R.awarded||[];
